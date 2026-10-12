@@ -19,4 +19,4 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Mya Dhaliwal
 
-## I'm currently completing the Code First Girls Full Stack degree, under a sponsorship. I'm interested in software engineering, fintech and building applications that help solve real-world problems.
+## I'm currently completing the Code First Girls Full Stack degree, under a sponsorship. I'm interested in software engineering, fintech and building applications that help solve real-world problems. I enjoy travelling because I love exploring new places, nature around the world and different cultures. It is exciting to learn about the world and discover new places.
