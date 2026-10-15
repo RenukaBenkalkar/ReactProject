@@ -28,3 +28,8 @@ I am doing the CFG Full Stack Degree on the education pathway, sponsored by Code
 ### Helen Hollins
 
 I'm completing the CFG Full Stack Degree on the education pathway, sponsored by Code First Girls. I have no coding experience but wanted to learn to code as my day job is in policy development, data privacy and the regulation of tech companies. I also just love the challenge of learning something new! In my spare time I like to travel, swim, read and spend time with family, friends and my foster cats!
+
+### Radha Kawley
+Hi everyone! 😊 I’m  happy to be part of the CFG Full Stack Degree programme. I have a background in software engineering and am now taking the opportunity to refresh my skills and learn new technologies as I work towards returning to the tech industry after a career break.
+I’ve also completed my Scrum Master certification, and I’m looking forward to building on what I’ve learned and gaining more practical experience. 
+I’m looking forward to learning from each other, sharing ideas. It’s lovely to be part of this journey with you all!
