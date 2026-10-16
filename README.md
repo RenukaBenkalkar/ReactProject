@@ -33,3 +33,9 @@ I'm completing the CFG Full Stack Degree on the education pathway, sponsored by 
 Hi everyone! 😊 I’m  happy to be part of the CFG Full Stack Degree programme. I have a background in software engineering and am now taking the opportunity to refresh my skills and learn new technologies as I work towards returning to the tech industry after a career break.
 I’ve also completed my Scrum Master certification, and I’m looking forward to building on what I’ve learned and gaining more practical experience. 
 I’m looking forward to learning from each other, sharing ideas. It’s lovely to be part of this journey with you all!
+
+### Safiya R-Myers
+Hi all, I'm currently completung the CFG Full Stack Degree programme. I've been studying web and software development on and off for the past few years and have also achieved my Professional Scrum Master I (PSM I) certification.
+I've discovered that I definitely prefer being a servant leader to being a developer! However, I want to understand the technical side of software development better so I can support and collaborate more effectively with development teams, which is one of my main reasons for pursuing the CFG Degree.
+
+Outside of studying, I enjoy being creative, reading, watching films and anime, and, of course, good food!
