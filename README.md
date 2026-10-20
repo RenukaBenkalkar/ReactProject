@@ -39,3 +39,6 @@ Hi all, I'm currently completung the CFG Full Stack Degree programme. I've been 
 I've discovered that I definitely prefer being a servant leader to being a developer! However, I want to understand the technical side of software development better so I can support and collaborate more effectively with development teams, which is one of my main reasons for pursuing the CFG Degree.
 
 Outside of studying, I enjoy being creative, reading, watching films and anime, and, of course, good food!
+
+### Renuka Benkalkar
+I am doing CFG Full Stack degree on the education pathway. I have a background in software development, and after taking a career break,I'm now excited to get back into tech industry and refresh my technical skills. Before joining CFG, I did AWS bootcamp from Generation UK. Yesterday I passed AWS cloud exam(CLF-CO2). I am looking forward to strengthen my knowledge of both front-end and back-end development. I love gardening and feel happy to stay close to nature. I like traveling and exploring new places.
