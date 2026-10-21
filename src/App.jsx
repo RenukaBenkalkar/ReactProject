@@ -4,6 +4,7 @@ import Home from './pages/Home';
 import TripPlanner from './pages/TripPlanner';
 import BudgetTracker from './pages/BudgetTracker';
 import ActivitySearch from './pages/ActivitySearch';
+import UserAccount from './pages/UserAccount';
 
 
 function App() {
@@ -14,6 +15,7 @@ function App() {
         <Link to="/TripPlanner">Trip Planner</Link> |{" "}
         <Link to="/BudgetTracker">Budget Tracker</Link> |{" "}
         <Link to="/ActivitySearch">Activity Search</Link> |{" "}
+        <Link to="/UserAccount">User Account</Link>
       </nav>
 
       <Routes>
@@ -21,6 +23,7 @@ function App() {
         <Route path="/TripPlanner" element={<TripPlanner />} />
         <Route path="/BudgetTracker" element={<BudgetTracker />} />
         <Route path="/ActivitySearch" element={<ActivitySearch />} />
+        <Route path="/UserAccount" element={<UserAccount />} />
       </Routes>
 
 
