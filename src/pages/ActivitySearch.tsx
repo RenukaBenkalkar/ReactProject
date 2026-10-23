@@ -1,8 +1,10 @@
+import PageWrapper from "../components/PageWrapper";
+import "../styling/activity-search.css";
+
 function ActivitySearch() {
     return (
-        <div>
-            <h1>Activity search</h1>
-            <p>Search for activities for your trip within your budget!</p>
+        <div className="page-content">
+            <PageWrapper />
         </div>
     );
 }
