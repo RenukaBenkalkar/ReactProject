@@ -1,8 +1,8 @@
 function Home() {
     return (
         <div>
-            <h1>Welcome to the Travel Planner App</h1>
-            <p>Sign up page, brief desc. of what the app does</p>
+            <h1>Feeling like travelling in a savvy way?</h1>
+            <p>Plan your next adventure, manage your travel budget, and discover things to do, all in one place.</p>
         </div>
     );
 }
