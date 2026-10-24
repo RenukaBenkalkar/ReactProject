@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom';
+
 function Home() {
     return (
         <div>
@@ -5,15 +7,15 @@ function Home() {
             <p>Plan your next adventure, manage your travel budget, and discover things to do, all in one place.</p>
 
             <div className="home-cards">
-                <div className="home-card">
+                <Link to="/TripPlanner" className="home-card">
                     <h2>Plan your next trip</h2>
-                </div>
-                <div className="home-card">
+                </Link>
+                <Link to="/BudgetTracker" className="home-card">
                     <h2>Plan your budget</h2>
-                </div>
-                <div className="home-card">
+                </Link>
+                <Link to ="/ActivitySearch" className="home-card">
                     <h2>Explore activities</h2>
-                </div>
+                </Link>
 
             </div>
 
