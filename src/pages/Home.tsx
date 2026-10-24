@@ -9,12 +9,15 @@ function Home() {
             <div className="home-cards">
                 <Link to="/TripPlanner" className="home-card">
                     <h2>Plan your next trip</h2>
+                    <p>Choose destination, dates and your overall budget</p>
                 </Link>
                 <Link to="/BudgetTracker" className="home-card">
-                    <h2>Plan your budget</h2>
+                    <h2>Manage your budget</h2>
+                    <p>Plan your travel costs and track your spending</p>
                 </Link>
                 <Link to ="/ActivitySearch" className="home-card">
                     <h2>Explore activities</h2>
+                    <p>Discover what is on at your chosen destination</p>
                 </Link>
 
             </div>
