@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 function Home() {
     return (
         <div>
-            <h1>Feeling like travelling in a savvy way?</h1>
+            <h1>Feeling like travelling the WiseWander way?</h1>
             <p>Plan your next adventure, manage your travel budget, and discover things to do, all in one place.</p>
 
             <div className="home-cards">
