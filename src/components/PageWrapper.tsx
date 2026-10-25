@@ -1,4 +1,4 @@
-import CarouselContainer from "./CarouselContainer";
+import ListContainer from "./ListContainer";
 import PageTitle from "./PageTitle";
 
 
@@ -10,7 +10,7 @@ export default function PageWrapper() {
              <button className = " font-semibold self-center rounded border p-1 px-6 py-2 bg-[#F5E8D4]">Events</button>
              <button className = " font-semibold self-center rounded border p-1 px-6 py-2 bg-[#F5E8D4]">Activities</button>
             </div>
-            <CarouselContainer />
+            <ListContainer />
         </div>
     );
 }
