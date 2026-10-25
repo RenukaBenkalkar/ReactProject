@@ -25,35 +25,64 @@ function Home() {
       <div className="grid grid-cols-1 gap-6 px-6 pb-8 md:grid-cols-3">
         <Link
           to="/TripPlanner"
-          className="rounded-lg bg-[#d97b56] p-6 text-center text-white no-underline"
+          className="overflow-hidden rounded-lg text-center no-underline"
         >
-          <h2 className="text-xl font-bold">
-            Plan your next trip
-            </h2>
-          <p className="mt-3">
-            Choose destination, dates and your overall budget
-          </p>
+          <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
+            <span className="text-4xl text-[#d97b56]" aria-hidden="true">
+              ?
+            </span>
+          </div>
+
+          <div className="bg-[#d97b56] p-6 text-white">
+            <h2 
+            className="text-xl font-bold">
+                Plan your next trip
+                </h2>
+            <p className="mt-3">
+              Choose destination, dates and your overall budget
+            </p>
+          </div>
         </Link>
 
-        <Link 
-        to="/BudgetTracker" 
-        className="rounded-lg bg-[#d97b56] p-6 text-center text-white no-underline">
-          <h2 className="text-xl font-bold">
-            Manage your budget
-            </h2>
-          <p className="mt-3">
-            Plan your travel costs and track your spending
+        <Link
+          to="/BudgetTracker"
+          className="overflow-hidden rounded-lg text-center no-underline"
+        >
+
+        <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
+            <span className="text-4xl text-[#d97b56]" aria-hidden="true">
+              ?
+            </span>
+          </div>
+
+          <div className="bg-[#d97b56] p-6 text-white">
+            <h2 className="text-xl font-bold">
+                Manage your budget
+                </h2>
+            <p className="mt-3">
+              Plan your travel costs and track your spending
             </p>
+          </div>
+
         </Link>
-        <Link 
-        to="/ActivitySearch" 
-        className="rounded-lg bg-[#d97b56] p-6 text-center text-white no-underline">
-          <h2 className="text-xl font-bold">
-            Explore activities
-            </h2>
-          <p className="mt-3">
-            Discover what is on at your chosen destination
+        <Link
+          to="/ActivitySearch"
+           className="overflow-hidden rounded-lg text-center no-underline"
+        >
+          <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
+            <span className="text-4xl text-[#d97b56]" aria-hidden="true">
+              ?
+            </span>
+          </div>
+
+          <div className="bg-[#d97b56] p-6 text-white">
+            <h2 className="text-xl font-bold">
+                Explore activities
+                </h2>
+            <p className="mt-3">
+              Discover what is on at your chosen destination
             </p>
+          </div>
         </Link>
       </div>
     </div>
