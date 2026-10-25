@@ -13,7 +13,7 @@ export default function Navbar() {
         >
             <span  //Logo placeholder
             aria-hidden="true"
-            className="h-7 w-9 rounded-full bg-[#d97955]"
+            className="h-9 w-9 rounded-full bg-[#d97955]"
             />
             <span>WiseWander</span>
         </Link>
@@ -27,7 +27,7 @@ export default function Navbar() {
           to="/"
           end
           className={({ isActive }) =>
-            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+            `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
               isActive ? "underline" : "no-underline"
             }`
           }
@@ -38,7 +38,7 @@ export default function Navbar() {
         <NavLink
           to="/TripPlanner"
           className={({ isActive }) =>
-            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+            `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
               isActive ? "underline" : "no-underline"
             }`
           }
@@ -49,7 +49,7 @@ export default function Navbar() {
         <NavLink
           to="/BudgetTracker"
           className={({ isActive }) =>
-            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+            `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
               isActive ? "underline" : "no-underline"
             }`
           }
@@ -60,7 +60,7 @@ export default function Navbar() {
         <NavLink
           to="/ActivitySearch"
           className={({ isActive }) =>
-            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+            `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
               isActive ? "underline" : "no-underline"
             }`
           }

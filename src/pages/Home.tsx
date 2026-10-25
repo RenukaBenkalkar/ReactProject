@@ -3,24 +3,21 @@ import { Link } from "react-router-dom";
 function Home() {
   return (
     <div>
-      
+      <div className="flex justify-end px-6 pr-12 py-3">
+          <Link
+            to="/Login"
+            className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
+          >
+            Login
+          </Link>
+      </div>
+
       <h1>Feeling like travelling the WiseWander way?</h1>
       <p>
         Plan your next adventure, manage your travel budget, and discover things
         to do, all in one place.
       </p>
 
-    <div>
-        {
-          <Link
-            to="/Login"
-            className="rounded-lg bg-[#d97b56] px-4 py-2 font-bold text-white"
-        >          
-            Login
-          </Link>
-        }
-      </div>
-        
       <div className="home-cards">
         <Link to="/TripPlanner" className="home-card">
           <h2>Plan your next trip</h2>
