@@ -2,64 +2,78 @@ import { NavLink, Link } from "react-router-dom";
 
 export default function Navbar() {
   return (
-    <nav aria-label="Main navigation"
-    className="flex flex-wrap items-center gap-2 bg-[#f5e9d8] px-6 py-10"
-    >
-      <NavLink
-        to="/"
-        end
-        className={({ isActive }) =>
-          `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
-            isActive ? "underline" : "no-underline"
-          }`
-        }
+    <header className="flex flex-wrap items-center justify-between gap-4 bg-[#f5e9d8] px-6 py-2">
+      <nav
+        aria-label="Main navigation"
+        className="flex flex-wrap items-center gap-2 bg-[#f5e9d8] px-6 py-10"
       >
-        Home
-      </NavLink>
+        <NavLink
+          to="/"
+          end
+          className={({ isActive }) =>
+            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+              isActive ? "underline" : "no-underline"
+            }`
+          }
+        >
+          Home
+        </NavLink>
 
-      <NavLink
-        to="/TripPlanner"
-        className={({ isActive }) =>
-          `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
-            isActive ? "underline" : "no-underline"
-          }`
-        }
-      >
-        Trip Planner
-      </NavLink>
+        <NavLink
+          to="/TripPlanner"
+          className={({ isActive }) =>
+            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+              isActive ? "underline" : "no-underline"
+            }`
+          }
+        >
+          Trip Planner
+        </NavLink>
 
-      <NavLink
-        to="/BudgetTracker"
-        className={({ isActive }) =>
-          `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
-            isActive ? "underline" : "no-underline"
-          }`
-        }
-      >
-        Budget Tracker
-      </NavLink>
+        <NavLink
+          to="/BudgetTracker"
+          className={({ isActive }) =>
+            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+              isActive ? "underline" : "no-underline"
+            }`
+          }
+        >
+          Budget Tracker
+        </NavLink>
 
-      <NavLink
-        to="/ActivitySearch"
-        className={({ isActive }) =>
-          `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
-            isActive ? "underline" : "no-underline"
-          }`
-        }
-      >
-        Activity Search
-      </NavLink>
+        <NavLink
+          to="/ActivitySearch"
+          className={({ isActive }) =>
+            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+              isActive ? "underline" : "no-underline"
+            }`
+          }
+        >
+          Activity Search
+        </NavLink>
 
-      <NavLink
-        to="/UserAccount"
-        className={({ isActive }) =>
-          `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
-            isActive ? "underline" : "no-underline"
-          }`
-        }
-      >
-        User Account
-      </NavLink>
-    </nav>
+        <NavLink
+          to="/Login"
+          className={({ isActive }) =>
+            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+              isActive ? "underline" : "no-underline"
+            }`
+          }
+        >
+          Login
+        </NavLink>
+
+        <NavLink
+          to="/UserAccount"
+          className={({ isActive }) =>
+            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
+              isActive ? "underline" : "no-underline"
+            }`
+          }
+        >
+          User Account
+        </NavLink>
+      </nav>
+    </header>
   );
 }
