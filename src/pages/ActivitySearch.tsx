@@ -1,4 +1,4 @@
-import PageWrapper from "../components-alt/PageWrapper";
+import PageWrapper from "../components/PageWrapper";
 
 function ActivitySearch() {
     return (

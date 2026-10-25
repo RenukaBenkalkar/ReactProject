@@ -1,5 +1,5 @@
 export default function PageTitle () {
     return (
-        <h1 className="text-3xl font-bold items-center align-center m-20px"> While you're visiting...</h1>
+        <h1 className="text-3xl self-center font-bold m-20px p-10px"> While you're visiting...</h1>
     )
 }
