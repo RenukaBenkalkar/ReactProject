@@ -3,15 +3,15 @@ import CarouselTitle from "./CarouselTitle";
 
 export default function CarouselContainer () {
     return (
-        <div>
-        <div className="flex flex-col items-start align-start bg-white w-screen min-h-80 m-10"> 
+        <>
+        <div className="flex flex-col items-start align-start bg-white min-h-[300px] border rounded-md p-[10px]" > 
             <CarouselTitle />
-            <CarouselItem />
+            <div className="flex flex-row min-h-[300px] w-full gap-x-[10px]"><CarouselItem /> <CarouselItem /> <CarouselItem /> <CarouselItem /> <CarouselItem /></div>
         </div>
-        <div className="flex flex-col items-start align-start bg-white w-screen min-h-80 m-10"> 
+        <div className="flex flex-col items-start align-start bg-white min-h-[300px] border rounded-md p-[10px]" > 
             <CarouselTitle />
-            <CarouselItem />
+            <div className="flex flex-row min-h-[300px] w-full gap-x-[10px]"><CarouselItem /> <CarouselItem /> <CarouselItem /> <CarouselItem /> <CarouselItem /></div>
         </div>
-        </div>
+        </>
     )
 }
