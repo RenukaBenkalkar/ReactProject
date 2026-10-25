@@ -51,7 +51,7 @@ function Home() {
 
         <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
-              ?
+              $
             </span>
           </div>
 
@@ -71,7 +71,7 @@ function Home() {
         >
           <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
-              ?
+              !
             </span>
           </div>
 
