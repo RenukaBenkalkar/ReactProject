@@ -62,7 +62,7 @@ export default function Navbar() {
           Activity Search
         </NavLink>
 
-        { <NavLink
+        {/* { <NavLink
           to="/Login"
           className={({ isActive }) =>
             `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
@@ -71,19 +71,9 @@ export default function Navbar() {
           }
         >
           Login
-        </NavLink> }
+        </NavLink> } */}
 
-        {/* <NavLink
-          to="/UserAccount"
-          className={({ isActive }) =>
-            `rounded-lg bg-[#d97955] px-4 py-1 text center font-bold text-white ${
-              isActive ? "underline" : "no-underline"
-            }`
-          }
-        >
-          User Account
-        </NavLink> */}
-
+      
       </nav>
     </header>
   );
