@@ -13,10 +13,10 @@ function Home() {
       </div>
     
     <section className="mx-auto max-w-4xl px-6 pb-10 pt-8 text-center">
-      <h1 className="text-3xl font-bold text-[#26343A] md:text-4xl">
+      <h1 className="text-4xl font-bold text-[#26343A]">
         Feeling like travelling the WiseWander way?
     </h1>
-      <p className="mx-auto mt-4 max-w-2xl text-lg leading-relaxed text-gray-700">
+      <p className="mx-auto mt-4 max-w-2xl text-lg text-[#26343A]">
         Plan your next adventure, manage your travel budget, and discover things
         to do, all in one place.
       </p>
