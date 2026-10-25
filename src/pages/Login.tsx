@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-
+import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -24,30 +24,30 @@ return;
   return (
 
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#F5E8D4]">
-      <h1 className=" text-3xl font-bold absolute top-10 ">Travel Planning app</h1>
-      <h2 className="text-3xl font-bold">Log-in to your account</h2>
+      <img src={wisewanderLogo} alt="WiseWander Logo" />
+      <h1 className=" text-6xl font-semibold absolute top-10 ">WiseWander</h1>
+      
+<div className=" flex flex-col gap-4 mt-4 rounded-lg bg-white p-8 w-100">
+<h2 className="text-2xl text-center font-bold ">Log-in to your account</h2>
 
-<div className="flex flex-col gap-6 mt-4 rounded-lg bg-white p-8 w-100">
 
-<label className="font-semibold text-lg"> Email:</label>
+<label className="font-semibold text-lg text-center -mb-2"> Email address</label>
       <input className=" rounded border p-3 text-lg"
-    
         type="email"
         id="email"
-        placeholder="email"
+        placeholder="you@example.com"
         required
         value={email}
         onChange={(e) => setEmail(e.target.value)}
-     
       />
 
 
 
-<label className="font-semibold text-lg">Password: </label>
+<label className="font-semibold text-lg text-center -mb-2 ">Password</label>
       <input className="rounded border p-3 text-lg"
         type="password"
         id="password"
-        placeholder="Password"
+        placeholder="Enter your password"
         required
         value={password}
         onChange={(e) => setPassword(e.target.value)}
@@ -55,11 +55,11 @@ return;
 
 
 {errorMessage && <p className="text-red-500">{errorMessage}</p>}
-      <button className = "self-center rounded border p-1 px-6 py-2"onClick={handleLogin}>Login</button>
+      <button className = " font-semibold self-center rounded border p-1 px-6 py-2 bg-[#F5E8D4]"onClick={handleLogin}>Login</button>
 
       {/* Link it to what renuka titles the register page */}
 
-      <p>Don't have an account?<Link to="/register" className="underline "> Register here</Link> </p>
+      <p className="text-center">Don't have an account? <Link to="/register" className="underline ">Register here</Link> </p>
     </div>
     </div>
   );
