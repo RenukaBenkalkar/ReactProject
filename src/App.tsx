@@ -6,17 +6,12 @@ import BudgetTracker from "./pages/BudgetTracker";
 import ActivitySearch from "./pages/ActivitySearch";
 import UserAccount from "./pages/UserAccount";
 import Login from "./pages/Login";
+import Navbar from "./components/Navbar";
 
 function App() {
   return (
     <Router>
-      <nav>
-        <Link to="/">Home</Link> | <Link to="/TripPlanner">Trip Planner</Link> |{" "}
-        <Link to="/BudgetTracker">Budget Tracker</Link> |{" "}
-        <Link to="/ActivitySearch">Activity Search</Link> |{" "}
-        <Link to="/LogIn">Login</Link> |{" "}
-        <Link to="/UserAccount">User Account</Link>
-      </nav>
+      <Navbar />
 
       <Routes>
         <Route path="/" element={<Home />} />
@@ -26,6 +21,7 @@ function App() {
         <Route path="/UserAccount" element={<UserAccount />} />
         <Route path="/LogIn" element={<Login />} />
       </Routes>
+      
     </Router>
   );
 }
