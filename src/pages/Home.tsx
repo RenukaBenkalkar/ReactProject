@@ -22,10 +22,14 @@ function Home() {
       </p>
 
  </section>
-      <div className="home-cards">
-        <Link to="/TripPlanner" className="home-card">
-          <h2>Plan your next trip</h2>
-          <p>Choose destination, dates and your overall budget</p>
+      <div className="grid grid-cols-1 gap-6 px-6 pb-8 md:grid-cols-3">
+        <Link to="/TripPlanner" className="rounded-lg bg-[#d97b56] p-6 text-center text-white no-underline">
+          <h2 className="text-xl font-bold">
+            Plan your next trip
+            </h2>
+          <p className="mt-3">
+            Choose destination, dates and your overall budget
+          </p>
         </Link>
         <Link to="/BudgetTracker" className="home-card">
           <h2>Manage your budget</h2>
