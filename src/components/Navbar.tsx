@@ -1,4 +1,4 @@
-import { NavLink} from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -8,7 +8,7 @@ export default function Navbar() {
         to="/"
         end
         className={({ isActive }) => (isActive ? "active-link" : "")}
-      >
+        >
         Home
       </NavLink>
 
