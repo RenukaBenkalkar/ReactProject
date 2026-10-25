@@ -7,8 +7,12 @@ export default function Navbar() {
       <NavLink
         to="/"
         end
-        className={({ isActive }) => (isActive ? "active-link" : "")}
-        >
+        className={({ isActive }) =>
+          `rounded-lg bg-[#d97b56] px-4 py-1 text center font-bold text-white ${
+            isActive ? "underline" : "no-underline"
+          }`
+        }
+      >
         Home
       </NavLink>
 
