@@ -12,28 +12,28 @@ function Home() {
         </Link>
       </div>
 
-      <section className="mx-auto max-w-4xl px-6 pb-10 pt-8 text-center">
+      <section className="mx-auto max-w-4xl px-6 pb-10 pt-20 text-center">
         <h1 className="text-4xl font-bold text-[#26343A]">
           Feeling like travelling the WiseWander way?
         </h1>
-        <p className="mx-auto mt-4 max-w-2xl text-lg text-[#26343A]">
+        <p className="mx-auto mt-7 max-w-xl text-lg text-[#26343A]">
           Plan your next adventure, manage your travel budget, and discover
           things to do, all in one place.
         </p>
       </section>
 
-      <div className="grid grid-cols-1 gap-6 px-6 pb-8 md:grid-cols-3">
+      <div className="grid grid-cols-1 gap-10 py-20 px-50 md:grid-cols-3">
         <Link
           to="/TripPlanner"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
-          <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
+          <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
               ?
             </span>
           </div>
 
-          <div className="bg-[#d97b56] p-6 text-white">
+          <div className="bg-[#d97b56] p-10 text-white">
             <h2 
             className="text-xl font-bold">
                 Plan your next trip
@@ -49,13 +49,13 @@ function Home() {
           className="overflow-hidden rounded-lg text-center no-underline"
         >
 
-        <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
+        <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
               $
             </span>
           </div>
 
-          <div className="bg-[#d97b56] p-6 text-white">
+          <div className="bg-[#d97b56] p-10 text-white">
             <h2 className="text-xl font-bold">
                 Manage your budget
                 </h2>
@@ -69,13 +69,13 @@ function Home() {
           to="/ActivitySearch"
            className="overflow-hidden rounded-lg text-center no-underline"
         >
-          <div className="flex h-24 items-center justify-center bg-[#f5e9d8]">
+          <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
               !
             </span>
           </div>
 
-          <div className="bg-[#d97b56] p-6 text-white">
+          <div className="bg-[#d97b56] p-10 text-white">
             <h2 className="text-xl font-bold">
                 Explore activities
                 </h2>
