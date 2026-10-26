@@ -44,7 +44,7 @@ function ActivitySearch() {
     return (
         // <EventsCard event={events} />
         events.map(event => (
-              <EventsCard key={event.id} event={event} />
+              <EventsCard event={event} />
             ))
     );
 }
