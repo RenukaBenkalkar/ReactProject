@@ -64,6 +64,26 @@ function TripPlanner() {
                 />
             </div>
 
+            {/*Trip budget. */}
+            <div className="mt-4">
+                <label
+                htmlFor="budget"
+                className="mb-2 block font-semibold"
+                >
+                    How much would you like to spend?
+                </label>
+
+                <input
+                id="budget"
+                name="budget"
+                type="number"
+                min="0"
+                step="0.01"
+                placeholder="e.g. 500"
+                className="w-full rounded border border-gray-300 bg-white p-3"
+                />
+
+            </div>  
             </section>
         </main>
     );
