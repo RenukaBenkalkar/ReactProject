@@ -1,4 +1,9 @@
+import {useState} from "react";
+
 function TripPlanner() {
+
+  const [destination, setDestination] = useState("");
+
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 text-[#26343a]">
       {/* Introduces the page before the trip details form. */}
@@ -36,6 +41,8 @@ function TripPlanner() {
               name="destination"
               type="text"
               placeholder="e.g. London"
+              value={destination}
+              onChange={(event) => setDestination(event.target.value)}
               className="w-full rounded border border-gray-300 bg-white p-3"
             />
           </div>
@@ -117,7 +124,7 @@ function TripPlanner() {
           <dl className="mt-4 space-y-4">
             <div className="rounded-lg bg-white p-6 text-center">
               <dt className="text-sm">Destination</dt>
-              <dd className="mt-2 font-bold">Not entered yet</dd>
+              <dd className="mt-2 font-bold">{destination || "Not entered yet"}</dd>
             </div>
 
             <div className="rounded-lg bg-white p-6 text-center">
