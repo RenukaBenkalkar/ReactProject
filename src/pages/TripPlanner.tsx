@@ -2,7 +2,10 @@ import {useState} from "react";
 
 function TripPlanner() {
 
-  const [destination, setDestination] = useState("");
+  const [destination, setDestination] = useState(""); // React state to hold the trip destination entered by the user.
+  const [startDate, setStartDate] = useState(""); // React state to hold the trip start date entered by the user.
+  const [endDate, setEndDate] = useState(""); // React state to hold the trip end date entered by the user.
+  const [budget, setBudget] = useState(""); // React state to hold the trip budget entered by the user.
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 text-[#26343a]">
@@ -60,6 +63,8 @@ function TripPlanner() {
               id="startDate"
               name="startDate"
               type="date"
+              value={startDate}
+              onChange={(event) => setStartDate(event.target.value)}
               className="w-full rounded border border-gray-300 bg-white p-3"
             />
           </div>
@@ -76,6 +81,8 @@ function TripPlanner() {
               id="endDate"
               name="endDate"
               type="date"
+              value={endDate}
+              onChange={(event) => setEndDate(event.target.value)}
               className="w-full rounded border border-gray-300 bg-white p-3"
             />
           </div>
@@ -129,7 +136,12 @@ function TripPlanner() {
 
             <div className="rounded-lg bg-white p-6 text-center">
               <dt className="text-sm">Travel dates</dt>
-              <dd className="mt-2 font-bold">Not selected yet</dd>
+              <dd className="mt-2 font-bold"> 
+                {startDate || "Choose start date"}
+                {" to "}
+                {endDate || "Choose end date"}
+            </dd>
+
             </div>
 
             <div className="rounded-lg bg-white p-6 text-center">
