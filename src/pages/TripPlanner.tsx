@@ -103,6 +103,9 @@ function TripPlanner() {
               min="0"
               step="0.01"
               placeholder="e.g. 500"
+              required
+              value={budget}
+              onChange={(event) => setBudget(event.target.value)}
               className="w-full rounded border border-gray-300 bg-white p-3"
             />
           </div>
@@ -116,7 +119,7 @@ function TripPlanner() {
           </button>
         </form>
 
-        {/* Right column: placeholders until we connect React state. */}
+        {/* Right column: Trip summary */}
         <section
           aria-labelledby="trip-summary-heading"
           className="rounded-lg bg-[#F5E9DB] p-6"
@@ -146,8 +149,8 @@ function TripPlanner() {
 
             <div className="rounded-lg bg-white p-6 text-center">
               <dt className="text-sm">Total budget</dt>
-              <dd className="mt-2 font-bold text-[#176B8A]">
-                Not entered yet
+              <dd className="mt-2 font-bold text-2xl text-[#176B8A]">
+                {budget === "" ? "Not entered yet" : `£${budget}`}
               </dd>
             </div>
           </dl>
