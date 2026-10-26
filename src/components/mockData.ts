@@ -5,6 +5,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Bbbbbbbbbb",
@@ -12,6 +14,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Cccccccccc",
@@ -19,6 +23,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Dddddddddd",
@@ -26,6 +32,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Eeeeeeeeee",
@@ -33,6 +41,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Ffffffffff",
@@ -40,6 +50,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Gggggggggg",
@@ -47,6 +59,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Hhhhhhhhhh",
@@ -54,6 +68,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Iiiiiiiiii",
@@ -61,6 +77,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Jjjjjjjjjj",
@@ -68,6 +86,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Kkkkkkkkkk",
@@ -75,6 +95,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Lllllllll",
@@ -82,6 +104,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Mmmmmmmmm",
@@ -89,6 +113,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Nnnnnnnnn",
@@ -96,6 +122,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Ooooooooo",
@@ -103,6 +131,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Ppppppppp",
@@ -110,6 +140,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Qqqqqqqqq",
@@ -117,6 +149,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Rrrrrrrrr",
@@ -124,6 +158,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Sssssssss",
@@ -131,6 +167,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
   {
     name: "Ttttttttt",
@@ -138,6 +176,8 @@ export const Events = [
     time: "7:00pm",
     cost: "£25",
     location: "Concert house",
+    image:
+      "https://www.sciencemuseumgroup.org.uk/sites/default/files/styles/smg_carousel_zoom/public/2023-10/pl-locomotive-cleaners.jpg",
   },
 ];
 

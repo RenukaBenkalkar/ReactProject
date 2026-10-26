@@ -22,7 +22,7 @@ export default function PageWrapper() {
           Activities
         </button>
       </div>
-      <ListContainer items={Events} />
+      <ListContainer items={searching === "Events" ? Events : Activities} />
     </div>
   );
 }
