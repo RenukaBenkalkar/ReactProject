@@ -12,7 +12,7 @@ function TripPlanner() {
                 </p>
             </header>
             {/*Trip destination. */}
-            <section className="mt-6 rounded-lg border border-grey-200 bg-white p-6">
+            <section className="mt-6 rounded-lg border border-gray-200 bg-white p-6">
                 <h2 className="text-xl font-bold">Your trip details</h2>
 
                 <div className="mt-4">
@@ -28,10 +28,42 @@ function TripPlanner() {
                     name="destination"
                     type="text"
                     placeholder="e.g. London"
-                    className="w-full rounded border border-grey-300 bg-white p-3"
+                    className="w-full rounded border border-gray-300 bg-white p-3"
                     />
 
                 </div>
+
+            {/*Trip dates. */}
+            <div className="mt-4">
+                <label 
+                htmlFor="startDate"
+                className="mb-2 block font-semibold"
+                >
+                    Start date
+                </label>
+
+                <input
+                id="startDate"
+                name="startDate"
+                type="date"
+                className="w-full rounded border border-gray-300 bg-white p-3"
+                />
+            </div>  
+            <div className="mt-4">
+                <label 
+                htmlFor="endDate"
+                className="mb-2 block font-semibold"
+                >
+                    End date
+                </label>
+                <input
+                id="endDate"
+                name="endDate"
+                type="date"
+                className="w-full rounded border border-gray-300 bg-white p-3"
+                />
+            </div>
+
             </section>
         </main>
     );
