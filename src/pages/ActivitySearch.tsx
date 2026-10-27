@@ -43,6 +43,7 @@ function ActivitySearch() {
 ];
     return (
         // <EventsCard event={events} />
+        
         events.map(event => (
               <EventsCard event={event} />
             ))
