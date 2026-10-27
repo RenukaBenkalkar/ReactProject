@@ -1,3 +1,15 @@
+// import PageWrapper from "../components/PageWrapper";
+
+// function ActivitySearch() {
+//   return (
+//     <div>
+//       <PageWrapper />
+//     </div>
+//   );
+// }
+
+// export default ActivitySearch;
+
 import EventsCard from "../components/EventsCard";
 function ActivitySearch() {
     const events = [
