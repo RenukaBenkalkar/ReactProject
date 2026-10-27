@@ -1,4 +1,5 @@
 import {useState} from "react";
+import { useNavigate } from "react-router-dom"; 
 
 function TripPlanner() {
 
@@ -6,6 +7,7 @@ function TripPlanner() {
   const [startDate, setStartDate] = useState(""); // React state to hold the trip start date entered by the user.
   const [endDate, setEndDate] = useState(""); // React state to hold the trip end date entered by the user.
   const [budget, setBudget] = useState(""); // React state to hold the trip budget entered by the user.
+  const navigate = useNavigate();
 
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 text-[#26343a]">
@@ -26,7 +28,11 @@ function TripPlanner() {
         {/* Left column: trip details and submit button. */}
         <form
           className="rounded-lg border border-gray-200 bg-white p-6"
-          onSubmit={(event) => event.preventDefault()}
+          onSubmit={(event) => {
+            event.preventDefault(); // Stop the browser's normal submission.
+
+            navigate("/ActivitySearch"); // Open the activity search page.
+          }}
         >
           <h2 className="text-xl font-bold">Your trip details</h2>
 
