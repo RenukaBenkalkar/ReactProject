@@ -19,17 +19,33 @@ test("shows the navigation links on the Home page", () => {
     ).toBeInTheDocument();
 
     expect(
+        screen.getByRole("link", { name: "Home" })
+    ).toHaveAttribute("href", "/");
+
+    expect(
         screen.getByRole("link", { name: "Trip Planner" })
     ).toBeInTheDocument();
+
+    expect(
+        screen.getByRole("link", { name: "Trip Planner" })
+    ).toHaveAttribute("href", "/TripPlanner");
 
     expect(
         screen.getByRole("link", { name: "Budget Tracker" })
     ).toBeInTheDocument();
 
     expect(
+        screen.getByRole("link", { name: "Budget Tracker" })
+    ).toHaveAttribute("href", "/BudgetTracker");
+
+
+    expect(
         screen.getByRole("link", { name: "Activity Search" })
     ).toBeInTheDocument();
 
+    expect(
+        screen.getByRole("link", { name: "Activity Search" })
+    ).toHaveAttribute("href", "/ActivitySearch");
 });
 
 
