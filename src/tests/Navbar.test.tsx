@@ -35,8 +35,12 @@ test("shows the navigation links on the Home page", () => {
 
 test("hides the navigation links on the Login page", () => {
     render(
-        <MemoryRouter initialEntried={["/Login"]}>
+        <MemoryRouter initialEntries={["/Login"]}>
             <Navbar />
         </MemoryRouter>
     );
+
+    expect(
+        screen.queryByRole("navigation", { name: "Main navigation" })
+    ).not.toBeInTheDocument();
 });
