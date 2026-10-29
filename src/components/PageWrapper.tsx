@@ -1,7 +1,7 @@
 import ListContainer from "./ListContainer";
 import PageTitle from "./PageTitle";
 import { useState } from "react";
-import { Events, Activities } from "./mockData";
+import { Events, Attractions, Venues } from "./mockData";
 
 export default function PageWrapper() {
   const [searching, setSearching] = useState("Events");
@@ -16,13 +16,27 @@ export default function PageWrapper() {
           Events
         </button>
         <button
-          className={`font-semibold self-center rounded border p-1 px-6 py-2 ${searching === "Activities" ? "bg-[#D97955] underline" : "bg-[#F5E8D4]"}`}
-          onClick={() => setSearching("Activities")}
+          className={`font-semibold self-center rounded border p-1 px-6 py-2 ${searching === "Attractions" ? "bg-[#D97955] underline" : "bg-[#F5E8D4]"}`}
+          onClick={() => setSearching("Attractions")}
         >
-          Activities
+          Attractions
+        </button>
+        <button
+          className={`font-semibold self-center rounded border p-1 px-6 py-2 ${searching === "Venues" ? "bg-[#D97955] underline" : "bg-[#F5E8D4]"}`}
+          onClick={() => setSearching("Venues")}
+        >
+          Venues
         </button>
       </div>
-      <ListContainer items={searching === "Events" ? Events : Activities} />
+      <ListContainer
+        items={
+          searching === "Events"
+            ? Events
+            : searching === "Attractions"
+              ? Attractions
+              : Venues
+        }
+      />
     </div>
   );
 }
