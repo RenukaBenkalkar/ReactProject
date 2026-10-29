@@ -3,15 +3,7 @@ import { Link } from "react-router-dom";
 function Home() {
   return (
     <div>
-      <div className="flex justify-end px-6 pr-12 py-3">
-        <Link
-          to="/Login"
-          className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
-        >
-          Login
-        </Link>
-      </div>
-
+      
       <section className="mx-auto max-w-4xl px-6 pb-10 pt-20 text-center">
         <h1 className="text-4xl font-bold text-[#26343A]">
           Feeling like travelling the WiseWander way?
