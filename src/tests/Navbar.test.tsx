@@ -22,4 +22,21 @@ test("shows the navigation links on the Home page", () => {
         screen.getByRole("link", { name: "Trip Planner" })
     ).toBeInTheDocument();
 
+    expect(
+        screen.getByRole("link", { name: "Budget Tracker" })
+    ).toBeInTheDocument();
+
+    expect(
+        screen.getByRole("link", { name: "Activity Search" })
+    ).toBeInTheDocument();
+
+});
+
+
+test("hides the navigation links on the Login page", () => {
+    render(
+        <MemoryRouter initialEntried={["/Login"]}>
+            <Navbar />
+        </MemoryRouter>
+    );
 });
