@@ -6,6 +6,7 @@ import BudgetTracker from "./pages/BudgetTracker";
 import ActivitySearch from "./pages/ActivitySearch";
 import UserAccount from "./pages/UserAccount";
 import Login from "./pages/Login";
+import Signin from "./pages/Signin";
 import Navbar from "./components/Navbar";
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
         <Route path="/ActivitySearch" element={<ActivitySearch />} />
         <Route path="/UserAccount" element={<UserAccount />} />
         <Route path="/LogIn" element={<Login />} />
+        <Route path="/Signin" element={<Signin />} />
       </Routes>
       
     </Router>
