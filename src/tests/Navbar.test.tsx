@@ -1,8 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
-import { describe, test, expect } from "@jest/globals";
+import { describe, test, expect, jest } from "@jest/globals";
 import "@testing-library/jest-dom/jest-globals";
 import Navbar from "../components/Navbar";
+
+jest.mock("../assets/wise-wander-logo.svg", () => "test-logo.svg");
+
 
 test("shows the navigation links on the Home page", () => {
     render(
