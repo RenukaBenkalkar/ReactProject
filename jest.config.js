@@ -1,4 +1,5 @@
-module.exports = {
+export default {
     testEnvironment: "jsdom",
-    setupFileEnv:["@testing-library/jest-dom"],
+    setupFiles: ["<rootDir>/jest.setup.js"],
+    setupFilesAfterEnv:["@testing-library/jest-dom"],
 }
