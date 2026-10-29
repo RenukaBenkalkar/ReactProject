@@ -17,4 +17,9 @@ test("shows the navigation links on the Home page", () => {
     expect(
         screen.getByRole("link", { name: "Home" })
     ).toBeInTheDocument();
+
+    expect(
+        screen.getByRole("link", { name: "Trip Planner" })
+    ).toBeInTheDocument();
+
 });
