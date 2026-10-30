@@ -4,9 +4,11 @@ import LocationConfirmation from "../components/LocationConfirmation";
 
 function TripPlanner() {
   const [destination, setDestination] = useState(""); // React state to hold the trip destination entered by the user.
+  const [countryCode, setCountryCode] = useState(""); // React state to hold the trip country code entered by the user.
   const [startDate, setStartDate] = useState(""); // React state to hold the trip start date entered by the user.
   const [endDate, setEndDate] = useState(""); // React state to hold the trip end date entered by the user.
   const [budget, setBudget] = useState(""); // React state to hold the trip budget entered by the user.
+  const [errorMessage, setErrorMessage] = useState(""); // React state to hold error messages.
   const navigate = useNavigate();
 
   return (
@@ -27,14 +29,28 @@ function TripPlanner() {
           className="rounded-lg border border-gray-200 bg-white p-6"
           onSubmit={(event) => {
             event.preventDefault(); // Stop the browser's normal submission.
-
+            if (
+              "" === destination ||
+              "" === countryCode ||
+              "" === startDate ||
+              "" === endDate ||
+              "" === budget
+            ) {
+              setErrorMessage("Please fill in all fields");
+              return;
+            }
             navigate("/ActivitySearch"); // Open the activity search page.
           }}
         >
           <h2 className="text-xl font-bold">Your trip details</h2>
 
           {/* Trip destination. */}
-          <LocationConfirmation />
+          <LocationConfirmation
+            OnLocationClicked={(name, country_code) => {
+              setDestination(name);
+              setCountryCode(country_code);
+            }}
+          />
           {/* Trip dates. */}
           <div className="mt-4">
             <label htmlFor="startDate" className="mb-2 block font-semibold">
@@ -134,6 +150,7 @@ function TripPlanner() {
             plan.
           </p>
         </section>
+        {errorMessage && <p className="text-red-500">{errorMessage}</p>}
       </div>
     </main>
   );

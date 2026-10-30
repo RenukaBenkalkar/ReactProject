@@ -50,6 +50,7 @@ export default function LocationConfirmation(props: {
         type="button"
         // @ts-expect-error waiting for PR: https://github.com/DefinitelyTyped/DefinitelyTyped/issues/74664
         command="show-modal"
+        disabled={destination.length <= 3}
         commandFor="location-dialog"
         className="mt-6 w-40 rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
       >
