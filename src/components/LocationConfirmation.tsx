@@ -1,7 +1,17 @@
 import { useState } from "react";
 
-export default function LocationConfirmation() {
+export default function LocationConfirmation(props: {
+  OnLocationClicked: (a: string, b: string) => void;
+}) {
   const [destination, setDestination] = useState(""); // React state to hold the trip destination entered by the user.
+  const [potentialLocations, setPotentialLocations] = useState<
+    {
+      name: string;
+      admin1: string;
+      country_code: string;
+    }[]
+  >([]); // React state to hold the location options provided by the external API.
+
   return (
     // Question above the user input field
     <div className="mt-4">
@@ -21,15 +31,58 @@ export default function LocationConfirmation() {
       />
 
       {/* Button component that confirms location */}
-      <button command="show-modal" commandfor="my-dialog">
-        Open dialog
+      <button
+        onClick={async () => {
+          const result = await fetch(
+            `https://geocoding-api.open-meteo.com/v1/search?name=${destination}&count=10&language=en&format=json`,
+          );
+          //Will return a readable stream for the body which is a middle state because we can turn the body into json
+          console.log(result);
+          const resultBody = (await result.json()) as {
+            results: {
+              name: string;
+              admin1: string;
+              country_code: string;
+            }[];
+          };
+          setPotentialLocations(resultBody.results);
+        }}
+        type="button"
+        command="show-modal"
+        commandfor="location-dialog"
+        className="mt-6 w-40 rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
+      >
+        Confirm location
       </button>
-
-      <dialog id="my-dialog">
-        <p>This dialog was opened using an invoker command.</p>
-        <button commandfor="my-dialog" command="close">
-          Close
-        </button>
+      {/* Modal component that displays location options */}
+      <dialog
+        id="location-dialog"
+        className="top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded"
+      >
+        <div className="flex flex-col gap-2 p-4">
+          {potentialLocations.map((item) => {
+            return (
+              <button
+                onClick={() => {
+                  props.OnLocationClick(item.name, item.country_code);
+                }}
+                className="rounded-md border h-[45px] justify-center bg-[white] p-[10px] flex"
+              >
+                {item.name}, {item.admin1}, {item.country_code}
+              </button>
+            );
+          })}
+          <div className="flex justify-center">
+            <button
+              className="h-10 w-20 center-self text-sm rounded border p-1 bg-[#176B8A] font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
+              type="button"
+              commandfor="location-dialog"
+              command="close"
+            >
+              Close
+            </button>
+          </div>
+        </div>
       </dialog>
     </div>
   );
