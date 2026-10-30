@@ -48,8 +48,9 @@ export default function LocationConfirmation(props: {
           setPotentialLocations(resultBody.results);
         }}
         type="button"
+        // @ts-expect-error waiting for PR: https://github.com/DefinitelyTyped/DefinitelyTyped/issues/74664
         command="show-modal"
-        commandfor="location-dialog"
+        commandFor="location-dialog"
         className="mt-6 w-40 rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
       >
         Confirm location
@@ -64,7 +65,7 @@ export default function LocationConfirmation(props: {
             return (
               <button
                 onClick={() => {
-                  props.OnLocationClick(item.name, item.country_code);
+                  props.OnLocationClicked(item.name, item.country_code);
                 }}
                 className="rounded-md border h-[45px] justify-center bg-[white] p-[10px] flex"
               >
@@ -76,6 +77,7 @@ export default function LocationConfirmation(props: {
             <button
               className="h-10 w-20 center-self text-sm rounded border p-1 bg-[#176B8A] font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
               type="button"
+              // @ts-expect-error waiting for PR: https://github.com/DefinitelyTyped/DefinitelyTyped/issues/74664
               commandfor="location-dialog"
               command="close"
             >
