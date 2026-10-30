@@ -20,7 +20,7 @@ export default function EventsCard({ event }){
             </li>
 
             <li className="border-b border-black py-3">
-                Price: £{event.price}
+                Price: £{event.priceMin} /{event.priceMax}
             </li>
 
             <li className="py-3">
