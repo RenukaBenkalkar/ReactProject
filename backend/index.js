@@ -1,14 +1,15 @@
-require('dotenv').config();
-
 const express = require("express");
 const cors = require("cors");
 const app = express();
+
+require('dotenv').config();
 
 const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
 app.get("/events", async(req,res) =>{
+    console.log("key:"+ process.env.TICKETMASTER_API_KEY);
 
     const url='https://app.ticketmaster.com/discovery/v2/events.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
     const response = await fetch(url);
@@ -18,7 +19,7 @@ app.get("/events", async(req,res) =>{
       name: event.name,
       date: event.dates?.start?.localDate ?? "Date unavailable",
       time: event.dates?.start?.localTime ?? "Time unavailable",
-      venue:event._embedded?.venues?.[0]?.name ?? "Venue unavailable",
+      venue:event.venues?.[0]?.name ?? "Venue unavailable",
       priceMin: event.priceRanges?.[0]?.min ?? null,
       priceMax: event.priceRanges?.[0]?.max ?? null,
       url:event.url

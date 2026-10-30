@@ -12,6 +12,9 @@
 
 import EventsCard from "../components/EventsCard";
 import EventsList from "../components/EventList";
+import PageTitle from "../components/PageTitle";
+import PageWrapper from "../components/PageWrapper"
+
 function ActivitySearch() {
 //     const events = [
 //   {
@@ -55,11 +58,12 @@ function ActivitySearch() {
 //   },
 // ];
     return (
-        // <EventsCard event={events} />
+        
+        <>
+        <PageTitle />
+        <PageWrapper/>
         <EventsList />
-        // //events.map(event => (
-        //       <EventsCard event={event} />
-        //     ))
+        </>
     );
 }
 

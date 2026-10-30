@@ -7,7 +7,7 @@ export default function PageWrapper() {
   const [searching, setSearching] = useState("Events");
   return (
     <div className="flex flex-col grow bg-[#F5E9D8]">
-   
+    
       <div className="flex flex-row grow bg-[#F5E9D8] p-[10px] gap-[10px]">
         <button
           className={`font-semibold self-center rounded border p-1 px-6 py-2 ${searching === "Events" ? "bg-[#D97955] underline" : "bg-[#F5E8D4]"}`}
