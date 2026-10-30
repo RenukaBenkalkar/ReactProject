@@ -3,15 +3,7 @@ import { Link } from "react-router-dom";
 function Home() {
   return (
     <div>
-      <div className="flex justify-end px-6 pr-12 py-3">
-        <Link
-          to="/Login"
-          className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
-        >
-          Login
-        </Link>
-      </div>
-
+      
       <section className="mx-auto max-w-4xl px-6 pb-10 pt-20 text-center">
         <h1 className="text-4xl font-bold text-[#26343A]">
           Feeling like travelling the WiseWander way?
@@ -34,10 +26,7 @@ function Home() {
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
-            <h2 
-            className="text-xl font-bold">
-                Plan your next trip
-                </h2>
+            <h2 className="text-xl font-bold">Plan your next trip</h2>
             <p className="mt-3">
               Choose destination, dates and your overall budget
             </p>
@@ -48,26 +37,22 @@ function Home() {
           to="/BudgetTracker"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
-
-        <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
+          <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
               $
             </span>
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
-            <h2 className="text-xl font-bold">
-                Manage your budget
-                </h2>
+            <h2 className="text-xl font-bold">Manage your budget</h2>
             <p className="mt-3">
               Plan your travel costs and track your spending
             </p>
           </div>
-
         </Link>
         <Link
           to="/ActivitySearch"
-           className="overflow-hidden rounded-lg text-center no-underline"
+          className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
             <span className="text-4xl text-[#d97b56]" aria-hidden="true">
@@ -76,9 +61,7 @@ function Home() {
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
-            <h2 className="text-xl font-bold">
-                Explore activities
-                </h2>
+            <h2 className="text-xl font-bold">Explore activities</h2>
             <p className="mt-3">
               Discover what is on at your chosen destination
             </p>
