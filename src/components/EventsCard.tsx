@@ -5,14 +5,14 @@ export default function EventsCard({ event }){
 >
         <div className="bg-[#f5e9d8] border-b-2 border-black p-4">
             <h2 className="text-xl font-bold text-black">
-            Event Name: {event.name}
+             {event.name}
             </h2>
         </div>
 
         <div className="bg-[#d97b56] p-5 text-white">
-            <ol className="list-decimal pl-6">
+            <ul className="list-decimal pl-6">
             <li className="border-b border-black py-3">
-                Location: {event.venue}
+                Venue: {event.venue}
             </li>
 
             <li className="border-b border-black py-3">
@@ -33,7 +33,7 @@ export default function EventsCard({ event }){
                 View Details
                 </a>
             </li>
-            </ol>
+            </ul>
         </div>
         </article>
         </>
