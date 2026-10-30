@@ -28,8 +28,10 @@ CREATE TABLE expenses (
     amount DECIMAL(10,2) NOT NULL,
     category VARCHAR(50) NOT NULL,
     user_id INT NOT NULL, 
-    --foreign key to trips(id) will be added once trips table created
-    trip_id INT,
+    trips_id INT NOT NULL, 
+    FOREIGN KEY (trips_id)
+    REFERENCES trips(id),
+
     FOREIGN KEY (user_id) 
     REFERENCES users(id)
 );
