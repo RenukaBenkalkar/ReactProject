@@ -8,7 +8,13 @@ export default function EventsCard({ event }){
              {event.name}
             </h2>
         </div>
-
+        <div className="w-full h-48 object-cover">{event.image && (
+        <img
+          src={event.image}
+          alt={event.name}
+          className="w-full h-48 object-cover"
+        />
+      )}</div>
         <div className="bg-[#d97b56] p-5 text-white">
             <ul className="list-decimal pl-6">
             <li className="border-b border-black py-3">

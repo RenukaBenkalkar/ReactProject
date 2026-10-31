@@ -26,6 +26,7 @@ app.get("/events", async(req,res) =>{
     const events = (data._embedded?.events ?? []).map((event) => ({
       id: event.id,
       name: event.name,
+      image: event.images?.find((img) => img.width >= 500)?.url || event.images?.[0]?.url,
       date: event.dates?.start?.localDate ?? "Date unavailable",
       time: event.dates?.start?.localTime ?? "Time unavailable",
       venue:event.venues?.[0]?.name ?? "Venue unavailable",
@@ -50,6 +51,7 @@ app.get("/events", async(req,res) =>{
     const events = (data._embedded?.attractions ?? []).map((event) => ({
       id: event.id,
       name: event.name,
+      image: event.images?.find((img) => img.width >= 500)?.url || event.images?.[0]?.url,
       date: event.dates?.start?.localDate ?? "Date unavailable",
       time: event.dates?.start?.localTime ?? "Time unavailable",
       venue:event.venues?.[0]?.name ?? "Venue unavailable",
@@ -73,6 +75,7 @@ app.get("/events", async(req,res) =>{
     const events = (data._embedded?.venues ?? []).map((event) => ({
       id: event.id,
       name: event.name,
+      image: event.images?.find((img) => img.width >= 500)?.url || event.images?.[0]?.url,
       date: event.dates?.start?.localDate ?? "Date unavailable",
       time: event.dates?.start?.localTime ?? "Time unavailable",
       venue:event.venues?.[0]?.name ?? "Venue unavailable",
