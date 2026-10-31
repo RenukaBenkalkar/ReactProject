@@ -16,10 +16,10 @@ const [error, setError] = useState("");
     async function fetchEvents() {
     try{
         setLoading(true);
-        
-        const response = await fetch(
-        "http://localhost:3000/attractions"
-      );
+         const response = await fetch(`http://localhost:3000/attractions?city=${city}`);
+      //   const response = await fetch(
+      //   "http://localhost:3000/attractions"
+      // );
        if (!response.ok) {
         throw new Error("Failed to fetch events");
       }

@@ -1,10 +1,30 @@
 import ListContainer from "./ListContainer";
 import PageTitle from "./PageTitle";
+import EventsList from "./EventList";
+import AttrationList from "./AttrationList";
+import VenueList from "./VenueList";
 import { useState } from "react";
-import { Events, Attractions, Venues } from "./mockData";
+
+
+//import { Events, Attractions, Venues } from "./mockData";
 
 export default function PageWrapper() {
+  
   const [searching, setSearching] = useState("Events");
+  function activityType() {
+
+    if (searching === "Attractions") {
+      return <AttrationList />;
+    }
+
+    if (searching === "Venues") {
+      return <VenueList />;
+    }
+
+    return <EventsList />;
+  }
+
+
   return (
     <div className="flex flex-col grow bg-[#F5E9D8]">
     
@@ -28,5 +48,8 @@ export default function PageWrapper() {
           Venues
         </button>
       </div>
-      </div>  );
+      <div>{activityType()}</div>
+      </div> 
+ )
 }
+
