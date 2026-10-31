@@ -24,8 +24,7 @@ return;
   return (
 
     <div className="flex flex-col items-center justify-center min-h-screen bg-[#F5E8D4]">
-      <img src={wisewanderLogo} alt="WiseWander Logo" />
-      <h1 className=" text-6xl font-semibold absolute top-10 ">WiseWander</h1>
+   
       
 <div className=" flex flex-col gap-4 mt-4 rounded-lg bg-white p-8 w-100">
 <h2 className="text-2xl text-center font-bold ">Log-in to your account</h2>
