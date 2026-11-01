@@ -28,6 +28,7 @@ function TripPlanner() {
         <form
           className="rounded-lg border border-gray-200 bg-white p-6"
           onSubmit={(event) => {
+            const id = 1; // Currently hardocded but needs to be set to a retturned trip id when trip submitted to
             event.preventDefault(); // Stop the browser's normal submission.
             if (
               "" === destination ||
@@ -39,7 +40,7 @@ function TripPlanner() {
               setErrorMessage("Please fill in all fields");
               return;
             }
-            navigate("/ActivitySearch"); // Open the activity search page.
+            navigate(`/ActivitySearch/${id}`); // Open the activity search page.
           }}
         >
           <h2 className="text-xl font-bold">Your trip details</h2>
