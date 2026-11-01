@@ -58,7 +58,7 @@ return;
 
       {/* Link it to what renuka titles the register page */}
 
-      <p className="text-center">Don't have an account? <Link to="/register" className="underline ">Register here</Link> </p>
+      <p className="text-center">Don't have an account? <Link to="/Signin" className="underline ">Register here</Link> </p>
     </div>
     </div>
   );

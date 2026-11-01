@@ -58,14 +58,10 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Div for logo element */}
+      {/* Div for logo element - invert will be used in logo component to invert logo depending on if it is in the nav or footer as a stylistic choice */}
       <div className="flex justify-end items-center">
         <Logo invert={true} />
       </div>
     </footer>
   );
 }
-
-//githubg
-//CFG
-//Logo can be own component
