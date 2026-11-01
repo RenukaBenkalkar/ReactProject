@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import wisewanderLogo from "../assets/wise-wander-logo.svg";
+
 
 type LoginProps = {
   onLogin: () => void;
