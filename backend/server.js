@@ -66,6 +66,54 @@ app.post("/api/users", async (req, res) => {
   }
 });
 
+app.post("/api/login", async (req, res) => {
+  try {
+    const { email, password } = req.body ?? {};
+
+    if (
+      typeof email !== "string" ||
+      typeof password !== "string" ||
+      !email.trim() ||
+      !password
+    ) {
+      return res.status(400).json({
+        message: "Email and password are required",
+      });
+    }
+
+    //find user by email and check the password matches
+    const [rows] = await pool
+      .promise()
+      .execute(
+        "SELECT fullName, email, password FROM users WHERE email = ? LIMIT 1",
+        [email.trim()],
+      );
+
+    const user = rows[0];
+
+    if (!user || user.password !== password) {
+      return res.status(401).json({
+        message: "Invalid email or password",
+      });
+    }
+
+    return res.status(200).json({
+      message: "Login successful",
+      user: {
+        fullName: user.fullName,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    console.error("Login error", error);
+
+    return res.status(500).json({
+      message: "Unable to log in",
+    });
+  }
+});
+
+
 //get events
 app.get("/events", async (req, res) => {
   console.log("event key:" + process.env.TICKETMASTER_API_KEY);
@@ -150,6 +198,7 @@ app.get("/venues", async (req, res) => {
 
   res.json(events);
 });
+
 app.listen(3000, () => {
   console.log("Server running on http://localhost:3000");
 });
