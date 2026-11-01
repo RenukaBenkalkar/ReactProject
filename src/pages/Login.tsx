@@ -1,17 +1,22 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
-const Login = () => {
+
+type LoginProps = {
+  onLogin: () => void;
+};
+
+const Login = ({ onLogin }: LoginProps) => { 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    setErrorMessage("");
+
     if ("" === email || "" === password) {
       setErrorMessage("Please fill in all fields");
-  
       return;
     } 
     if (!email.includes("@") || !email.includes(".")) {
@@ -19,7 +24,33 @@ setErrorMessage("Please enter a valid email address");
 return;
     }
    
-    navigate("/"); }
+    try {
+      const response = await fetch("http://localhost:3000/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(result.message || "Login failed");
+        return;
+      }
+
+      onLogin();
+      navigate("/");
+      
+    } catch (error) {
+      console.error("Login request failed", error);
+      setErrorMessage("Unable to log in, please try again.");
+    }
+    };
 
   return (
 

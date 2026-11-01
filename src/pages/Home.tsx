@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import tripIcon from "../assets/plan-your-next-trip.svg";
+import budgetIcon from "../assets/manage-your-budget.svg";
+import activityIcon from "../assets/explore-activities.svg";
 
 function Home() {
   return (
@@ -19,10 +22,13 @@ function Home() {
           to="/TripPlanner"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
-          <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
-            <span className="text-4xl text-[#d97b56]" aria-hidden="true">
-              ?
-            </span>
+          <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
+            <img
+              src={tripIcon}
+              alt=""
+              className="h-30 w-30"
+              aria-hidden="true"
+              />
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
@@ -37,10 +43,14 @@ function Home() {
           to="/BudgetTracker"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
-          <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
-            <span className="text-4xl text-[#d97b56]" aria-hidden="true">
-              $
-            </span>
+
+        <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
+             <img
+              src={budgetIcon}
+              alt=""
+              className="h-30 w-30"
+              aria-hidden="true"
+              />
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
@@ -54,10 +64,13 @@ function Home() {
           to="/ActivitySearch"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
-          <div className="flex h-34 items-center justify-center bg-[#f5e9d8]">
-            <span className="text-4xl text-[#d97b56]" aria-hidden="true">
-              !
-            </span>
+          <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
+             <img
+              src={activityIcon}
+              alt=""
+              className="h-30 w-30"
+              aria-hidden="true"
+              />
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
