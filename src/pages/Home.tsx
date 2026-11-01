@@ -32,10 +32,7 @@ function Home() {
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
-            <h2 
-            className="text-xl font-bold">
-                Plan your next trip
-                </h2>
+            <h2 className="text-xl font-bold">Plan your next trip</h2>
             <p className="mt-3">
               Choose destination, dates and your overall budget
             </p>
@@ -57,18 +54,15 @@ function Home() {
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
-            <h2 className="text-xl font-bold">
-                Manage your budget
-                </h2>
+            <h2 className="text-xl font-bold">Manage your budget</h2>
             <p className="mt-3">
               Plan your travel costs and track your spending
             </p>
           </div>
-
         </Link>
         <Link
           to="/ActivitySearch"
-           className="overflow-hidden rounded-lg text-center no-underline"
+          className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
              <img
@@ -80,9 +74,7 @@ function Home() {
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
-            <h2 className="text-xl font-bold">
-                Explore activities
-                </h2>
+            <h2 className="text-xl font-bold">Explore activities</h2>
             <p className="mt-3">
               Discover what is on at your chosen destination
             </p>

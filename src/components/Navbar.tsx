@@ -1,7 +1,11 @@
 import { NavLink, Link, useLocation } from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
-export default function Navbar() {
+type NavbarProps = {
+  isLoggedIn:boolean;
+}
+
+export default function Navbar( { isLoggedIn }: NavbarProps) {
   const location = useLocation();
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
@@ -21,7 +25,7 @@ export default function Navbar() {
           aria-label="Main navigation"
           className="flex flex-wrap items-center gap-2 bg-[#f5e9d8] px-6 py-3"
         >
-          {isHomePage && (
+          {isHomePage && !isLoggedIn && (
             <NavLink
               to="Login"
               end
