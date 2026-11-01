@@ -82,6 +82,16 @@ app.post("/api/login", async (req, res) => {
   }
 })
 
+//find user by email and check the password matches
+const [rows] = await pool
+.promise()
+.execute(
+  "SELECT fullName, email, password FROM users WHERE email = ? LIMIT 1",
+  [email.trim()]
+);
+
+
+
 app.listen(3000, () => {
 console.log("Server running on http://localhost:3000");
 });
