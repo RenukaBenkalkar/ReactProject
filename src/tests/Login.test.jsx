@@ -10,3 +10,15 @@ function renderLogin() {
     </MemoryRouter>
   );
 }
+
+test("shows an error when login fields are empty", () => {
+  renderLogin();
+
+   fireEvent.click(screen.getByRole("button", { name: "Login" }));
+
+  expect(
+    screen.getByText("Please fill in all fields")
+  ).toBeInTheDocument();
+});
+
+
