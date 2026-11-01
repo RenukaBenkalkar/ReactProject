@@ -2,7 +2,11 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
-const Login = () => {
+type LoginProps = {
+  onLogin: () => void;
+};
+
+const Login = ({ onLogin }: LoginProps) => { 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
@@ -39,7 +43,9 @@ return;
         return;
       }
 
+      onLogin();
       navigate("/");
+      
     } catch (error) {
       console.error("Login request failed", error);
       setErrorMessage("Unable to log in, please try again.");
