@@ -19,4 +19,28 @@ test("shows an error when login fields are empty", () => {
   ).toBeInTheDocument();
 });
 
+test("shows an error when the email is invalid", () => {
+  render(
+    <MemoryRouter>
+      <Login onLogin={jest.fn()} />
+    </MemoryRouter>
+  );
+  
+  fireEvent.change(
+    screen.getByPlaceholderText("you@example.com"),
+    { target: { value: "invalid-email "} }
+ );
 
+ fireEvent.change(
+  screen.getByPlaceholderText("Enter your password"),
+  { target: { value: "example-password" } }
+ );
+
+ fireEvent.click(
+  screen.getByRole("button", { name: "Login" })
+ );
+
+ expect(
+  screen.getByText("Please enter a valid email address")
+ ).toBeInTheDocument();
+});
