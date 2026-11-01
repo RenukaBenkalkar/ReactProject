@@ -8,10 +8,11 @@ const Login = () => {
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
 
-  const handleLogin = () => {
+  const handleLogin = async () => {
+    setErrorMessage("");
+
     if ("" === email || "" === password) {
       setErrorMessage("Please fill in all fields");
-  
       return;
     } 
     if (!email.includes("@") || !email.includes(".")) {
@@ -19,7 +20,20 @@ setErrorMessage("Please enter a valid email address");
 return;
     }
    
-    navigate("/"); }
+    try {
+      const response = await fetch("http://localhost:3000/api/login", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: email.trim(),
+          password,
+        }),
+      });
+
+      
+    }
 
   return (
 
