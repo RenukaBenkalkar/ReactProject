@@ -32,8 +32,19 @@ return;
         }),
       });
 
-      
+      const result = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(result.message || "Login failed");
+        return;
+      }
+
+      navigate("/");
+    } catch (error) {
+      console.error("Login request failed", error);
+      setErrorMessage("Unable to log in, please try again.");
     }
+    };
 
   return (
 
