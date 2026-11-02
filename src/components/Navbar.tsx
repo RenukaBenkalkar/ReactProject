@@ -27,9 +27,11 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
 
       onLogout();
       navigate("/");
-
+    } catch(error) {
+      console.error("Logout failed", error);
+      alert("Unable to log out");
     }
-  }
+  };
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 bg-[#f5e9d8] px-7 py-10">
@@ -103,7 +105,18 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
             }
           >
             Activity Search
-          </NavLink>
+          </NavLink>          
+
+            {isLoggedIn && (
+              <button
+               type="button"
+               onClick={doLogout}
+               className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
+               >
+                Logout
+               </button>
+            )}
+
         </nav>
       )}
     </header>
