@@ -4,8 +4,26 @@ const cors = require("cors");
 
 const mysql = require("mysql2");
 
+const session = require("express-session");
+
+const app = express();
+
 //.evn file
 require("dotenv").config();
+
+//sessionID
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: false,
+    },
+  }),
+);
 
 //sql connection pool
 const pool = mysql.createPool({
@@ -18,11 +36,10 @@ const pool = mysql.createPool({
   queueLimit: 0,
 });
 
-const app = express();
-
 app.use(
   cors({
     origin: "http://localhost:5173",
+    credentials: true,
   }),
 );
 app.use(express.json());
@@ -85,7 +102,7 @@ app.post("/api/login", async (req, res) => {
     const [rows] = await pool
       .promise()
       .execute(
-        "SELECT fullName, email, password FROM users WHERE email = ? LIMIT 1",
+        "SELECT id, fullName, email, password FROM users WHERE email = ? LIMIT 1",
         [email.trim()],
       );
 
@@ -97,9 +114,12 @@ app.post("/api/login", async (req, res) => {
       });
     }
 
+    req.session.userId = user.id;
+
     return res.status(200).json({
       message: "Login successful",
       user: {
+        userId: user.id,
         fullName: user.fullName,
         email: user.email,
       },
@@ -111,6 +131,23 @@ app.post("/api/login", async (req, res) => {
       message: "Unable to log in",
     });
   }
+});
+
+
+//API route for logging out
+app.post("/api/logout", (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({ 
+        message:"Unable to log out",
+      });
+    }
+    res.clearCookie("connect.sid");
+
+    return res.json({ 
+      message: "Logged out",
+    });
+});
 });
 
 //API routes for buget page
