@@ -1,11 +1,30 @@
 import { render, screen, fireEvent } from "@testing-library/react";
-import { test, expect } from "@jest/globals";
+import { test, expect, beforeEach, jest} from "@jest/globals";
 import "@testing-library/jest-dom/jest-globals";
 import BudgetTracker from "../pages/BudgetTracker";
 
 
+
+beforeEach(() => {
+    Object.defineProperty(globalThis, "fetch", {
+        configurable: true,
+        value: jest.fn (async(_url: string, options?: RequestInit) => ({
+            ok: true,
+            json: async () => {
+                if (options?.method === "POST") {
+                    return {expenseId: 1};
+                }
+                return [];
+            },
+        })),
+    })
+}
+
+)
+
+
 test("Displays the budget tracker page", () => {
-    render(<BudgetTracker />);
+    render(<BudgetTracker userId={1} tripId={1} />);
 
 expect(
     screen.getByText("Budget Tracker")
@@ -24,7 +43,7 @@ expect(
 //
 
 test("Displays the budgets input", () => {
-    render(<BudgetTracker />);
+    render(<BudgetTracker userId={1} tripId={1} />);
 
     expect(
         screen.getByPlaceholderText("£0.00")
@@ -33,7 +52,7 @@ test("Displays the budgets input", () => {
 
 
 test("Displays the expense description", () => {
-    render(<BudgetTracker />);
+    render(<BudgetTracker userId={1} tripId={1} />);
 
     expect(
         screen.getByPlaceholderText("Expense description")
@@ -41,7 +60,7 @@ test("Displays the expense description", () => {
     });
 
     test ("Displays the expense amount inputted", () => {
-render(<BudgetTracker />);
+render(<BudgetTracker userId={1} tripId={1} />);
 
 expect(
     screen.getByPlaceholderText("Expense amount")
@@ -49,7 +68,7 @@ expect(
     });
 
 test("Displays the add expense button", () => {
-    render(<BudgetTracker />);
+    render(<BudgetTracker userId={1} tripId={1} />);
 
     expect (
         screen.getByRole("button", {name: /Add expense/i})
@@ -58,7 +77,7 @@ test("Displays the add expense button", () => {
 
 
 test ("Shows an error when the expense fields are empty", () => {
-    render(<BudgetTracker />);
+    render(<BudgetTracker userId={1} tripId={1} />);
 
     fireEvent.click(
         screen.getByRole("button", {name: /Add expense/i})
@@ -70,8 +89,8 @@ test ("Shows an error when the expense fields are empty", () => {
 });
 
 //to check that a valid expense is added to the 'Recent Expenses'
-test ("Adds an expense to recent expenses", () => {
-    render(<BudgetTracker />);
+test ("Adds an expense to recent expenses", async () => {
+    render(<BudgetTracker userId={1} tripId={1} />);
 
     fireEvent.change(
         screen.getByPlaceholderText("Expense description"),
@@ -90,7 +109,7 @@ test ("Adds an expense to recent expenses", () => {
 
 
 fireEvent.click(screen.getByRole("button", {name: /Add expense/i}));
-expect (screen.getByText("Chips")).toBeInTheDocument();
+expect (await screen.findByText("Chips")).toBeInTheDocument();
 
 });
 

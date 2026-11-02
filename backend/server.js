@@ -114,15 +114,118 @@ app.post("/api/login", async (req, res) => {
 });
 
 
+
+//API routes for buget page
+app.post("/api/expenses", async (req, res) => {
+  try {
+    const {description, amount, category, user_id, trips_id} = req.body;
+  
+if (
+  //if any of the entries are missing or invalid
+
+  //desc. must be text
+  typeof description !== "string" ||
+  //check if its empty or only has white text
+  description.trim() === "" ||
+
+  //if no category was selected
+  !category ||
+  //amount has no value
+  amount === null ||
+  //or if amount is empty 
+  amount === "" ||
+//not empty or a negative number
+Number(amount) <= 0 ||
+
+  //check if the amount is a valid number
+  !Number.isFinite(Number(amount)) ||
+  //user and trip ID must be a whole number
+  !Number.isInteger(user_id) ||
+  !Number.isInteger(trips_id) ||
+  user_id <= 0 ||
+  trips_id <= 0
+) {
+  return res.status(400).json({
+    message: "Please provide valid expense details",
+  });
+}
+
+//SQL link
+const sql = `
+INSERT INTO expenses (description, amount, category, user_id, trips_id)
+VALUES (?,?,?,?,?)`;
+
+const [result] = await pool.promise().execute(sql, [
+  description.trim(),
+  Number(amount),
+  category,
+  user_id,
+  trips_id,
+]);
+
+return res.status(201).json ({
+  message: "Expense added successfully",
+  expenseId: result.insertId,
+});
+
+}catch (error) {
+  console.log("Error adding expense: ", error);
+
+  return res.status(500).json({
+    message: "Unable to add expense",
+  });
+}
+
+});
+
+
+app.get("/api/expenses", async (req, res) => {
+  try {
+    const {user_id, trips_id} = req.query;
+
+
+if (!user_id || !trips_id) {
+  return res.status(400).json({
+    message: "User ID and trip ID are required",
+  })
+}
+const sql = `SELECT * FROM expenses WHERE user_id = ? AND trips_id = ?`;
+
+const [rows] = await pool.promise().execute(sql, [
+  user_id, trips_id,
+]);
+
+//return the expenses back to the frontend
+return res.status(200).json(rows);
+
+
+  } catch (error) {
+    console.log("Error getting expenses:" , error);
+
+    return res.status(500).json ({
+      message: "Unable to get expenses",
+    });
+  }
+});
+
+
+
+
+
+
+
+
+
 //get events
 app.get("/events", async (req, res) => {
   console.log("event key:" + process.env.TICKETMASTER_API_KEY);
 
   const city = req.query.city || "Leeds";
+  const country_code = req.query.country_code || "GB";
 
   //console.log("Selected city:", city);
 
-  const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=GB`;
+  const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&${country_code}`;
 
   // console.log ("path: "+url)
 
@@ -148,10 +251,11 @@ app.get("/events", async (req, res) => {
 app.get("/attractions", async (req, res) => {
   console.log("attraction key:" + process.env.TICKETMASTER_API_KEY);
   const city = req.query.city || "Leeds";
+  const country_code = req.query.country_code || "GB";
 
   //console.log("Selected city:", city);
 
-  const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=GB`;
+  const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&${country_code}`;
 
   //const url='https://app.ticketmaster.com/discovery/v2/attractions.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
@@ -175,10 +279,11 @@ app.get("/attractions", async (req, res) => {
 app.get("/venues", async (req, res) => {
   console.log("venues key:" + process.env.TICKETMASTER_API_KEY);
   const city = req.query.city || "Leeds";
+  const country_code = req.query.country_code || "GB";
 
   //console.log("Selected city:", city);
 
-  const url = `https://app.ticketmaster.com/discovery/v2/venues.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=GB`;
+  const url = `https://app.ticketmaster.com/discovery/v2/venues.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}`;
   //const url='https://app.ticketmaster.com/discovery/v2/venues.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
   const data = await response.json();
@@ -261,6 +366,20 @@ app.post("/api/trips", async (req, res) => {
       });
   }
 }); // End of save trip route.
+// Call to external API to get country code
+app.get("/country-code", async (req, res) => {
+  try {
+    const destination = req.query.destination;
+    const result = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${destination}&count=10&language=en&format=json`,
+    );
+    const data = await result.json();
+    res.json(data);
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Server error");
+  }
+});
 
 app.listen(3000, () => {
   console.log("Server running on http://localhost:3000");
