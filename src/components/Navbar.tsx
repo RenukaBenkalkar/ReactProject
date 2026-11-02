@@ -3,9 +3,10 @@ import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
 type NavbarProps = {
   isLoggedIn: boolean;
+  onLogout: () => void;
 };
 
-export default function Navbar({ isLoggedIn }: NavbarProps) {
+export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
   const location = useLocation();
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
