@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-
+import { useLocation } from "react-router-dom";
 
 // To define Expense type prior to using it
 type Expense = {
@@ -17,7 +17,9 @@ type BudgetTrackerProps = {
 
 
 const BudgetTracker = ({userId, tripId}: BudgetTrackerProps) => {
-  const [budget, setBudget] = useState("");
+  // const [budget, setBudget] = useState(""); changed to get budget from location state - SRM
+  const location = useLocation();
+  const [budget, setBudget] = useState<string> (location.state?.budget ??""); // Start with the budget sent from Trip Planner.
   const [expenses, setExpenses] = useState < Expense[] > ([]);
   const [expenseDescription, setExpenseDescription] = useState("");
   const [expenseAmount, setExpenseAmount] = useState("");
