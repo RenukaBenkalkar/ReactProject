@@ -20,3 +20,14 @@ FROM users
 WHERE email = 'safiya.trip.test@example.com';
 
 -- Next: add checks for saving and reading a trip.
+-- Check the trip created by our Postman request.
+SELECT
+    id,
+    userId,
+    destination,
+    countryCode,
+    startDate,
+    endDate,
+    budget
+FROM travel.trips
+WHERE id = 1;
