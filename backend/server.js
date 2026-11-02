@@ -204,7 +204,7 @@ app.post("/api/trips", async (req, res) => {
   try {
     // Get the trip details sent to the server
     const {
-      userId,
+      userId = null, // Use NULL when no user ID is supplied.
       destination,
       countryCode,
       startDate,
@@ -214,7 +214,6 @@ app.post("/api/trips", async (req, res) => {
    // Check that all required details were provided.
    // A budget of 0 is allowed.
     if (
-      !userId ||
       !destination || 
       !countryCode ||
       !startDate ||
