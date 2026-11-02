@@ -13,7 +13,7 @@ CREATE TABLE users (
 
 CREATE TABLE trips (
     id INT AUTO_INCREMENT PRIMARY KEY, -- Give each trip its own unique ID
-    userId INT NOT NULL, -- Keep track of which user the trip belongs to.
+    userId INT NULL, -- Optional: guests can plan without an account.
     destination VARCHAR(255) NOT NULL, -- The place the user wants to visit.
     countryCode VARCHAR(255) NOT NULL, -- The country code associated with the location.
     startDate DATE NOT NULL, -- The date the trip is scheduled to start.
