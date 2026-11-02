@@ -1,5 +1,4 @@
-import { useState } from "react";
-import React from "react";
+import { useState, useEffect } from "react";
 
 
 // To define Expense type prior to using it
@@ -10,8 +9,14 @@ type Expense = {
   category: string;
 }
 
+type BudgetTrackerProps = {
+  userId: number;
+  tripId: number;
+};
 
-const BudgetTracker = () => {
+
+
+const BudgetTracker = ({userId, tripId}: BudgetTrackerProps) => {
   const [budget, setBudget] = useState("");
   const [expenses, setExpenses] = useState < Expense[] > ([]);
   const [expenseDescription, setExpenseDescription] = useState("");
@@ -19,13 +24,43 @@ const BudgetTracker = () => {
   const [expenseCategory, setExpenseCategory] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
 
+
+useEffect (() => { 
+  const getExpenses = async () => {
+    try {
+      const response = await fetch(
+        `http://localhost:3000/api/expenses?user_id=${userId}&trips_id=${tripId}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Unable to load expenses");
+      }
+      const data = await response.json();
+
+      setExpenses(data.map((expense: Expense) => ({
+        ...expense,
+        id: String(expense.id),
+        amount: Number(expense.amount),
+      })
+    
+    ));
+    }
+  catch (error) {
+    console.log("Error loading expenses:", error);
+  }
+  };
+  getExpenses();
+}, [userId, tripId]);
+
+
+
   //Need to be able to calculate total spent & then the remaining budget
   //total spent
   const totalSpent = expenses.reduce((currentTotal, expenses) => currentTotal + expenses.amount, 0);
   //remaining budget
   const remainingBudget = Number(budget) - totalSpent;
 
-  const handleAddExpense = () => {
+  const handleAddExpense = async () => {
     if ("" === expenseDescription || "" === expenseAmount || "" === expenseCategory) {
       setErrorMessage("Please fill in all fields");
       return;
@@ -35,12 +70,45 @@ const BudgetTracker = () => {
       return;
     }
 
-    const newExpense: Expense = {
-      id: Date.now().toString(36),
-      description: expenseDescription,
-      amount: Number(expenseAmount),
-      category: expenseCategory,
-    };
+
+
+//save the expense to mysql through our backend
+
+try {
+
+
+
+const response = await fetch ("http://localhost:3000/api/expenses", {
+  method: "POST",
+headers: {
+  "Content-Type": "application/json",
+},
+body: JSON.stringify({
+  description: expenseDescription,
+  amount: Number(expenseAmount),
+  category: expenseCategory,
+  user_id: userId,
+  trips_id: tripId,
+}),
+
+})
+
+if (!response.ok) {
+  setErrorMessage("Unable to save expense");
+  return;
+}
+
+const data = await response.json();
+
+const newExpense : Expense = {
+  id: String(data.expenseId),
+  description: expenseDescription,
+  amount: Number(expenseAmount),
+  category: expenseCategory,
+};
+
+
+
 
     //to add new expenses to 'recent expenses'
     setExpenses([...expenses, newExpense]);
@@ -48,6 +116,13 @@ const BudgetTracker = () => {
     setExpenseAmount("");
     setExpenseCategory("")
     setErrorMessage("");
+
+  } catch (error) {
+    console.log("Error saving expense:", error);
+    setErrorMessage("Could not connect to the server");
+  }
+
+
   };
 
 
@@ -122,6 +197,7 @@ const BudgetTracker = () => {
             <option>Food</option>
             <option>Souveniers</option>
             <option>Accommodation</option>
+          
             <option>Transport</option>
             <option>Other</option>
           </select>

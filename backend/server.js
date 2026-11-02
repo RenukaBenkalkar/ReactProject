@@ -113,6 +113,109 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
+
+
+//API routes for buget page
+app.post("/api/expenses", async (req, res) => {
+  try {
+    const {description, amount, category, user_id, trips_id} = req.body;
+  
+if (
+  //if any of the entries are missing or invalid
+
+  //desc. must be text
+  typeof description !== "string" ||
+  //check if its empty or only has white text
+  description.trim() === "" ||
+
+  //if no category was selected
+  !category ||
+  //amount has no value
+  amount === null ||
+  //or if amount is empty 
+  amount === "" ||
+//not empty or a negative number
+Number(amount) <= 0 ||
+
+  //check if the amount is a valid number
+  !Number.isFinite(Number(amount)) ||
+  //user and trip ID must be a whole number
+  !Number.isInteger(user_id) ||
+  !Number.isInteger(trips_id) ||
+  user_id <= 0 ||
+  trips_id <= 0
+) {
+  return res.status(400).json({
+    message: "Please provide valid expense details",
+  });
+}
+
+//SQL link
+const sql = `
+INSERT INTO expenses (description, amount, category, user_id, trips_id)
+VALUES (?,?,?,?,?)`;
+
+const [result] = await pool.promise().execute(sql, [
+  description.trim(),
+  Number(amount),
+  category,
+  user_id,
+  trips_id,
+]);
+
+return res.status(201).json ({
+  message: "Expense added successfully",
+  expenseId: result.insertId,
+});
+
+}catch (error) {
+  console.log("Error adding expense: ", error);
+
+  return res.status(500).json({
+    message: "Unable to add expense",
+  });
+}
+
+});
+
+
+app.get("/api/expenses", async (req, res) => {
+  try {
+    const {user_id, trips_id} = req.query;
+
+
+if (!user_id || !trips_id) {
+  return res.status(400).json({
+    message: "User ID and trip ID are required",
+  })
+}
+const sql = `SELECT * FROM expenses WHERE user_id = ? AND trips_id = ?`;
+
+const [rows] = await pool.promise().execute(sql, [
+  user_id, trips_id,
+]);
+
+//return the expenses back to the frontend
+return res.status(200).json(rows);
+
+
+  } catch (error) {
+    console.log("Error getting expenses:" , error);
+
+    return res.status(500).json ({
+      message: "Unable to get expenses",
+    });
+  }
+});
+
+
+
+
+
+
+
+
+
 //get events
 app.get("/events", async (req, res) => {
   console.log("event key:" + process.env.TICKETMASTER_API_KEY);
