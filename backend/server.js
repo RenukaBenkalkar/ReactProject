@@ -135,14 +135,19 @@ app.post("/api/login", async (req, res) => {
 
 
 //API route for logging out
-app.post("/api/logout", async (req, res) => {
-  req.session.destroy((error)) => {
-    if(error) {
-      return res.status(500).json({ message:"Unable to log out" });
+app.post("/api/logout", (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({ 
+        message:"Unable to log out",
+      });
     }
     res.clearCookie("connect.sid");
-    return res.json({ message: "Logged out" });
-}
+
+    return res.json({ 
+      message: "Logged out",
+    });
+});
 });
 
 //API routes for buget page
