@@ -34,7 +34,7 @@ export default function LocationConfirmation(props: {
       <button
         onClick={async () => {
           const result = await fetch(
-            `https://geocoding-api.open-meteo.com/v1/search?name=${destination}&count=10&language=en&format=json`,
+            `http://localhost:3000/country-code?destination=${destination}`,
           );
           //Will return a readable stream for the body which is a middle state because we can turn the body into json
           console.log(result);

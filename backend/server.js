@@ -114,6 +114,7 @@ app.post("/api/login", async (req, res) => {
 });
 
 
+
 //API routes for buget page
 app.post("/api/expenses", async (req, res) => {
   try {
@@ -215,16 +216,16 @@ return res.status(200).json(rows);
 
 
 
-
 //get events
 app.get("/events", async (req, res) => {
   console.log("event key:" + process.env.TICKETMASTER_API_KEY);
 
   const city = req.query.city || "Leeds";
+  const country_code = req.query.country_code || "GB";
 
   //console.log("Selected city:", city);
 
-  const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=GB`;
+  const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&${country_code}`;
 
   // console.log ("path: "+url)
 
@@ -250,10 +251,11 @@ app.get("/events", async (req, res) => {
 app.get("/attractions", async (req, res) => {
   console.log("attraction key:" + process.env.TICKETMASTER_API_KEY);
   const city = req.query.city || "Leeds";
+  const country_code = req.query.country_code || "GB";
 
   //console.log("Selected city:", city);
 
-  const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=GB`;
+  const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&${country_code}`;
 
   //const url='https://app.ticketmaster.com/discovery/v2/attractions.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
@@ -277,10 +279,11 @@ app.get("/attractions", async (req, res) => {
 app.get("/venues", async (req, res) => {
   console.log("venues key:" + process.env.TICKETMASTER_API_KEY);
   const city = req.query.city || "Leeds";
+  const country_code = req.query.country_code || "GB";
 
   //console.log("Selected city:", city);
 
-  const url = `https://app.ticketmaster.com/discovery/v2/venues.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=GB`;
+  const url = `https://app.ticketmaster.com/discovery/v2/venues.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}`;
   //const url='https://app.ticketmaster.com/discovery/v2/venues.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
   const data = await response.json();
@@ -299,6 +302,21 @@ app.get("/venues", async (req, res) => {
   }));
 
   res.json(events);
+});
+
+// Call to external API to get country code
+app.get("/country-code", async (req, res) => {
+  try {
+    const destination = req.query.destination;
+    const result = await fetch(
+      `https://geocoding-api.open-meteo.com/v1/search?name=${destination}&count=10&language=en&format=json`,
+    );
+    const data = await result.json();
+    res.json(data);
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Server error");
+  }
 });
 
 app.listen(3000, () => {
