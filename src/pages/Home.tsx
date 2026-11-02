@@ -6,7 +6,6 @@ import activityIcon from "../assets/explore-activities.svg";
 function Home() {
   return (
     <div>
-      
       <section className="mx-auto max-w-4xl px-6 pb-10 pt-20 text-center">
         <h1 className="text-4xl font-bold text-[#26343A]">
           Feeling like travelling the WiseWander way?
@@ -28,7 +27,7 @@ function Home() {
               alt=""
               className="h-30 w-30"
               aria-hidden="true"
-              />
+            />
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
@@ -43,14 +42,13 @@ function Home() {
           to="/BudgetTracker"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
-
-        <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
-             <img
+          <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
+            <img
               src={budgetIcon}
               alt=""
               className="h-30 w-30"
               aria-hidden="true"
-              />
+            />
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
@@ -65,12 +63,12 @@ function Home() {
           className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
-             <img
+            <img
               src={activityIcon}
               alt=""
               className="h-30 w-30"
               aria-hidden="true"
-              />
+            />
           </div>
 
           <div className="bg-[#d97b56] p-10 text-white">
