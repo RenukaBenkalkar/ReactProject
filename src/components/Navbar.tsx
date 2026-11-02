@@ -1,4 +1,4 @@
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate} from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
 type NavbarProps = {
@@ -10,6 +10,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
   const location = useLocation();
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
+  const navigate = useNavigate();
 
   const doLogout = async () => {
     try{
@@ -24,7 +25,9 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
         return;
       }
 
-      
+      onLogout();
+      navigate("/");
+
     }
   }
 
