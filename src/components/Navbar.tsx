@@ -11,6 +11,23 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
 
+  const doLogout = async () => {
+    try{
+      const response = await fetch("http://localhost:3000/api/logout",
+        {
+          method: "POST",
+          credentials: "include",
+        });
+
+      if (!response.ok) {
+        alert("Unable to log out");
+        return;
+      }
+
+      
+    }
+  }
+
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 bg-[#f5e9d8] px-7 py-10">
       <Link
