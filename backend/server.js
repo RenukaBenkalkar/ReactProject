@@ -142,7 +142,7 @@ app.post("/api/logout", async (req, res) => {
     }
     res.clearCookie("connect.sid");
     return res.json({ message: "Logged out" });
-  });
+}
 });
 
 //API routes for buget page
