@@ -133,6 +133,14 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
+
+//API route for logging out
+app.post("/api/logout", async (req, res) => {
+  req.session.destroy((error)) => {
+   
+  });
+});
+
 //API routes for buget page
 app.post("/api/expenses", async (req, res) => {
   try {
