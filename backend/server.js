@@ -384,6 +384,26 @@ app.post("/api/trips", async (req, res) => {
     });
   }
 }); // End of save trip route.
+
+// Get trip from trip ID - used for locating budget and event information
+app.get("/trips/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const [rows] = await pool
+      .promise()
+      .query("SELECT * FROM trips WHERE id = ?", [id]);
+
+    if (rows.length === 0) {
+      res.status(404).json({ error: "Information not found" });
+    } else {
+      res.send(rows[0]);
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Database error");
+  }
+});
+
 // Call to external API to get country code
 app.get("/country-code", async (req, res) => {
   try {
