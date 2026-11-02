@@ -199,6 +199,70 @@ app.get("/venues", async (req, res) => {
   res.json(events);
 });
 
+// Save a new trip to the database
+app.post("/api/trips", async (req, res) => {
+  try {
+    // Get the trip details sent to the server
+    const {
+      userId,
+      destination,
+      countryCode,
+      startDate,
+      endDate,
+      budget,
+    } = req.body ?? {};
+   // Check that all required details were provided.
+   // A budget of 0 is allowed.
+    if (
+      !userId ||
+      !destination || 
+      !countryCode ||
+      !startDate ||
+      !endDate ||
+      budget === "" ||
+      budget === undefined ||
+      budget === null
+    ) {
+      return res.status(400).json({
+         message: "Please provide all trp details", 
+        });
+    }
+  
+    // Each question mark is a placeholder for a value below.
+    const sql = `
+    INSERT INTO trips
+      (userId, destination, countryCode, startDate, endDate, budget)
+      VALUES (?, ?, ?, ?, ?, ?)
+      `;
+
+    // Save the values using our existing database connection.
+    const [result] = await pool
+      .promise()
+      .execute(sql, [
+        userId, 
+        destination, 
+        countryCode, 
+        startDate, 
+        endDate, 
+        budget
+      ]);
+    
+      // Return ID MySQL created for this trip.
+      return res.status(201).json({ 
+        message: "Trip saved successfully", 
+        tripId: result.insertId 
+      });
+
+  } catch (error) {
+    // Record the error so we can investigate it.
+    console.error("Save trip error:", error);
+
+    return res.status(500).json({
+       message: "IUnable to save your trip. Please try again." 
+      });
+  }
+}); // End of save trip route.
+
 app.listen(3000, () => {
   console.log("Server running on http://localhost:3000");
 });
