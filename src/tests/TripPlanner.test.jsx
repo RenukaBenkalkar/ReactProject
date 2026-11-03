@@ -35,7 +35,7 @@ test("Find activities button opens activity search", () => {
   fireEvent.change(screen.getByLabelText("Start date"), { 
     target:{value: "2026-12-01"},
   });
-
+  
   fireEvent.change(screen.getByLabelText("End date"), {
     target: { value: "2026-12-05" },
   });
