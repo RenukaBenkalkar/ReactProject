@@ -1,7 +1,17 @@
 import { useEffect, useState } from "react";
 import EventsCard from "./EventsCard";
 
-function VenueList(props) {
+function VenueList(props: {
+  currentTrip: {
+    tripId: number;
+    userId: number;
+    destination: string;
+    countryCode: string;
+    startDate: string;
+    endDate: string;
+    budget: number;
+  };
+}) {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -11,7 +21,7 @@ function VenueList(props) {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:3000/venues?city=${props.currentTrip.destination}`,
+          `http://localhost:3000/venues?city=${props.currentTrip.destination}&country_code=${props.currentTrip.countryCode}`,
         );
         //     const response = await fetch(
         //     "http://localhost:3000/venues"

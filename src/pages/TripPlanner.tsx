@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import LocationConfirmation from "../components/LocationConfirmation";
+import { resumeToPipeableStream } from "react-dom/server";
 
 function TripPlanner() {
   const [destination, setDestination] = useState(""); // React state to hold the trip destination entered by the user.
@@ -27,7 +28,7 @@ function TripPlanner() {
         {/* Left column: trip details and submit button. */}
         <form
           className="rounded-lg border border-gray-200 bg-white p-6"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault(); // Stop the browser's normal submission.
             if (
               "" === destination ||
@@ -39,7 +40,26 @@ function TripPlanner() {
               setErrorMessage("Please fill in all fields");
               return;
             }
-            navigate("/ActivitySearch"); // Open the activity search page.
+
+            const result = await fetch(`http://localhost:3000/api/trips`, {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                userId: 1, // Use NULL when no user ID is supplied - to be connected from session id
+                destination: destination,
+                countryCode: countryCode,
+                startDate: startDate,
+                endDate: endDate,
+                budget: budget,
+              }),
+            });
+
+            //Will return a readable stream for the body which is a middle state because we can turn the body into json
+
+            const resultBody = await result.json(); //add typescript
+            const id = resultBody.tripId;
+            console.log(resultBody);
+            navigate(`/ActivitySearch/${id}`); // Open the activity search page.
           }}
         >
           <h2 className="text-xl font-bold">Your trip details</h2>
@@ -119,10 +139,9 @@ function TripPlanner() {
               })
             }
             className="my-2 w-full rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
-            >
-                Track your Budget
-            </button>
-
+          >
+            Track your Budget
+          </button>
         </form>
 
         {/* Right column: Trip summary */}

@@ -1,17 +1,28 @@
 import { useEffect, useState } from "react";
 import EventsCard from "./EventsCard";
 
-function EventsList(props) {
+function EventsList(props: {
+  currentTrip: {
+    tripId: number;
+    userId: number;
+    destination: string;
+    countryCode: string;
+    startDate: string;
+    endDate: string;
+    budget: number;
+  };
+}) {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
+  console.log(props);
   useEffect(() => {
     async function fetchEvents() {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:3000/events?city=${props.currentTrip.destination}`,
+          `http://localhost:3000/events?city=${props.currentTrip.destination}&country_code=${props.currentTrip.countryCode}`,
         );
 
         if (!response.ok) {
@@ -22,6 +33,7 @@ function EventsList(props) {
         setEvents(data);
       } catch (error) {
         setError(error.message);
+        console.error(error);
       } finally {
         setLoading(false);
       }

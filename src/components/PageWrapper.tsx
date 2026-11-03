@@ -5,35 +5,39 @@ import AttrationList from "./AttrationList";
 import VenueList from "./VenueList";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import ActivityType from "./ActivityType";
 
 //import { Events, Attractions, Venues } from "./mockData";
 
 export default function PageWrapper() {
   const [searching, setSearching] = useState("Events");
-  const [trip, setTrip] = useState();
+  const [loading, setLoading] = useState(true);
+  const [trip, setTrip] = useState<{
+    tripId: number;
+    userId: number;
+    destination: string;
+    countryCode: string;
+    startDate: string;
+    endDate: string;
+    budget: number;
+  }>();
   const params = useParams();
 
   useEffect(() => {
     const FetchTrip = async () => {
-      const result = await fetch(`http://localhost:3000/trips/${params.id}`);
-      //Will return a readable stream for the body which is a middle state because we can turn the body into json
-      const resultBody = await result.json();
-      setTrip(resultBody);
+      try {
+        const result = await fetch(`http://localhost:3000/trips/${params.id}`);
+        //Will return a readable stream for the body which is a middle state because we can turn the body into json
+        const resultBody = await result.json();
+        setTrip(resultBody);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
     };
     FetchTrip();
   }, []);
-
-  function activityType() {
-    if (searching === "Attractions") {
-      return <AttrationList currentTrip={trip} />;
-    }
-
-    if (searching === "Venues") {
-      return <VenueList currentTrip={trip} />;
-    }
-
-    return <EventsList currentTrip={trip} />;
-  }
 
   return (
     <div className="flex flex-col grow bg-[#F5E9D8]">
@@ -57,7 +61,9 @@ export default function PageWrapper() {
           Venues
         </button>
       </div>
-      <div>{activityType()}</div>
+      <div>
+        <ActivityType loading={loading} trip={trip} searching={searching} />
+      </div>
     </div>
   );
 }

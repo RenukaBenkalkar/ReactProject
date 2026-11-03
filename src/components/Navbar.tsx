@@ -97,7 +97,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to="/ActivitySearch"
+            to="/ActivitySearch/:id"
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
