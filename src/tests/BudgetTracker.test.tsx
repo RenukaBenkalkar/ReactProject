@@ -1,3 +1,4 @@
+//import { MemoryRouter } from "react-router-dom"; -SRM
 import { render, screen, fireEvent } from "@testing-library/react";
 import { test, expect, beforeEach, jest} from "@jest/globals";
 import "@testing-library/jest-dom/jest-globals";
@@ -24,7 +25,7 @@ beforeEach(() => {
 
 
 test("Displays the budget tracker page", () => {
-    render(<BudgetTracker userId={1} tripId={1} />);
+    render(<BudgetTracker userId={1} tripId={1} />//, { wrapper: MemoryRouter }); 
 
 expect(
     screen.getByText("Budget Tracker")
@@ -43,7 +44,7 @@ expect(
 //
 
 test("Displays the budgets input", () => {
-    render(<BudgetTracker userId={1} tripId={1} />);
+    render(<BudgetTracker userId={1} tripId={1} /> //, { wrapper: MemoryRouter });
 
     expect(
         screen.getByPlaceholderText("£0.00")
@@ -52,7 +53,7 @@ test("Displays the budgets input", () => {
 
 
 test("Displays the expense description", () => {
-    render(<BudgetTracker userId={1} tripId={1} />);
+    render(<BudgetTracker userId={1} tripId={1} /> //, { wrapper: MemoryRouter });
 
     expect(
         screen.getByPlaceholderText("Expense description")
@@ -60,7 +61,7 @@ test("Displays the expense description", () => {
     });
 
     test ("Displays the expense amount inputted", () => {
-render(<BudgetTracker userId={1} tripId={1} />);
+render(<BudgetTracker userId={1} tripId={1} /> //, { wrapper: MemoryRouter });
 
 expect(
     screen.getByPlaceholderText("Expense amount")
@@ -68,7 +69,7 @@ expect(
     });
 
 test("Displays the add expense button", () => {
-    render(<BudgetTracker userId={1} tripId={1} />);
+    render(<BudgetTracker userId={1} tripId={1} /> //, { wrapper: MemoryRouter });
 
     expect (
         screen.getByRole("button", {name: /Add expense/i})
@@ -77,7 +78,7 @@ test("Displays the add expense button", () => {
 
 
 test ("Shows an error when the expense fields are empty", () => {
-    render(<BudgetTracker userId={1} tripId={1} />);
+    render(<BudgetTracker userId={1} tripId={1} /> //, { wrapper: MemoryRouter });
 
     fireEvent.click(
         screen.getByRole("button", {name: /Add expense/i})
@@ -90,7 +91,7 @@ test ("Shows an error when the expense fields are empty", () => {
 
 //to check that a valid expense is added to the 'Recent Expenses'
 test ("Adds an expense to recent expenses", async () => {
-    render(<BudgetTracker userId={1} tripId={1} />);
+    render(<BudgetTracker userId={1} tripId={1} /> //, { wrapper: MemoryRouter });
 
     fireEvent.change(
         screen.getByPlaceholderText("Expense description"),
@@ -112,8 +113,6 @@ fireEvent.click(screen.getByRole("button", {name: /Add expense/i}));
 expect (await screen.findByText("Chips")).toBeInTheDocument();
 
 });
-
-
 
 
 
