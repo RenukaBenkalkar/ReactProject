@@ -27,8 +27,7 @@ function TripPlanner() {
         {/* Left column: trip details and submit button. */}
         <form
           className="rounded-lg border border-gray-200 bg-white p-6"
-          onSubmit={(event) => {
-            const id = 1; // Currently hardocded but needs to be set to a retturned trip id when trip submitted to
+          onSubmit={async (event) => {
             event.preventDefault(); // Stop the browser's normal submission.
             if (
               "" === destination ||
@@ -40,6 +39,23 @@ function TripPlanner() {
               setErrorMessage("Please fill in all fields");
               return;
             }
+
+            const result = await fetch(`http://localhost:3000/api/trips`, {
+              method: "POST",
+              body: JSON.stringify({
+                userId: 1, // Use NULL when no user ID is supplied - to be connected from session id
+                destination: destination,
+                countryCode: countryCode,
+                startDate: startDate,
+                endDate: endDate,
+                budget: budget,
+              }),
+            });
+
+            //Will return a readable stream for the body which is a middle state because we can turn the body into json
+
+            const resultBody = await result.json(); //add typescript
+            const id = resultBody.tripID;
             navigate(`/ActivitySearch/${id}`); // Open the activity search page.
           }}
         >
