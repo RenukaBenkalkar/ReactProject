@@ -2,7 +2,19 @@ import AttrationList from "./AttrationList";
 import EventsList from "./EventList";
 import VenueList from "./VenueList";
 
-export default function ActivityType(props) {
+export default function ActivityType(props: {
+  trip: {
+    tripId: number;
+    userId: number;
+    destination: string;
+    countryCode: string;
+    startDate: string;
+    endDate: string;
+    budget: number;
+  };
+  loading: boolean;
+  searching: string;
+}) {
   if (props.loading === true) {
     return <div>Loading...</div>;
   }

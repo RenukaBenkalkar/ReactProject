@@ -12,7 +12,15 @@ import ActivityType from "./ActivityType";
 export default function PageWrapper() {
   const [searching, setSearching] = useState("Events");
   const [loading, setLoading] = useState(true);
-  const [trip, setTrip] = useState();
+  const [trip, setTrip] = useState<{
+    tripId: number;
+    userId: number;
+    destination: string;
+    countryCode: string;
+    startDate: string;
+    endDate: string;
+    budget: number;
+  }>();
   const params = useParams();
 
   useEffect(() => {
