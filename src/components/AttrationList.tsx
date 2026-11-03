@@ -11,7 +11,7 @@ function AttrationList(props) {
       try {
         setLoading(true);
         const response = await fetch(
-          `http://localhost:3000/attractions?city=${props.currentTrip.destination}`,
+          `http://localhost:3000/attractions?city=${props.currentTrip.destination}&country_code=${props.currentTrip.countryCode}`,
         );
         //   const response = await fetch(
         //   "http://localhost:3000/attractions"

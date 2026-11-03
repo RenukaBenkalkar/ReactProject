@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import LocationConfirmation from "../components/LocationConfirmation";
+import { resumeToPipeableStream } from "react-dom/server";
 
 function TripPlanner() {
   const [destination, setDestination] = useState(""); // React state to hold the trip destination entered by the user.
@@ -42,6 +43,7 @@ function TripPlanner() {
 
             const result = await fetch(`http://localhost:3000/api/trips`, {
               method: "POST",
+              headers: { "Content-Type": "application/json" },
               body: JSON.stringify({
                 userId: 1, // Use NULL when no user ID is supplied - to be connected from session id
                 destination: destination,
@@ -55,7 +57,8 @@ function TripPlanner() {
             //Will return a readable stream for the body which is a middle state because we can turn the body into json
 
             const resultBody = await result.json(); //add typescript
-            const id = resultBody.tripID;
+            const id = resultBody.tripId;
+            console.log(resultBody);
             navigate(`/ActivitySearch/${id}`); // Open the activity search page.
           }}
         >
@@ -136,10 +139,9 @@ function TripPlanner() {
               })
             }
             className="my-2 w-full rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
-            >
-                Track your Budget
-            </button>
-
+          >
+            Track your Budget
+          </button>
         </form>
 
         {/* Right column: Trip summary */}

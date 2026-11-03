@@ -133,21 +133,20 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
-
 //API route for logging out
 app.post("/api/logout", (req, res) => {
   req.session.destroy((error) => {
     if (error) {
-      return res.status(500).json({ 
-        message:"Unable to log out",
+      return res.status(500).json({
+        message: "Unable to log out",
       });
     }
     res.clearCookie("connect.sid");
 
-    return res.json({ 
+    return res.json({
       message: "Logged out",
     });
-});
+  });
 });
 
 //API routes for buget page
@@ -335,6 +334,7 @@ app.post("/api/trips", async (req, res) => {
       endDate,
       budget,
     } = req.body ?? {};
+    console.log(req.body);
     // Check that all required details were provided.
     // A budget of 0 is allowed.
     if (
