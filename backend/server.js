@@ -4,8 +4,26 @@ const cors = require("cors");
 
 const mysql = require("mysql2");
 
+const session = require("express-session");
+
+const app = express();
+
 //.evn file
 require("dotenv").config();
+
+//sessionID
+app.use(
+  session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: false,
+    },
+  }),
+);
 
 //sql connection pool
 const pool = mysql.createPool({
@@ -18,11 +36,10 @@ const pool = mysql.createPool({
   queueLimit: 0,
 });
 
-const app = express();
-
 app.use(
   cors({
     origin: "http://localhost:5173",
+    credentials: true,
   }),
 );
 app.use(express.json());
@@ -85,7 +102,7 @@ app.post("/api/login", async (req, res) => {
     const [rows] = await pool
       .promise()
       .execute(
-        "SELECT fullName, email, password FROM users WHERE email = ? LIMIT 1",
+        "SELECT id, fullName, email, password FROM users WHERE email = ? LIMIT 1",
         [email.trim()],
       );
 
@@ -97,9 +114,12 @@ app.post("/api/login", async (req, res) => {
       });
     }
 
+    req.session.userId = user.id;
+
     return res.status(200).json({
       message: "Login successful",
       user: {
+        userId: user.id,
         fullName: user.fullName,
         email: user.email,
       },
@@ -114,107 +134,106 @@ app.post("/api/login", async (req, res) => {
 });
 
 
+//API route for logging out
+app.post("/api/logout", (req, res) => {
+  req.session.destroy((error) => {
+    if (error) {
+      return res.status(500).json({ 
+        message:"Unable to log out",
+      });
+    }
+    res.clearCookie("connect.sid");
+
+    return res.json({ 
+      message: "Logged out",
+    });
+});
+});
 
 //API routes for buget page
 app.post("/api/expenses", async (req, res) => {
   try {
-    const {description, amount, category, user_id, trips_id} = req.body;
-  
-if (
-  //if any of the entries are missing or invalid
+    const { description, amount, category, user_id, trips_id } = req.body;
 
-  //desc. must be text
-  typeof description !== "string" ||
-  //check if its empty or only has white text
-  description.trim() === "" ||
+    if (
+      //if any of the entries are missing or invalid
 
-  //if no category was selected
-  !category ||
-  //amount has no value
-  amount === null ||
-  //or if amount is empty 
-  amount === "" ||
-//not empty or a negative number
-Number(amount) <= 0 ||
+      //desc. must be text
+      typeof description !== "string" ||
+      //check if its empty or only has white text
+      description.trim() === "" ||
+      //if no category was selected
+      !category ||
+      //amount has no value
+      amount === null ||
+      //or if amount is empty
+      amount === "" ||
+      //not empty or a negative number
+      Number(amount) <= 0 ||
+      //check if the amount is a valid number
+      !Number.isFinite(Number(amount)) ||
+      //user and trip ID must be a whole number
+      !Number.isInteger(user_id) ||
+      !Number.isInteger(trips_id) ||
+      user_id <= 0 ||
+      trips_id <= 0
+    ) {
+      return res.status(400).json({
+        message: "Please provide valid expense details",
+      });
+    }
 
-  //check if the amount is a valid number
-  !Number.isFinite(Number(amount)) ||
-  //user and trip ID must be a whole number
-  !Number.isInteger(user_id) ||
-  !Number.isInteger(trips_id) ||
-  user_id <= 0 ||
-  trips_id <= 0
-) {
-  return res.status(400).json({
-    message: "Please provide valid expense details",
-  });
-}
-
-//SQL link
-const sql = `
+    //SQL link
+    const sql = `
 INSERT INTO expenses (description, amount, category, user_id, trips_id)
 VALUES (?,?,?,?,?)`;
 
-const [result] = await pool.promise().execute(sql, [
-  description.trim(),
-  Number(amount),
-  category,
-  user_id,
-  trips_id,
-]);
+    const [result] = await pool
+      .promise()
+      .execute(sql, [
+        description.trim(),
+        Number(amount),
+        category,
+        user_id,
+        trips_id,
+      ]);
 
-return res.status(201).json ({
-  message: "Expense added successfully",
-  expenseId: result.insertId,
-});
-
-}catch (error) {
-  console.log("Error adding expense: ", error);
-
-  return res.status(500).json({
-    message: "Unable to add expense",
-  });
-}
-
-});
-
-
-app.get("/api/expenses", async (req, res) => {
-  try {
-    const {user_id, trips_id} = req.query;
-
-
-if (!user_id || !trips_id) {
-  return res.status(400).json({
-    message: "User ID and trip ID are required",
-  })
-}
-const sql = `SELECT * FROM expenses WHERE user_id = ? AND trips_id = ?`;
-
-const [rows] = await pool.promise().execute(sql, [
-  user_id, trips_id,
-]);
-
-//return the expenses back to the frontend
-return res.status(200).json(rows);
-
-
+    return res.status(201).json({
+      message: "Expense added successfully",
+      expenseId: result.insertId,
+    });
   } catch (error) {
-    console.log("Error getting expenses:" , error);
+    console.log("Error adding expense: ", error);
 
-    return res.status(500).json ({
-      message: "Unable to get expenses",
+    return res.status(500).json({
+      message: "Unable to add expense",
     });
   }
 });
 
+app.get("/api/expenses", async (req, res) => {
+  try {
+    const { user_id, trips_id } = req.query;
 
+    if (!user_id || !trips_id) {
+      return res.status(400).json({
+        message: "User ID and trip ID are required",
+      });
+    }
+    const sql = `SELECT * FROM expenses WHERE user_id = ? AND trips_id = ?`;
 
+    const [rows] = await pool.promise().execute(sql, [user_id, trips_id]);
 
+    //return the expenses back to the frontend
+    return res.status(200).json(rows);
+  } catch (error) {
+    console.log("Error getting expenses:", error);
 
-
-
-
+    return res.status(500).json({
+      message: "Unable to get expenses",
+    });
+  }
+});
 
 //get events
 app.get("/events", async (req, res) => {
@@ -316,10 +335,10 @@ app.post("/api/trips", async (req, res) => {
       endDate,
       budget,
     } = req.body ?? {};
-   // Check that all required details were provided.
-   // A budget of 0 is allowed.
+    // Check that all required details were provided.
+    // A budget of 0 is allowed.
     if (
-      !destination || 
+      !destination ||
       !countryCode ||
       !startDate ||
       !endDate ||
@@ -328,10 +347,10 @@ app.post("/api/trips", async (req, res) => {
       budget === null
     ) {
       return res.status(400).json({
-         message: "Please provide all trp details", 
-        });
+        message: "Please provide all trp details",
+      });
     }
-  
+
     // Each question mark is a placeholder for a value below.
     const sql = `
     INSERT INTO trips
@@ -343,29 +362,48 @@ app.post("/api/trips", async (req, res) => {
     const [result] = await pool
       .promise()
       .execute(sql, [
-        userId, 
-        destination, 
-        countryCode, 
-        startDate, 
-        endDate, 
-        budget
+        userId,
+        destination,
+        countryCode,
+        startDate,
+        endDate,
+        budget,
       ]);
-    
-      // Return ID MySQL created for this trip.
-      return res.status(201).json({ 
-        message: "Trip saved successfully", 
-        tripId: result.insertId 
-      });
 
+    // Return ID MySQL created for this trip.
+    return res.status(201).json({
+      message: "Trip saved successfully",
+      tripId: result.insertId,
+    });
   } catch (error) {
     // Record the error so we can investigate it.
     console.error("Save trip error:", error);
 
     return res.status(500).json({
-       message: "IUnable to save your trip. Please try again." 
-      });
+      message: "IUnable to save your trip. Please try again.",
+    });
   }
 }); // End of save trip route.
+
+// Get trip from trip ID - used for locating budget and event information
+app.get("/trips/:id", async (req, res) => {
+  try {
+    const id = req.params.id;
+    const [rows] = await pool
+      .promise()
+      .query("SELECT * FROM trips WHERE id = ?", [id]);
+
+    if (rows.length === 0) {
+      res.status(404).json({ error: "Information not found" });
+    } else {
+      res.send(rows[0]);
+    }
+  } catch (error) {
+    console.error(error);
+    res.status(500).send("Database error");
+  }
+});
+
 // Call to external API to get country code
 app.get("/country-code", async (req, res) => {
   try {

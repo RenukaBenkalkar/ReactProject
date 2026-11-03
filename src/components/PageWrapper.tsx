@@ -3,24 +3,36 @@ import PageTitle from "./PageTitle";
 import EventsList from "./EventList";
 import AttrationList from "./AttrationList";
 import VenueList from "./VenueList";
-import { useState } from "react";
-import { useParams } from "react-router";
+import { useState, useEffect } from "react";
+import { useParams } from "react-router-dom";
 
 //import { Events, Attractions, Venues } from "./mockData";
 
 export default function PageWrapper() {
   const [searching, setSearching] = useState("Events");
-  <PageTitle />;
+  const [trip, setTrip] = useState();
+  const params = useParams();
+
+  useEffect(() => {
+    const FetchTrip = async () => {
+      const result = await fetch(`http://localhost:3000/trips/${params.id}`);
+      //Will return a readable stream for the body which is a middle state because we can turn the body into json
+      const resultBody = await result.json();
+      setTrip(resultBody);
+    };
+    FetchTrip();
+  }, []);
+
   function activityType() {
     if (searching === "Attractions") {
-      return <AttrationList />;
+      return <AttrationList currentTrip={trip} />;
     }
 
     if (searching === "Venues") {
-      return <VenueList />;
+      return <VenueList currentTrip={trip} />;
     }
 
-    return <EventsList />;
+    return <EventsList currentTrip={trip} />;
   }
 
   return (

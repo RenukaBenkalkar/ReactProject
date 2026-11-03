@@ -1,54 +1,47 @@
 import { useEffect, useState } from "react";
 import EventsCard from "./EventsCard";
 
-function VenueList() {
+function VenueList(props) {
+  const [events, setEvents] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
-const [events, setEvents] = useState([]);
-const [city, setCity] = useState("London");
-const [loading, setLoading] = useState(false);
-const [error, setError] = useState("");
-
-    
   useEffect(() => {
     async function fetchEvents() {
-    try{
+      try {
         setLoading(true);
-        const response = await fetch(`http://localhost:3000/venues?city=${city}`);
-    //     const response = await fetch(
-    //     "http://localhost:3000/venues"
-    //   );
-       if (!response.ok) {
-        throw new Error("Failed to fetch events");
-      }
-      const data = await response.json();
+        const response = await fetch(
+          `http://localhost:3000/venues?city=${props.currentTrip.destination}`,
+        );
+        //     const response = await fetch(
+        //     "http://localhost:3000/venues"
+        //   );
+        if (!response.ok) {
+          throw new Error("Failed to fetch events");
+        }
+        const data = await response.json();
 
-      setEvents(data);
-    }
-    catch (error) {
-      setError(error.message);
-    }
-   finally
-   {
+        setEvents(data);
+      } catch (error) {
+        setError(error.message);
+      } finally {
         setLoading(false);
-
-   }
-}   
+      }
+    }
 
     fetchEvents();
   }, []);
 
   return (
     <>
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {events.map((event) => (
-            <EventsCard
+          <EventsCard
             //key={event.id}
             event={event}
-            />
+          />
         ))}
-
-    </div>
+      </div>
     </>
   );
 }
