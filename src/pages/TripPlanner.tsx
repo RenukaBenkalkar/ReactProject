@@ -12,6 +12,37 @@ function TripPlanner() {
   const [errorMessage, setErrorMessage] = useState(""); // React state to hold error messages.
   const navigate = useNavigate();
 
+  const submitTrip = async (path) => {
+    if (
+      "" === destination ||
+      "" === countryCode ||
+      "" === startDate ||
+      "" === endDate ||
+      "" === budget
+    ) {
+      setErrorMessage("Please fill in all fields");
+      return;
+    }
+    //Request to back end to post trip data
+    const result = await fetch(`http://localhost:3000/api/trips`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        destination: destination,
+        countryCode: countryCode,
+        startDate: startDate,
+        endDate: endDate,
+        budget: budget,
+      }),
+    });
+
+    //Will return a readable stream for the body which is a middle state because we can turn the body into json
+
+    const resultBody = await result.json(); //add typescript
+    const id = resultBody.tripId;
+    console.log(resultBody);
+    navigate(`/${path}/${id}`);
+  };
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 text-[#26343a]">
       {/* Introduces the page before the trip details form. */}
@@ -26,42 +57,7 @@ function TripPlanner() {
       {/* Stacks the panels on mobile and places them side by side on wider screens. */}
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Left column: trip details and submit button. */}
-        <form
-          className="rounded-lg border border-gray-200 bg-white p-6"
-          onSubmit={async (event) => {
-            event.preventDefault(); // Stop the browser's normal submission.
-            if (
-              "" === destination ||
-              "" === countryCode ||
-              "" === startDate ||
-              "" === endDate ||
-              "" === budget
-            ) {
-              setErrorMessage("Please fill in all fields");
-              return;
-            }
-
-            const result = await fetch(`http://localhost:3000/api/trips`, {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({
-                userId: 1, // Use NULL when no user ID is supplied - to be connected from session id
-                destination: destination,
-                countryCode: countryCode,
-                startDate: startDate,
-                endDate: endDate,
-                budget: budget,
-              }),
-            });
-
-            //Will return a readable stream for the body which is a middle state because we can turn the body into json
-
-            const resultBody = await result.json(); //add typescript
-            const id = resultBody.tripId;
-            console.log(resultBody);
-            navigate(`/ActivitySearch/${id}`); // Open the activity search page.
-          }}
-        >
+        <form className="rounded-lg border border-gray-200 bg-white p-6">
           <h2 className="text-xl font-bold">Your trip details</h2>
 
           {/* Trip destination. */}
@@ -124,7 +120,11 @@ function TripPlanner() {
 
           {/* The button submits this form. */}
           <button
-            type="submit"
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              submitTrip(`ActivitySearch`);
+            }}
             className="mt-6 w-full rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
           >
             Find activities
@@ -133,11 +133,10 @@ function TripPlanner() {
           {/* Open Budget Tracker and carry over the entered budget. */}
           <button
             type="button"
-            onClick={() =>
-              navigate("/BudgetTracker", {
-                state: { budget },
-              })
-            }
+            onClick={(event) => {
+              event.preventDefault();
+              submitTrip(`BudgetTracker`);
+            }}
             className="my-2 w-full rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
           >
             Track your Budget

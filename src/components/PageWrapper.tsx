@@ -1,8 +1,3 @@
-import ListContainer from "./ListContainer";
-import PageTitle from "./PageTitle";
-import EventsList from "./EventList";
-import AttrationList from "./AttrationList";
-import VenueList from "./VenueList";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ActivityType from "./ActivityType";
@@ -38,6 +33,10 @@ export default function PageWrapper() {
     };
     FetchTrip();
   }, []);
+
+  if (trip === undefined) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col grow bg-[#F5E9D8]">
