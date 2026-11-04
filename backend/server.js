@@ -3,6 +3,12 @@ const express = require("express");
 const cors = require("cors");
 
 const mysql = require("mysql2");
+//route files
+const eventsRoutes = require("./routes/events");
+const attractionsRoutes = require("./routes/attractions");
+const venuesRoutes = require("./routes/venues");
+//.evn file
+require("dotenv").config();
 
 const session = require("express-session");
 
@@ -43,6 +49,12 @@ app.use(
   }),
 );
 app.use(express.json());
+
+//getting route/events
+app.use("/events", eventsRoutes);
+app.use("/attractions", attractionsRoutes);
+app.use("/venues", venuesRoutes);
+//routes
 
 app.get("/", (req, res) => {
   res.send("Backend server is running!");
