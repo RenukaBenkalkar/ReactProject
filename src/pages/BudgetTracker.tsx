@@ -147,7 +147,7 @@ const BudgetTracker = () => {
             placeholder="£0.00"
             required
             value={budget}
-            onChange={(e) => setBudget(e.target.value)}
+            onChange={(e) => setBudget(Number(e.target.value))}
           />
         </div>
 
