@@ -15,7 +15,7 @@ router.get("/", async (req, res) => {
         
         //const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}&startDateTime=${givendate}`;
         //console.log(url);
-        const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&startDateTime=${givendate}`;
+        const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}&startDateTime=${givendate}`;
         
 
         const response = await fetch(url);

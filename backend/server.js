@@ -10,7 +10,6 @@ const venuesRoutes = require("./routes/venues");
 //.evn file
 require("dotenv").config();
 
-
 const session = require("express-session");
 
 const app = express();
@@ -42,10 +41,6 @@ const pool = mysql.createPool({
   connectionLimit: 10,
   queueLimit: 0,
 });
-
-
-
-
 
 app.use(
   cors({
