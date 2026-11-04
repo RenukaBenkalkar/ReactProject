@@ -10,13 +10,11 @@ type Expense = {
 }
 
 type BudgetTrackerProps = {
-  userId: number;
   tripId: number;
 };
 
 
-
-const BudgetTracker = ({userId, tripId}: BudgetTrackerProps) => {
+const BudgetTracker = ({tripId}: BudgetTrackerProps) => {
   // const [budget, setBudget] = useState(""); changed to get budget from location state - SRM
   const location = useLocation();
   const [budget, setBudget] = useState<string> (location.state?.budget ??""); // Start with the budget sent from Trip Planner.
@@ -31,7 +29,10 @@ useEffect (() => {
   const getExpenses = async () => {
     try {
       const response = await fetch(
-        `http://localhost:3000/api/expenses?user_id=${userId}&trips_id=${tripId}`
+        `http://localhost:3000/api/expenses?trips_id=${tripId}`,
+        {
+          credentials: "include",
+        }
       );
 
       if (!response.ok) {
@@ -52,7 +53,7 @@ useEffect (() => {
   }
   };
   getExpenses();
-}, [userId, tripId]);
+}, [ tripId]);
 
 
 
@@ -82,6 +83,7 @@ try {
 
 const response = await fetch ("http://localhost:3000/api/expenses", {
   method: "POST",
+  credentials: "include",
 headers: {
   "Content-Type": "application/json",
 },
@@ -89,7 +91,6 @@ body: JSON.stringify({
   description: expenseDescription,
   amount: Number(expenseAmount),
   category: expenseCategory,
-  user_id: userId,
   trips_id: tripId,
 }),
 
