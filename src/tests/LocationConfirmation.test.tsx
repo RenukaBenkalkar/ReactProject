@@ -1,14 +1,7 @@
 import { MemoryRouter } from "react-router-dom";
-import {
-  render,
-  screen,
-  fireEvent,
-  act,
-  getByPlaceholderText,
-} from "@testing-library/react";
+import { render, screen, fireEvent, act } from "@testing-library/react";
 import { test, expect, beforeEach, jest } from "@jest/globals";
 import "@testing-library/jest-dom/jest-globals";
-import BudgetTracker from "../pages/BudgetTracker";
 import LocationConfirmation from "../components/LocationConfirmation";
 
 beforeEach(() => {
