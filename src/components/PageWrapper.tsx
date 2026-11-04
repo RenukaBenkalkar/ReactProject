@@ -1,8 +1,3 @@
-import ListContainer from "./ListContainer";
-import PageTitle from "./PageTitle";
-import EventsList from "./EventList";
-import AttrationList from "./AttrationList";
-import VenueList from "./VenueList";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import ActivityType from "./ActivityType";
