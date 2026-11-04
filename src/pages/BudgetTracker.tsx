@@ -10,7 +10,7 @@ type Expense = {
 };
 
 const BudgetTracker = () => {
-  const [budget, setBudget] = useState<string>(0); // Start with the budget sent from Trip Planner.
+  const [budget, setBudget] = useState<number>(0); // Start with the budget sent from Trip Planner.
   const [expenses, setExpenses] = useState<Expense[]>([]);
   const [expenseDescription, setExpenseDescription] = useState("");
   const [expenseAmount, setExpenseAmount] = useState("");

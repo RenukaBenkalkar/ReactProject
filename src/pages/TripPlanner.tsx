@@ -27,6 +27,7 @@ function TripPlanner() {
     const result = await fetch(`http://localhost:3000/api/trips`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      credentials: "include",
       body: JSON.stringify({
         destination: destination,
         countryCode: countryCode,

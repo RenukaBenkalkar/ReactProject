@@ -166,6 +166,8 @@ app.post("/api/expenses", async (req, res) => {
   try {
     const user_id = req.session.userId;
 
+    console.log(user_id);
+
     if (!user_id) {
       return res.status(401).json({
         message: "Please log in to add expenses",
@@ -385,7 +387,7 @@ app.post("/api/trips", async (req, res) => {
     // Get the trip details sent to the server
     const { destination, countryCode, startDate, endDate, budget } =
       req.body ?? {};
-    console.log(req.session);
+    console.log("userId", req.session.userId);
     // Check that all required details were provided.
     // A budget of 0 is allowed.
     if (
@@ -412,7 +414,14 @@ app.post("/api/trips", async (req, res) => {
     // Save the values using our existing database connection.
     const [result] = await pool
       .promise()
-      .execute(sql, [1, destination, countryCode, startDate, endDate, budget]);
+      .execute(sql, [
+        req.session.userId,
+        destination,
+        countryCode,
+        startDate,
+        endDate,
+        budget,
+      ]);
 
     // Return ID MySQL created for this trip.
     return res.status(201).json({
