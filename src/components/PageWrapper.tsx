@@ -34,6 +34,10 @@ export default function PageWrapper() {
     FetchTrip();
   }, []);
 
+  if (trip === undefined) {
+    return null;
+  }
+
   return (
     <div className="flex flex-col grow bg-[#F5E9D8]">
       <div className="flex flex-row grow bg-[#F5E9D8] p-[10px] gap-[10px]">

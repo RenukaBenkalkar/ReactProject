@@ -1,5 +1,10 @@
 import { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
 import Home from "./pages/Home";
 import TripPlanner from "./pages/TripPlanner";
 import BudgetTracker from "./pages/BudgetTracker";
@@ -9,19 +14,6 @@ import Login from "./pages/Login";
 import Signin from "./pages/Signin";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
-
-
-function BudgetTrackerRoute() {
-  const location = useLocation();
-  const tripId = Number(location.state?.tripId);
-
-if (!Number.isInteger(tripId) || tripId <= 0) {
-  return <p>Please select a saved trip before tracking expenses</p>;
-}
-return <BudgetTracker tripId={tripId} />;
-}
-
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
@@ -33,7 +25,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/TripPlanner" element={<TripPlanner />} />
-            <Route path="/BudgetTracker" element={<BudgetTrackerRoute />} />
+            <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
             <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
             <Route path="/UserAccount" element={<UserAccount />} />
             <Route

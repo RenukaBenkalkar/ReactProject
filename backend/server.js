@@ -166,13 +166,14 @@ app.post("/api/expenses", async (req, res) => {
   try {
     const user_id = req.session.userId;
 
+    console.log(user_id);
+
     if (!user_id) {
       return res.status(401).json({
         message: "Please log in to add expenses",
       });
     }
-    
-    
+
     const { description, amount, category, trips_id } = req.body;
 
     if (
@@ -203,13 +204,15 @@ app.post("/api/expenses", async (req, res) => {
       });
     }
 
-    const [trips] = await pool.promise().execute(
-      "SELECT id FROM trips WHERE id = ? AND userId = ?",
-      [trips_id, user_id]
-    );
+    const [trips] = await pool
+      .promise()
+      .execute("SELECT id FROM trips WHERE id = ? AND userId = ?", [
+        trips_id,
+        user_id,
+      ]);
 
     if (trips.length === 0) {
-      return res.status(404).json ({
+      return res.status(404).json({
         message: "Trip not found for this user",
       });
     }
@@ -242,8 +245,6 @@ VALUES (?,?,?,?,?)`;
   }
 });
 
-
-
 app.get("/api/expenses", async (req, res) => {
   try {
     const user_id = req.session.userId;
@@ -255,23 +256,24 @@ app.get("/api/expenses", async (req, res) => {
     }
     const trips_id = Number(req.query.trips_id);
 
-if (!Number.isInteger(trips_id) || trips_id <= 0) {
-  return res.status(400).json({
-    message: "A valid trip ID is required",
-  });
-}
+    if (!Number.isInteger(trips_id) || trips_id <= 0) {
+      return res.status(400).json({
+        message: "A valid trip ID is required",
+      });
+    }
 
-const [trips] = await pool.promise().execute (
-  "SELECT id FROM trips WHERE id = ?  AND userId = ?",
-  [trips_id, user_id]
-);
+    const [trips] = await pool
+      .promise()
+      .execute("SELECT id FROM trips WHERE id = ?  AND userId = ?", [
+        trips_id,
+        user_id,
+      ]);
 
-if (trips.length === 0) {
-  return res.status(404).json ({
-    message: "Trip not found for this user",
-  });
-}
-
+    if (trips.length === 0) {
+      return res.status(404).json({
+        message: "Trip not found for this user",
+      });
+    }
 
     const sql = `SELECT * FROM expenses WHERE user_id = ? AND trips_id = ?`;
 
@@ -383,15 +385,9 @@ app.get("/venues", async (req, res) => {
 app.post("/api/trips", async (req, res) => {
   try {
     // Get the trip details sent to the server
-    const {
-      userId = null, // Use NULL when no user ID is supplied.
-      destination,
-      countryCode,
-      startDate,
-      endDate,
-      budget,
-    } = req.body ?? {};
-    console.log(req.body);
+    const { destination, countryCode, startDate, endDate, budget } =
+      req.body ?? {};
+    console.log("userId", req.session.userId);
     // Check that all required details were provided.
     // A budget of 0 is allowed.
     if (
@@ -404,7 +400,7 @@ app.post("/api/trips", async (req, res) => {
       budget === null
     ) {
       return res.status(400).json({
-        message: "Please provide all trp details",
+        message: "Please provide all trip details",
       });
     }
 
@@ -419,7 +415,7 @@ app.post("/api/trips", async (req, res) => {
     const [result] = await pool
       .promise()
       .execute(sql, [
-        userId,
+        req.session.userId,
         destination,
         countryCode,
         startDate,
@@ -437,7 +433,7 @@ app.post("/api/trips", async (req, res) => {
     console.error("Save trip error:", error);
 
     return res.status(500).json({
-      message: "IUnable to save your trip. Please try again.",
+      message: "Unable to save your trip. Please try again.",
     });
   }
 }); // End of save trip route.
