@@ -1,7 +1,7 @@
 import ListContainer from "./ListContainer";
 import PageTitle from "./PageTitle";
 import EventsList from "./EventList";
-import AttrationList from "./AttrationList";
+import AttrationList from "./AttrationList"
 import VenueList from "./VenueList";
 import { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
@@ -11,6 +11,18 @@ import ActivityType from "./ActivityType";
 
 export default function PageWrapper() {
   const [searching, setSearching] = useState("Events");
+  function activityType() {
+
+    if (searching === "Attractions") {
+      return <AttrationList currentTrip={params.trip}/>;
+    }
+
+    if (searching === "Venues") {
+      return <VenueList currentTrip={params.trip}/>;
+    }
+
+    return <EventsList currentTrip={params.trip}/>;
+  }
   const [loading, setLoading] = useState(true);
   const [trip, setTrip] = useState<{
     tripId: number;
