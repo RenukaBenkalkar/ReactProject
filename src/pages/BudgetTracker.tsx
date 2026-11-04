@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "react-router-dom";
+import { useParams } from "react-router-dom";
 
 // To define Expense type prior to using it
 type Expense = {
@@ -7,64 +7,78 @@ type Expense = {
   description: string;
   amount: number;
   category: string;
-}
-
-type BudgetTrackerProps = {
-  tripId: number;
 };
 
-
-const BudgetTracker = ({tripId}: BudgetTrackerProps) => {
-  // const [budget, setBudget] = useState(""); changed to get budget from location state - SRM
-  const location = useLocation();
-  const [budget, setBudget] = useState<string> (location.state?.budget ??""); // Start with the budget sent from Trip Planner.
-  const [expenses, setExpenses] = useState < Expense[] > ([]);
+const BudgetTracker = () => {
+  const [budget, setBudget] = useState<number>(0); // Start with the budget sent from Trip Planner.
+  const [expenses, setExpenses] = useState<Expense[]>([]);
   const [expenseDescription, setExpenseDescription] = useState("");
   const [expenseAmount, setExpenseAmount] = useState("");
   const [expenseCategory, setExpenseCategory] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
+  const [trip, setTrip] = useState<{
+    id: number;
+    userId: number;
+    destination: string;
+    countryCode: string;
+    startDate: string;
+    endDate: string;
+    budget: number;
+  }>();
+  const params = useParams();
 
+  useEffect(() => {
+    const FetchTrip = async () => {
+      try {
+        const result = await fetch(`http://localhost:3000/trips/${params.id}`);
+        //Will return a readable stream for the body which is a middle state because we can turn the body into json
+        const tripResult = await result.json();
+        setTrip(tripResult);
 
-useEffect (() => { 
-  const getExpenses = async () => {
-    try {
-      const response = await fetch(
-        `http://localhost:3000/api/expenses?trips_id=${tripId}`,
-        {
-          credentials: "include",
+        // Original code to fetch expenses
+        const response = await fetch(
+          `http://localhost:3000/api/expenses?trips_id=${tripResult.id}`,
+          {
+            credentials: "include",
+          },
+        );
+
+        if (!response.ok) {
+          throw new Error("Unable to load expenses");
         }
-      );
+        const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error("Unable to load expenses");
+        setExpenses(
+          data.map((expense: Expense) => ({
+            ...expense,
+            id: String(expense.id),
+            amount: Number(expense.amount),
+          })),
+        );
+
+        setBudget(tripResult.budget);
+      } catch (error) {
+        console.error(error);
       }
-      const data = await response.json();
-
-      setExpenses(data.map((expense: Expense) => ({
-        ...expense,
-        id: String(expense.id),
-        amount: Number(expense.amount),
-      })
-    
-    ));
-    }
-  catch (error) {
-    console.log("Error loading expenses:", error);
-  }
-  };
-  getExpenses();
-}, [ tripId]);
-
-
+    };
+    FetchTrip();
+  }, []);
 
   //Need to be able to calculate total spent & then the remaining budget
   //total spent
-  const totalSpent = expenses.reduce((currentTotal, expenses) => currentTotal + expenses.amount, 0);
+  const totalSpent = expenses.reduce(
+    (currentTotal, expenses) => currentTotal + expenses.amount,
+    0,
+  );
   //remaining budget
   const remainingBudget = Number(budget) - totalSpent;
 
   const handleAddExpense = async () => {
-    if ("" === expenseDescription || "" === expenseAmount || "" === expenseCategory) {
+    if (
+      "" === expenseDescription ||
+      "" === expenseAmount ||
+      "" === expenseCategory
+    ) {
       setErrorMessage("Please fill in all fields");
       return;
     }
@@ -73,77 +87,61 @@ useEffect (() => {
       return;
     }
 
+    //save the expense to mysql through our backend
 
+    try {
+      const response = await fetch("http://localhost:3000/api/expenses", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          description: expenseDescription,
+          amount: Number(expenseAmount),
+          category: expenseCategory,
+          trips_id: trip?.id,
+        }),
+      });
 
-//save the expense to mysql through our backend
+      if (!response.ok) {
+        setErrorMessage("Unable to save expense");
+        return;
+      }
 
-try {
+      const data = await response.json();
 
+      const newExpense: Expense = {
+        id: String(data.expenseId),
+        description: expenseDescription,
+        amount: Number(expenseAmount),
+        category: expenseCategory,
+      };
 
-
-const response = await fetch ("http://localhost:3000/api/expenses", {
-  method: "POST",
-  credentials: "include",
-headers: {
-  "Content-Type": "application/json",
-},
-body: JSON.stringify({
-  description: expenseDescription,
-  amount: Number(expenseAmount),
-  category: expenseCategory,
-  trips_id: tripId,
-}),
-
-})
-
-if (!response.ok) {
-  setErrorMessage("Unable to save expense");
-  return;
-}
-
-const data = await response.json();
-
-const newExpense : Expense = {
-  id: String(data.expenseId),
-  description: expenseDescription,
-  amount: Number(expenseAmount),
-  category: expenseCategory,
-};
-
-
-
-
-    //to add new expenses to 'recent expenses'
-    setExpenses([...expenses, newExpense]);
-    setExpenseDescription("")
-    setExpenseAmount("");
-    setExpenseCategory("")
-    setErrorMessage("");
-
-  } catch (error) {
-    console.log("Error saving expense:", error);
-    setErrorMessage("Could not connect to the server");
-  }
-
-
+      //to add new expenses to 'recent expenses'
+      setExpenses([...expenses, newExpense]);
+      setExpenseDescription("");
+      setExpenseAmount("");
+      setExpenseCategory("");
+      setErrorMessage("");
+    } catch (error) {
+      console.log("Error saving expense:", error);
+      setErrorMessage("Could not connect to the server");
+    }
   };
 
-
   return (
-
-
     <div className="flex flex-col items-center justify-start min-h-screen bg-[#F5E8D4]">
       <h2 className="text-3xl text-center font-bold mt-4 ">Budget Tracker</h2>
-      <p className="text-center text-gray-600 mb-8">Budget your trip & manage your finances here</p>
-
-
+      <p className="text-center text-gray-600 mb-8">
+        Budget your trip & manage your finances here
+      </p>
 
       <div className="flex gap-8">
-
-
         <div className="rounded border p-3 bg-white w-64 text-center text-2xl">
-          <label className="font-semibold text-lg"> Enter your budget:  </label>
-          <input className="w-full text-center [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
+          <label className="font-semibold text-lg"> Enter your budget: </label>
+          <input
+            className="w-full text-center [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
             type="number"
             id="budget"
             placeholder="£0.00"
@@ -153,26 +151,26 @@ const newExpense : Expense = {
           />
         </div>
 
-
         <div className="rounded border p-3 bg-white w-64 text-center text-2xl">
           <label className="font-semibold text-lg"> Total spent: </label>
           <p>£{totalSpent.toFixed(2)}</p>
         </div>
 
-
         <div className="rounded border p-3 bg-white w-64 text-center text-2xl ">
-          <label className="font-semibold text-lg"> Total budget remaining: </label>
+          <label className="font-semibold text-lg">
+            {" "}
+            Total budget remaining:{" "}
+          </label>
           <p>£{remainingBudget.toFixed(2)}</p>
         </div>
       </div>
-
-
 
       <div className="rounded border p-3  bg-white text-center text-2xl mt-30 ">
         <h1 className="mb-3"> Add an expense from your trip</h1>
 
         <div className="flex gap-4">
-          <input className=" text-lg text-center rounded border p-3 mb-5 "
+          <input
+            className=" text-lg text-center rounded border p-3 mb-5 "
             type="text"
             id="recent-expenses"
             placeholder="Expense description"
@@ -181,7 +179,8 @@ const newExpense : Expense = {
             onChange={(e) => setExpenseDescription(e.target.value)}
           />
 
-          <input className="text-center text-lg rounded border p-3 flex-1 mb-5 [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
+          <input
+            className="text-center text-lg rounded border p-3 flex-1 mb-5 [appearance:textfield] [&::-webkit-inner-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-outer-spin-button]:appearance-none"
             type="number"
             id="expense-amount"
             placeholder="Expense amount"
@@ -190,7 +189,8 @@ const newExpense : Expense = {
             onChange={(e) => setExpenseAmount(e.target.value)}
           />
 
-          <select className=" text-center text-lg rounded border p-3 mb-5 flex-1  bg-white "
+          <select
+            className=" text-center text-lg rounded border p-3 mb-5 flex-1  bg-white "
             id="expense-category"
             required
             value={expenseCategory}
@@ -200,35 +200,36 @@ const newExpense : Expense = {
             <option>Food</option>
             <option>Souveniers</option>
             <option>Accommodation</option>
-          
+
             <option>Transport</option>
             <option>Other</option>
           </select>
-
-
         </div>
         {errorMessage && <p className="text-red-500">{errorMessage}</p>}
-        <button className=" text-sm rounded border p-3 " onClick={handleAddExpense}> + Add expense</button>
-
+        <button
+          className=" text-sm rounded border p-3 "
+          onClick={handleAddExpense}
+        >
+          {" "}
+          + Add expense
+        </button>
       </div>
-
-
-
 
       <div className="rounded border p-3 bg-white w-300 h-90 text-center text-2xl mt-15">
         <h3 className="text-gray-600 mb-5">Recent expenses</h3>
-        {expenses.map(expense =>
-          <div key={expense.id} className="flex justify-between text-left text-lg border-b py-2">
+        {expenses.map((expense) => (
+          <div
+            key={expense.id}
+            className="flex justify-between text-left text-lg border-b py-2"
+          >
             <div> {expense.description} </div>
             <div> £{expense.amount.toFixed(2)} </div>
             <div>{expense.category}</div>
-
-          </div>)}
-
-
+          </div>
+        ))}
       </div>
     </div>
-  )
+  );
 };
 
 export default BudgetTracker;
