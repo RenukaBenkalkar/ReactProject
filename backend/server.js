@@ -164,7 +164,16 @@ app.post("/api/logout", (req, res) => {
 //API routes for buget page
 app.post("/api/expenses", async (req, res) => {
   try {
-    const { description, amount, category, user_id, trips_id } = req.body;
+    const user_id = req.session.userId;
+
+    if (!user_id) {
+      return res.status(401).json({
+        message: "Please log in to add expenses",
+      });
+    }
+    
+    
+    const { description, amount, category, trips_id } = req.body;
 
     if (
       //if any of the entries are missing or invalid
@@ -191,6 +200,17 @@ app.post("/api/expenses", async (req, res) => {
     ) {
       return res.status(400).json({
         message: "Please provide valid expense details",
+      });
+    }
+
+    const [trips] = await pool.promise().execute(
+      "SELECT id FROM trips WHERE id = ? AND userId = ?",
+      [trips_id, user_id]
+    );
+
+    if (trips.length === 0) {
+      return res.status(404).json ({
+        message: "Trip not found for this user",
       });
     }
 
@@ -222,15 +242,37 @@ VALUES (?,?,?,?,?)`;
   }
 });
 
+
+
 app.get("/api/expenses", async (req, res) => {
   try {
-    const { user_id, trips_id } = req.query;
+    const user_id = req.session.userId;
 
-    if (!user_id || !trips_id) {
-      return res.status(400).json({
-        message: "User ID and trip ID are required",
+    if (!user_id) {
+      return res.status(401).json({
+        message: "Please login to view expenses",
       });
     }
+    const trips_id = Number(req.query.trips_id);
+
+if (!Number.isInteger(trips_id) || trips_id <= 0) {
+  return res.status(400).json({
+    message: "A valid trip ID is required",
+  });
+}
+
+const [trips] = await pool.promise().execute (
+  "SELECT id FROM trips WHERE id = ?  AND userId = ?",
+  [trips_id, user_id]
+);
+
+if (trips.length === 0) {
+  return res.status(404).json ({
+    message: "Trip not found for this user",
+  });
+}
+
+
     const sql = `SELECT * FROM expenses WHERE user_id = ? AND trips_id = ?`;
 
     const [rows] = await pool.promise().execute(sql, [user_id, trips_id]);
