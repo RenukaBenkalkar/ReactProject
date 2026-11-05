@@ -3,6 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import Login from "../pages/Login";
 
 
+//Front-end tests
 test("shows an error when login fields are empty", () => {
   render(
         <MemoryRouter>
@@ -44,3 +45,6 @@ test("shows an error when the email is invalid", () => {
   screen.getByText("Please enter a valid email address")
  ).toBeInTheDocument();
 });
+
+
+//Back-end tests
