@@ -2,7 +2,7 @@
  * @jest-environment node
  */
 
-import { test, expect, jest } from "@jest/globals";
+import { test, expect, jest, beforeEach } from "@jest/globals";
 
 //Mock secret for the session, instead of using the real secret session
 process.env.SESSION_SECRET = "test-session-secret";
@@ -10,16 +10,23 @@ process.env.SESSION_SECRET = "test-session-secret";
 
 //Mock MySQL package
 jest.mock("../../backend/node_modules/mysql2", () => ({
+
+    const execute = jest.fn();
+
+    return {
     createPool: jest.fn(() => ({
-        promise: () => ({
-            execute: jest.fn(),
-        }),
+        promise: () => ({ execute }),
     })),
+    };
 }));
 
 
 const request = require("supertest");
 const app = require("../../backend/server");
+
+beforeEach(() => {
+    execute.mockReset();
+});
 
 test("return 400 if login fields are empty", async () => {
     const response = await request (app)
@@ -47,3 +54,4 @@ test("return 400 if password is missing", async () => {
     expect(response.status).toBe(400);
     expect(response.body.message).toBe("Email and password are required");
 });
+
