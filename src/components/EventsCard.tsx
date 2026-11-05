@@ -1,12 +1,19 @@
 import { useState } from "react";
-export default function EventsCard({ event }) {
+import Budget from "./budget";
+export default function EventsCard({ event, onAddToTrip }) {
   const [isAdded, setIsAdded] = useState(false);
-
+  const [budget, setBudget] = useState(500);
     function handleAdd() {
-        setIsAdded(true);
+      console.log("Add");
+      onAddToTrip();
+      
+      setIsAdded(true);
+        //const [budget, setBudget] = useState(500);
+        
     }
   return (
     <>
+      
       <article
         key={event.id}
         className="mb-4 overflow-hidden rounded-lg border-2 border-black"

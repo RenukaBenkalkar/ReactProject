@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import EventsCard from "./EventsCard";
-
+import Budget from "./budget";
 function AttrationList(props: {
   currentTrip: {
     tripId: number;
@@ -15,6 +15,22 @@ function AttrationList(props: {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+
+  
+  //budget
+  const [budget, setBudget] = useState(
+    props.currentTrip.budget
+  );
+  // Deduct £25 when an event is added
+  function handleAddToTrip() {
+  //console.log("budget function");
+
+  setBudget((prevBudget) => {
+   return prevBudget - 25;
+  });
+  }
+  //
+
 
   useEffect(() => {
     async function fetchEvents() {
@@ -47,14 +63,16 @@ function AttrationList(props: {
     //           <EventsCard event={event} />
     //         ))
     <>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {events.map((event) => (
-          <EventsCard
-            //key={event.id}
-            event={event}
-          />
-        ))}
-      </div>
+        <Budget budget= {budget} />
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {events.map((event) => (
+                <EventsCard
+                  //key={event.id}
+                  event={event}
+                  onAddToTrip={handleAddToTrip}
+                />
+              ))}
+            </div>
     </>
   );
 }
