@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import LocationConfirmation from "../components/LocationConfirmation";
+import { resumeToPipeableStream } from "react-dom/server";
 
 function TripPlanner() {
   const [destination, setDestination] = useState(""); // React state to hold the trip destination entered by the user.
@@ -11,10 +12,42 @@ function TripPlanner() {
   const [errorMessage, setErrorMessage] = useState(""); // React state to hold error messages.
   const navigate = useNavigate();
 
+  const submitTrip = async (path) => {
+    if (
+      "" === destination ||
+      "" === countryCode ||
+      "" === startDate ||
+      "" === endDate ||
+      "" === budget
+    ) {
+      setErrorMessage("Please fill in all fields");
+      return;
+    }
+    //Request to back end to post trip data
+    const result = await fetch(`http://localhost:3000/api/trips`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        destination: destination,
+        countryCode: countryCode,
+        startDate: startDate,
+        endDate: endDate,
+        budget: budget,
+      }),
+    });
+
+    //Will return a readable stream for the body which is a middle state because we can turn the body into json
+
+    const resultBody = await result.json(); //add typescript
+    const id = resultBody.tripId;
+    console.log(resultBody);
+    navigate(`/${path}/${id}`);
+  };
   return (
     <main className="mx-auto max-w-5xl px-6 py-10 text-[#26343a]">
       {/* Introduces the page before the trip details form. */}
-      <header className="rounded-lg bg-[#F5E9DB] p-6">
+      <header className="rounded-lg bg-[#D97B56] p-6">
         <h1 className="text-3xl font-bold">Plan your next adventure</h1>
 
         <p className="mt-2 text-lg">
@@ -25,23 +58,7 @@ function TripPlanner() {
       {/* Stacks the panels on mobile and places them side by side on wider screens. */}
       <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-2">
         {/* Left column: trip details and submit button. */}
-        <form
-          className="rounded-lg border border-gray-200 bg-white p-6"
-          onSubmit={(event) => {
-            event.preventDefault(); // Stop the browser's normal submission.
-            if (
-              "" === destination ||
-              "" === countryCode ||
-              "" === startDate ||
-              "" === endDate ||
-              "" === budget
-            ) {
-              setErrorMessage("Please fill in all fields");
-              return;
-            }
-            navigate("/ActivitySearch"); // Open the activity search page.
-          }}
-        >
+        <form className="rounded-lg border border-gray-200 bg-white p-6">
           <h2 className="text-xl font-bold">Your trip details</h2>
 
           {/* Trip destination. */}
@@ -104,10 +121,26 @@ function TripPlanner() {
 
           {/* The button submits this form. */}
           <button
-            type="submit"
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              submitTrip(`ActivitySearch`);
+            }}
             className="mt-6 w-full rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
           >
             Find activities
+          </button>
+
+          {/* Open Budget Tracker and carry over the entered budget. */}
+          <button
+            type="button"
+            onClick={(event) => {
+              event.preventDefault();
+              submitTrip(`BudgetTracker`);
+            }}
+            className="my-2 w-full rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
+          >
+            Track your Budget
           </button>
         </form>
 

@@ -1,14 +1,37 @@
-import { NavLink, Link, useLocation } from "react-router-dom";
+import { NavLink, Link, useLocation, useNavigate} from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
 type NavbarProps = {
-  isLoggedIn:boolean;
-}
+  isLoggedIn: boolean;
+  onLogout: () => void;
+};
 
-export default function Navbar( { isLoggedIn }: NavbarProps) {
+export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
   const location = useLocation();
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
+  const navigate = useNavigate();
+
+  const doLogout = async () => {
+    try{
+      const response = await fetch("http://localhost:3000/api/logout",
+        {
+          method: "POST",
+          credentials: "include",
+        });
+
+      if (!response.ok) {
+        alert("Unable to log out");
+        return;
+      }
+
+      onLogout();
+      navigate("/");
+    } catch(error) {
+      console.error("Logout failed", error);
+      alert("Unable to log out");
+    }
+  };
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-4 bg-[#f5e9d8] px-7 py-10">
@@ -74,7 +97,7 @@ export default function Navbar( { isLoggedIn }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to="/ActivitySearch"
+            to="/ActivitySearch/:id"
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
@@ -82,7 +105,18 @@ export default function Navbar( { isLoggedIn }: NavbarProps) {
             }
           >
             Activity Search
-          </NavLink>
+          </NavLink>          
+
+            {isLoggedIn && (
+              <button
+               type="button"
+               onClick={doLogout}
+               className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
+               >
+                Logout
+               </button>
+            )}
+
         </nav>
       )}
     </header>

@@ -53,7 +53,7 @@ function Signin() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F5E8D4] px-4 py-8">   
     <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg sm:p-8">
-    <h2 className="mb-6 text-2xl text-center font-bold ">Sign IN</h2>
+    <h2 className="mb-6 text-2xl text-center font-bold ">Sign UP</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="font-semibold flex flex-col gap-2">
@@ -127,6 +127,10 @@ function Signin() {
             {isSubmitting ? "Creating account..." : "Create Account"}
           </button>
         </form>
+        <p className="text-center">
+          Already have an account?{" "}
+          <a href="/login" className="underline">Log in</a>
+        </p>
 
               
       </div>
