@@ -20,6 +20,7 @@ function EventsList(props: {
   useEffect(() => {
     async function fetchEvents() {
       try {
+        console.log("In Event list");
         setLoading(true);
         const response = await fetch(
           `http://localhost:3000/events?city=${props.currentTrip.destination}&country_code=${props.currentTrip.countryCode}`,

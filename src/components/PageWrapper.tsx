@@ -63,6 +63,7 @@ export default function PageWrapper() {
       <div>
         <ActivityType loading={loading} trip={trip} searching={searching} />
       </div>
+      <div></div>
     </div>
   );
 }

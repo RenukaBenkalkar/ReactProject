@@ -4,7 +4,7 @@ const router = express.Router();
 router.get("/", async (req, res) => {
     try {
         //const { city, countryCode, startDateTime, endDateTime } = req.query;
-        //console.log("In events");
+        console.log("In events");
        const today = new Date().toISOString().slice(0, 19) + "Z";
         
 

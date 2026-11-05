@@ -1,4 +1,10 @@
+import { useState } from "react";
 export default function EventsCard({ event }) {
+  const [isAdded, setIsAdded] = useState(false);
+
+    function handleAdd() {
+        setIsAdded(true);
+    }
   return (
     <>
       <article
@@ -29,16 +35,31 @@ export default function EventsCard({ event }) {
               Price: £{event.priceMin} /{event.priceMax}
             </li>
 
-            <li className="py-3">
-              <a
-                href={event.url}
-                target="_blank"
-                rel="noreferrer"
-                className="font-bold underline"
-              >
-                View Details
-              </a>
-            </li>
+             <li className="py-3 flex items-center justify-between gap-4">
+
+                        <a
+                            href={event.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="flex-1 text-center bg-[#f5e9d8] text-black border-2 border-black rounded-lg px-3 py-2 font-semibold hover:bg-white transition"
+                        >
+                            View Details
+                        </a>
+
+                        <button
+                            type="button"
+                            onClick={handleAdd}
+                            disabled={isAdded}
+                            className={`flex-1 border-2 border-black rounded-lg px-3 py-2 font-semibold transition
+                                ${isAdded
+                                    ? "bg-[#f5e9d8] text-black cursor-not-allowed"
+                                    : "bg-black text-white hover:bg-[#f5e9d8] hover:text-black"
+                                }`}
+                        >
+                            {isAdded ? "Added to Trip" : "Add To Trip"}
+                        </button>
+
+                    </li>
           </ul>
         </div>
       </article>
