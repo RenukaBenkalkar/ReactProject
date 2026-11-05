@@ -14,6 +14,9 @@ beforeEach(() => {
                 if (options?.method === "POST") {
                     return {expenseId: 1};
                 }
+                if (String(_url).includes("/trips/")) {
+                    return {id: 1, budget: 1000};
+                }
                 return [];
             },
         })),
@@ -25,7 +28,7 @@ beforeEach(() => {
 
 test("Displays the budget tracker page", async () => {
 await act(async () => {
-    render (<BudgetTracker tripId={1} />, {
+    render (<BudgetTracker/>, {
         wrapper: MemoryRouter,
     });
 });
@@ -44,7 +47,7 @@ expect(screen.getByText("Recent expenses")).toBeInTheDocument();
 
 test("Displays the budgets input", async () => {
     await act(async () => {
-        render (<BudgetTracker tripId={1} />, {
+        render (<BudgetTracker />, {
             wrapper: MemoryRouter,
         });
     });
@@ -57,7 +60,7 @@ test("Displays the budgets input", async () => {
 
 test("Displays the expense description", async () => {
     await act(async () => {
-        render (<BudgetTracker tripId={1} />, {
+        render (<BudgetTracker/>, {
             wrapper: MemoryRouter,
         });
     });
@@ -70,7 +73,7 @@ test("Displays the expense description", async () => {
 
     test ("Displays the expense amount inputted", async () => {
         await act(async () => {
-            render (<BudgetTracker tripId={1} />, {
+            render (<BudgetTracker />, {
                 wrapper: MemoryRouter,
             });
         });
@@ -82,7 +85,7 @@ expect(
 
 test("Displays the add expense button", async () => {
     await act(async () => {
-        render (<BudgetTracker tripId={1} />, {
+        render (<BudgetTracker />, {
             wrapper: MemoryRouter,
         });
     });
@@ -96,7 +99,7 @@ test("Displays the add expense button", async () => {
 
 test ("Shows an error when the expense fields are empty", async () => {
     await act(async () => {
-        render (<BudgetTracker tripId={1} />, {
+        render (<BudgetTracker  />, {
             wrapper: MemoryRouter,
         });
     });
@@ -114,7 +117,7 @@ test ("Shows an error when the expense fields are empty", async () => {
 //to check that a valid expense is added to the 'Recent Expenses'
 test ("Adds an expense to recent expenses", async () => {
     await act(async () => {
-        render (<BudgetTracker tripId={1} />, {
+        render (<BudgetTracker  />, {
             wrapper: MemoryRouter,
         });
     });
@@ -150,7 +153,7 @@ test("Displays the budget passed from trip planner", async () => {
                 state: {budget: "1000"},
             },
         ]}>
-            <BudgetTracker tripId={1} />
+            <BudgetTracker  />
         </MemoryRouter>
     );
 });
@@ -168,7 +171,7 @@ test("Allow the transferred budget to be edited", async () => {
                 state: {budget: "1000"},
             },
         ]}>
-            <BudgetTracker tripId={1} />
+            <BudgetTracker  />
         </MemoryRouter>
     );
 });
