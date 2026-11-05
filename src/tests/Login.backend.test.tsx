@@ -9,12 +9,23 @@ process.env.SESSION_SECRET = "test-session-secret";
 
 
 //Mock MySQL package
-jest.mock("../../backend/node_modules/mysql12", () => ({
+jest.mock("../../backend/node_modules/mysql2", () => ({
     createPool: jest.fn(() => ({
         promise: () => ({
             execute: jest.fn(),
         }),
-    }),
+    })),
 }));
 
 
+const request = require("supertest");
+const app = require("../../backend/server");
+
+test("return 400 if login fields are empty", async () => {
+    const response = await request (app)
+        .post("/api/login")
+        .send({ email: "", password: "" });
+
+    expect(response.status).toBe(400);
+    expect(response.body.message).toBe("Email and password are required");
+});
