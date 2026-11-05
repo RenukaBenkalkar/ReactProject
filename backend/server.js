@@ -471,6 +471,44 @@ app.get("/country-code", async (req, res) => {
     res.status(500).send("Server error");
   }
 });
+//save activity into the database activity table
+app.post("/api/AddActivity", async (req, res) => {
+try {
+
+  console.log("in post");
+    // Get the trip details sent to the server
+    
+    const { trips_id, event_id , event_name, event_venue, event_date } =
+      req.body;
+    
+    //console.log("Adding to database activitie");
+    //console.log (req.body);
+    // Each question mark is a placeholder for a value below.
+    const sql = `
+    INSERT INTO activities
+      (trips_id, event_id, event_name,event_venue,event_date )
+      VALUES (?, ?, ?, ?, ?)
+      `;
+
+    // Save the values using our existing database connection.
+    const [result] = await pool
+      .promise()
+      .execute(sql, [
+        trips_id,event_id,event_name,event_venue,event_date
+      ]);
+
+    // Return ID MySQL created for this trip.
+   
+  } catch (error) {
+    // Record the error so we can investigate it.
+    console.error("Save activity error:", error);
+
+    return res.status(500).json({
+      message: "Unable to save your activity. Please try again.",
+    });
+  }
+
+});
 
 app.listen(3000, () => {
   console.log("Server running on http://localhost:3000");

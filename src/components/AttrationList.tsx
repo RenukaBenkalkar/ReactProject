@@ -22,9 +22,22 @@ function AttrationList(props: {
     props.currentTrip.budget
   );
   // Deduct £25 when an event is added
-  function handleAddToTrip() {
-  //console.log("budget function");
-
+  async function handleAddToTrip(data) {
+    //console.log("budget function with id" +props.currentTrip.tripId);
+   //console.log(data);
+  const result = await fetch(`http://localhost:3000/api/AddActivity`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        trips_id: props.currentTrip.tripId ||1,
+        event_id: data.id,
+        event_name: data.name,
+        event_venue:data.vevue||"Not Available",
+        event_date:data.date
+      }),
+    });
+ 
   setBudget((prevBudget) => {
    return prevBudget - 25;
   });
@@ -67,7 +80,7 @@ function AttrationList(props: {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {events.map((event) => (
                 <EventsCard
-                  //key={event.id}
+                  key={event.id}
                   event={event}
                   onAddToTrip={handleAddToTrip}
                 />

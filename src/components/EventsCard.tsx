@@ -5,7 +5,7 @@ export default function EventsCard({ event, onAddToTrip }) {
   const [budget, setBudget] = useState(500);
     function handleAdd() {
       console.log("Add");
-      onAddToTrip();
+      onAddToTrip(event);
       
       setIsAdded(true);
         //const [budget, setBudget] = useState(500);
@@ -14,8 +14,7 @@ export default function EventsCard({ event, onAddToTrip }) {
   return (
     <>
       
-      <article
-        key={event.id}
+      <article 
         className="mb-4 overflow-hidden rounded-lg border-2 border-black"
       >
         <div className="bg-[#f5e9d8] border-b-2 border-black p-4">
@@ -30,7 +29,7 @@ export default function EventsCard({ event, onAddToTrip }) {
             />
           )}
         </div>
-        <div className="bg-[#d97b56] p-5 text-white">
+        <div  className="bg-[#d97b56] p-5 text-white">
           <ul className="list-decimal pl-6">
             <li className="border-b border-black py-3">Venue: {event.venue}</li>
 
