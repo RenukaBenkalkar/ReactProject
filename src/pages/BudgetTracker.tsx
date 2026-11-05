@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 
 // To define Expense type prior to using it
 type Expense = {
@@ -26,6 +26,7 @@ const BudgetTracker = () => {
     budget: number;
   }>();
   const params = useParams();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const FetchTrip = async () => {
@@ -132,7 +133,23 @@ const BudgetTracker = () => {
 
   return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-[#F5E8D4]">
-      <h2 className="text-3xl text-center font-bold mt-4 ">Budget Tracker</h2>
+
+      <div className="w-full flex justify-end pr-12 pt-1">
+      <button
+            type="button"
+            onClick={() => {
+
+              navigate(`/ActivitySearch/${params.id}`);
+            }}
+            className="rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
+          >
+            Find activities
+          </button>
+          </div>
+
+          <h2 className="text-3xl text-center font-bold mt-4 ">Budget Tracker</h2>
+
+      
       <p className="text-center text-gray-600 mb-8">
         Budget your trip & manage your finances here
       </p>
