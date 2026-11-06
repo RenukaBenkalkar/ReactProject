@@ -50,7 +50,7 @@ export default function Navbar({
         return;
       }
 
-      setTripId(null);
+      setTripId("");
       onLogout();
       navigate("/");
     } catch (error) {
