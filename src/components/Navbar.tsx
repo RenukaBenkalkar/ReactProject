@@ -25,7 +25,13 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
     const match = 
     matchPath("/BudgetTracker/:id", location.pathname) ||
     matchPath("/ActivitySearch/:id", location.pathname);
-  })
+
+    const id = match?.params.id;
+
+    if (id && id !== ":id") {
+      setTripId(id);
+    }
+  }, [location.pathname]);
 
   const doLogout = async () => {
     try {
@@ -39,6 +45,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
         return;
       }
 
+      setTripId(null);
       onLogout();
       navigate("/");
     } catch (error) {
@@ -100,7 +107,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to="/BudgetTracker/:id"
+            to={tripId ? `/BudgetTracker/${tripId}` : "/TripPlanner"}
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
@@ -111,7 +118,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to="/ActivitySearch/:id"
+            to={tripId ? `/ActivitySearch/${tripId}` : "/TripPlanner"}
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
