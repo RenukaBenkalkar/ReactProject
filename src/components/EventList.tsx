@@ -23,9 +23,9 @@ function EventsList(props: {
   );
   // Deduct £25 when an event is added
   async function handleAddToTrip(data) {
-    setBudget((prevBudget) => {
-   return prevBudget - 25;
-    });
+  //   setBudget((prevBudget) => {
+  //  return prevBudget - 25;
+  //   });
     //console.log("budget function with id" +props.currentTrip.tripId);
   // console.log(data);
   const result = await fetch(`http://localhost:3000/api/AddActivity`, {
@@ -75,9 +75,10 @@ function EventsList(props: {
   return (
     //  events.map(event => (
     //           <EventsCard event={event} />
+                  //<Budget budget= {budget} />
     //         ))
     <>
-      <Budget budget= {budget} />
+      
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {events.map((event) => (
           <EventsCard

@@ -24,9 +24,9 @@ function VenueList(props: {
   async function handleAddToTrip(data) {
     //console.log("budget function with id" +props.currentTrip.tripId);
    //console.log(data);
-   setBudget((prevBudget) => {
-   return prevBudget - 25;
-  })
+  //  setBudget((prevBudget) => {
+  //  return prevBudget - 25;
+  // })
   const result = await fetch(`http://localhost:3000/api/AddActivity`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -73,8 +73,9 @@ function VenueList(props: {
   }, []);
 
   return (
-    <>
-       <Budget budget= {budget} />
+    
+    
+       <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {events.map((event) => (
                 <EventsCard
