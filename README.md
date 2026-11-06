@@ -53,7 +53,13 @@ I am doing CFG Full Stack degree on the education pathway. I have a background i
 
 ## How to run the application 
 
+
 ## Team member contributions 
+
+Team member: Mya Dhaliwal
+Frontend development contributions: Backend development & integration:
+Testing:
+Project planning, design & documentation:
 
 
 
