@@ -42,3 +42,18 @@ Outside of studying, I enjoy being creative, reading, watching films and anime, 
 
 ### Renuka Benkalkar
 I am doing CFG Full Stack degree on the education pathway. I have a background in software development, and after taking a career break,I'm now excited to get back into tech industry and refresh my technical skills. Before joining CFG, I did AWS bootcamp from Generation UK. Yesterday I passed AWS cloud exam(CLF-CO2). I am looking forward to strengthen my knowledge of both front-end and back-end development. I love gardening and feel happy to stay close to nature. I like traveling and exploring new places.
+
+
+
+## Project description and what problem it solves 
+
+
+## Setup instructions & dependencies/ requirements list
+
+
+## How to run the application 
+
+## Team member contributions 
+
+
+
