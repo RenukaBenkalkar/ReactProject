@@ -3,7 +3,7 @@ import tripIcon from "../assets/plan-your-next-trip.svg";
 import budgetIcon from "../assets/manage-your-budget.svg";
 import activityIcon from "../assets/explore-activities.svg";
 
-function Home() {
+function Home({ tripId }: { tripId: string }) {
   return (
     <div>
       <section className="mx-auto max-w-4xl px-6 pb-10 pt-20 text-center">
@@ -39,7 +39,7 @@ function Home() {
         </Link>
 
         <Link
-          to="/BudgetTracker/:id"
+          to={tripId ? `/BudgetTracker/${tripId}` : "/BudgetTracker"}
           className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
@@ -59,7 +59,7 @@ function Home() {
           </div>
         </Link>
         <Link
-          to="/ActivitySearch/:id"
+          to={tripId ? `/ActivitySearch/${tripId}` : "/ActivitySearch"}
           className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">

@@ -15,14 +15,12 @@ type NavbarProps = {
   setTripId: (id: string) => void;
 };
 
-export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
+export default function Navbar({ isLoggedIn, onLogout, tripId, setTripId }: NavbarProps) {
   const location = useLocation();
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
   const navigate = useNavigate();
-  const [tripId, setTripId] = useState<string | null>(null); //it can be text 
-  //(such as "9") or null (meaning no trip has been remembered); it starts with null.
-
+ 
   useEffect(() => {
     const match = 
     matchPath("/BudgetTracker/:id", location.pathname) ||
@@ -33,7 +31,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
     if (id && id !== ":id") {
       setTripId(id);
     }
-  }, [location.pathname]);
+  }, [location.pathname, setTripId]);
 
   const doLogout = async () => {
     try {
