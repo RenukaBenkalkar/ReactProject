@@ -1,14 +1,20 @@
 import { useState } from "react";
-export default function EventsCard({ event }) {
+import Budget from "./budget";
+export default function EventsCard({ event, onAddToTrip }) {
   const [isAdded, setIsAdded] = useState(false);
-
+  const [budget, setBudget] = useState(500);
     function handleAdd() {
-        setIsAdded(true);
+      console.log("Add");
+      onAddToTrip(event);
+      
+      setIsAdded(true);
+        //const [budget, setBudget] = useState(500);
+        
     }
   return (
     <>
-      <article
-        key={event.id}
+      
+      <article 
         className="mb-4 overflow-hidden rounded-lg border-2 border-black"
       >
         <div className="bg-[#f5e9d8] border-b-2 border-black p-4">
@@ -23,7 +29,7 @@ export default function EventsCard({ event }) {
             />
           )}
         </div>
-        <div className="bg-[#d97b56] p-5 text-white">
+        <div  className="bg-[#d97b56] p-5 text-white">
           <ul className="list-decimal pl-6">
             <li className="border-b border-black py-3">Venue: {event.venue}</li>
 

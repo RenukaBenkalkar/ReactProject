@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import EventsCard from "./EventsCard";
-
+import Budget from "./budget";
 function EventsList(props: {
   currentTrip: {
     tripId: number;
@@ -11,12 +11,41 @@ function EventsList(props: {
     endDate: string;
     budget: number;
   };
-}) {
+}) 
+{
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  console.log(props);
+  //budget
+  const [budget, setBudget] = useState(
+    props.currentTrip.budget
+  );
+  // Deduct £25 when an event is added
+  async function handleAddToTrip(data) {
+  //   setBudget((prevBudget) => {
+  //  return prevBudget - 25;
+  //   });
+    //console.log("budget function with id" +props.currentTrip.tripId);
+  // console.log(data);
+  const result = await fetch(`http://localhost:3000/api/AddActivity`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "include",
+      body: JSON.stringify({
+        trips_id: props.currentTrip.tripId ||1,
+        event_id: data.id,
+        event_name: data.name,
+        event_venue:data.vevue||"Not Available",
+        event_date:data.date
+      }),
+    });
+ 
+  
+  }
+  //
+
+  //console.log(props);
   useEffect(() => {
     async function fetchEvents() {
       try {
@@ -46,13 +75,16 @@ function EventsList(props: {
   return (
     //  events.map(event => (
     //           <EventsCard event={event} />
+                  //<Budget budget= {budget} />
     //         ))
     <>
+      
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {events.map((event) => (
           <EventsCard
-            //key={event.id}
+            key={event.id}
             event={event}
+            onAddToTrip={handleAddToTrip}
           />
         ))}
       </div>
