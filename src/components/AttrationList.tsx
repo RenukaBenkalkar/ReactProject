@@ -25,6 +25,9 @@ function AttrationList(props: {
   async function handleAddToTrip(data) {
     //console.log("budget function with id" +props.currentTrip.tripId);
    //console.log(data);
+   setBudget((prevBudget) => {
+   return prevBudget - 25;
+  });
   const result = await fetch(`http://localhost:3000/api/AddActivity`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -38,9 +41,7 @@ function AttrationList(props: {
       }),
     });
  
-  setBudget((prevBudget) => {
-   return prevBudget - 25;
-  });
+  
   }
   //
 

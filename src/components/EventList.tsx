@@ -23,8 +23,11 @@ function EventsList(props: {
   );
   // Deduct £25 when an event is added
   async function handleAddToTrip(data) {
+    setBudget((prevBudget) => {
+   return prevBudget - 25;
+    });
     //console.log("budget function with id" +props.currentTrip.tripId);
-   //console.log(data);
+  // console.log(data);
   const result = await fetch(`http://localhost:3000/api/AddActivity`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -38,9 +41,7 @@ function EventsList(props: {
       }),
     });
  
-  setBudget((prevBudget) => {
-   return prevBudget - 25;
-  });
+  
   }
   //
 
