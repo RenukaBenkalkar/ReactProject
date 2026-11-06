@@ -59,7 +59,7 @@ function Home() {
           </div>
         </Link>
         <Link
-          to="/ActivitySearch/:id"
+          to="/ActivitySearch"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
