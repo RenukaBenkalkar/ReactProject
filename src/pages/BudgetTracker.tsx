@@ -24,6 +24,7 @@ const BudgetTracker = () => {
     startDate: string;
     endDate: string;
     budget: number;
+    error?: string;
   }>();
   const params = useParams();
   const navigate = useNavigate();
@@ -131,25 +132,32 @@ const BudgetTracker = () => {
     }
   };
 
+  //Checking if the user has started a trip
+  if (trip === undefined || trip.error === "Information not found") {
+    return (
+      <h2 className="flex flex-row grow p-[10px] gap-[10px] justify-between">
+        No results found. Please ensure you are logged in and have planned a
+        trip.
+      </h2>
+    );
+  }
+
   return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-[#F5E8D4]">
-
       <div className="w-full flex justify-end pr-12 pt-1">
-      <button
-            type="button"
-            onClick={() => {
+        <button
+          type="button"
+          onClick={() => {
+            navigate(`/ActivitySearch/${params.id}`);
+          }}
+          className="rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
+        >
+          Find activities
+        </button>
+      </div>
 
-              navigate(`/ActivitySearch/${params.id}`);
-            }}
-            className="rounded bg-[#176B8A] px-4 py-3 font-semibold text-white hover:bg-[#12556E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#176B8A]"
-          >
-            Find activities
-          </button>
-          </div>
+      <h2 className="text-3xl text-center font-bold mt-4 ">Budget Tracker</h2>
 
-          <h2 className="text-3xl text-center font-bold mt-4 ">Budget Tracker</h2>
-
-      
       <p className="text-center text-gray-600 mb-8">
         Budget your trip & manage your finances here
       </p>

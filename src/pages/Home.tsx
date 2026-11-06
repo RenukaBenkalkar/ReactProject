@@ -39,7 +39,7 @@ function Home() {
         </Link>
 
         <Link
-          to="/BudgetTracker"
+          to="/BudgetTracker/:id"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
@@ -59,7 +59,7 @@ function Home() {
           </div>
         </Link>
         <Link
-          to="/ActivitySearch"
+          to="/ActivitySearch/:id"
           className="overflow-hidden rounded-lg text-center no-underline"
         >
           <div className="flex h-50 items-center justify-center bg-[#f5e9d8]">
