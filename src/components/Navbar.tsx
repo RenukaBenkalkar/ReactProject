@@ -1,5 +1,12 @@
-import { NavLink, Link, useLocation, useNavigate} from "react-router-dom";
+import {
+  NavLink,
+  Link,
+  useLocation,
+  useNavigate,
+  matchPath,
+} from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
+import { useState, useEffect } from "react";
 
 type NavbarProps = {
   isLoggedIn: boolean;
@@ -11,14 +18,21 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
   const navigate = useNavigate();
+  const [tripId, setTripId] = useState<string | null>(null); //it can be text 
+  //(such as "9") or null (meaning no trip has been remembered); it starts with null.
+
+  useEffect(() => {
+    const match = 
+    matchPath("/BudgetTracker/:id", location.pathname) ||
+    matchPath("/ActivitySearch/:id", location.pathname);
+  })
 
   const doLogout = async () => {
-    try{
-      const response = await fetch("http://localhost:3000/api/logout",
-        {
-          method: "POST",
-          credentials: "include",
-        });
+    try {
+      const response = await fetch("http://localhost:3000/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
 
       if (!response.ok) {
         alert("Unable to log out");
@@ -27,7 +41,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
 
       onLogout();
       navigate("/");
-    } catch(error) {
+    } catch (error) {
       console.error("Logout failed", error);
       alert("Unable to log out");
     }
@@ -105,18 +119,17 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
             }
           >
             Activity Search
-          </NavLink>          
+          </NavLink>
 
-            {isLoggedIn && (
-              <button
-               type="button"
-               onClick={doLogout}
-               className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
-               >
-                Logout
-               </button>
-            )}
-
+          {isLoggedIn && (
+            <button
+              type="button"
+              onClick={doLogout}
+              className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
+            >
+              Logout
+            </button>
+          )}
         </nav>
       )}
     </header>
