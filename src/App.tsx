@@ -16,6 +16,7 @@ import Footer from "./components/Footer";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [tripId, setTripId] = useState("");
 
   return (
     <div className="flex flex-col min min-h-screen">
@@ -23,13 +24,15 @@ function App() {
         <Navbar
           isLoggedIn={isLoggedIn}
           onLogout={() => setIsLoggedIn(false)}
+          tripId={tripId}
+          setTripId={setTripId}
         />
         <div className="grow">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home tripId={tripId} />} />
             <Route path="/TripPlanner" element={<TripPlanner />} />
-            <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
-            <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
+            <Route path="/BudgetTracker/:id?" element={<BudgetTracker />} />
+            <Route path="/ActivitySearch/:id?" element={<ActivitySearch />} />
             <Route path="/UserAccount" element={<UserAccount />} />
             <Route
               path="/LogIn"

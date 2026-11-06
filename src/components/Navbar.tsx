@@ -11,6 +11,8 @@ import { useState, useEffect } from "react";
 type NavbarProps = {
   isLoggedIn: boolean;
   onLogout: () => void;
+  tripId: string;
+  setTripId: (id: string) => void;
 };
 
 export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
@@ -107,7 +109,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to={tripId ? `/BudgetTracker/${tripId}` : "/TripPlanner"}
+            to={tripId ? `/BudgetTracker/${tripId}` : "/BudgetTracker"}
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
@@ -118,7 +120,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to={tripId ? `/ActivitySearch/${tripId}` : "/TripPlanner"}
+            to={tripId ? `/ActivitySearch/${tripId}` : "/ActivitySearch"}
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
