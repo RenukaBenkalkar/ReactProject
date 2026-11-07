@@ -4,7 +4,6 @@ const router = express.Router();
 router.get("/", async (req, res) => {
   try {
     //const { city, countryCode, startDateTime, endDateTime } = req.query;
-    //console.log("In events");
     const today = new Date().toISOString().slice(0, 19) + "Z";
 
     const city = req.query.city || "Leeds";
@@ -14,7 +13,6 @@ router.get("/", async (req, res) => {
     //const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}&startDateTime=${givendate}`;
     const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&keyword=${city}`;
 
-    console.log(url);
     //const url = `https://app.ticketmaster.com/discovery/v2/events.json?${params}`;
 
     const response = await fetch(url);

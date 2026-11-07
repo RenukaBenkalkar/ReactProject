@@ -37,7 +37,6 @@ const Login = ({ onLogin }: LoginProps) => {
       });
 
       const result = await response.json();
-      
 
       if (!response.ok) {
         setErrorMessage(result.message || "Login failed");

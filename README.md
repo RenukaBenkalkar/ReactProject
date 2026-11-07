@@ -48,7 +48,10 @@ Outside of studying, I enjoy being creative, reading, watching films and anime, 
 
 I am doing CFG Full Stack degree on the education pathway. I have a background in software development, and after taking a career break,I'm now excited to get back into tech industry and refresh my technical skills. Before joining CFG, I did AWS bootcamp from Generation UK. Yesterday I passed AWS cloud exam(CLF-CO2). I am looking forward to strengthen my knowledge of both front-end and back-end development. I love gardening and feel happy to stay close to nature. I like traveling and exploring new places.
 
-## Project description and what problem it solves
+
+
+## Project description and what problem it solves 
+Our team designed and developed WiseWander, a full-stack travel planning and budget tracking application to help users plan and manage their holiday finances more effectively. Planning a trip can make it challenging to manage expenses such as accommodation, transport, food and activities while staying within a budget. Our application aims to simplify this process by helping users organise their expenses and plan activities around their budget.
 
 ## Setup instructions & dependencies/ requirements list
 
@@ -91,6 +94,31 @@ Project planning, design & documentation:
 - Helped coordinate tasks, suggest deadlines and organise development priorities to keep the project on track
 - Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
 
+Team member: Helen Hollins
+
+Frontend development contribution:
+- Created series of reusable components for Events/Attractions search page (some in unused folder), PageTitle and PageWrapper are in use in the App.
+- Created location confirmation component - including modal to show location options for user to select. Calls backend for information and renders information received.
+- Created footer component.
+- Final amendments to Events/Attractions page to add image not found, display error messages where no trip ID, tell user where to get more information.
+- Added navigation between trip planner > activity search > budget tracker to pass trip id in URL and send requests to backend to fetch trip information.
+  
+Backend development & integration:
+- Created backend for location confirmation component, including calling external API for information through a GET request and passing information back to frontend.
+- Created endpoint to call backend for trip information as used in budget tracker and activity search.
+- Supported teammate on the implementation of the Ticketmaster API - including adding country code to API call as received from location conformation component.
+
+Testing:
+- Created jest tests for location confirmation component.
+- Manually tested location confirmation component, Ticketmaster API integration, data flow through the application, error messages, API calls in Postman.
+  
+Project planning, design & documentation:
+- Contributed to the MoSCoW prioritisation, task breakdown, feature planning & team coordination
+- Designed wireframe option for events/activities page.
+- Set up report structure and worked on the design and architecture section of the report and presentation slides.
+- Regularly communicated progress, updates, technical issues with team through Slack and attended team meetings.
+- Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
+- Attended smaller meetings with teammate to talk through technical issues and pair on solutions.
 
 Team member: Andreea Dragos
 
