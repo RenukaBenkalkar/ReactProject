@@ -26,8 +26,8 @@ function App() {
           <Routes>
             <Route path="/" element={<Home tripId={tripId} />} />
             <Route path="/TripPlanner" element={<TripPlanner />} />
-            <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
-            <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
+            <Route path="/BudgetTracker/:id?" element={<BudgetTracker />} />
+            <Route path="/ActivitySearch/:id?" element={<ActivitySearch />} />
             <Route
               path="/Login"
               element={<Login onLogin={() => setIsLoggedIn(true)} />}
