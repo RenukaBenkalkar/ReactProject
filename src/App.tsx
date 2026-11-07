@@ -9,7 +9,6 @@ import Home from "./pages/Home";
 import TripPlanner from "./pages/TripPlanner";
 import BudgetTracker from "./pages/BudgetTracker";
 import ActivitySearch from "./pages/ActivitySearch";
-import UserAccount from "./pages/UserAccount";
 import Login from "./pages/Login";
 import Signin from "./pages/Signin";
 import Navbar from "./components/Navbar";
@@ -27,7 +26,6 @@ function App() {
             <Route path="/TripPlanner" element={<TripPlanner />} />
             <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
             <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
-            <Route path="/UserAccount" element={<UserAccount />} />
             <Route
               path="/LogIn"
               element={<Login onLogin={() => setIsLoggedIn(true)} />}
