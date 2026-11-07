@@ -19,7 +19,9 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ### Mya Dhaliwal
 
-I'm currently completing the Code First Girls Full Stack degree, under a sponsorship. I'm interested in software engineering, fintech and building applications that help solve real-world problems. I enjoy travelling because I love exploring new places, nature around the world and different cultures. It is exciting to learn about the world and discover new places.
+I'm currently completing the Code First Girls Full Stack degree, under a sponsorship, having recently graduated with first-class honours in Computer Science. I'm interested in software engineering and fintech and enjoy learning new technologies while developing my programming skils.
+I am passionate about encouraging more women from underrepresented backgrounds to pursue careers in technology.
+I enjoy travelling because I love exploring new places, nature around the world and different cultures. It is exciting to learn about the world and discover new places.
 
 ### Andreea Dragos
 
@@ -57,9 +59,37 @@ I am doing CFG Full Stack degree on the education pathway. I have a background i
 ## Team member contributions 
 
 Team member: Mya Dhaliwal
-Frontend development contributions: Backend development & integration:
+
+Frontend development contributions:
+- Developed the budget tracker page, including expense forms, input validation, spending calculations, remaining budget & expenses. 
+- Built the sign-in frontend with basic email & required-field validation
+- Added navigation from budget tracker to activity search while preserving the trip ID
+- Created the initial skeleton pages & basic navigation for the application
+
+Backend development & integration:
+- Created the MySQL expense table & linked it to trips table using foreign key
+- Developed GET & POST API endpoints to save & retrieve expenses
+- Connected the budget tracker frontend to the backend API and mySQL database
+- Connected the expenses backend routes to the existing login system, ensuring expenses are associated with the logged-in user and checking that trips belong to them
+- Updated budget tracker to work with the trip IDs & resolved routing & typescript issues during integration
+
+Testing:
+- Configured typescript support for Jest
+- Developed budget tracker tests using Jest & react testing library 
+- Updated tests following trip planner & session integration 
+- Tested creating a trip, adding expenses and checking that the saved expenses remained after refreshing the page. Also tested the navigation between budget tracker and activity search once teammate and I added those buttons on each of our pages
+
+
+Project planning, design & documentation:
+- Created GitHub repo & set up the initial project, including typescript configuration & .gitignore 
+- Proposed original budget travel planner concept & suggested the applications core features & pages
+- Contributed to the MoSCoW prioritisation, feature planning & team coordination
+- Designed the budget tracker wireframe and created the presentation templates 
+
+
+
+Team member:
+Frontend development contribution:
+Backend development & integration:
 Testing:
 Project planning, design & documentation:
-
-
-
