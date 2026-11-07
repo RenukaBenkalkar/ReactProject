@@ -32,41 +32,41 @@ I am doing the CFG Full Stack Degree on the education pathway, sponsored by Code
 I'm completing the CFG Full Stack Degree on the education pathway, sponsored by Code First Girls. I have no coding experience but wanted to learn to code as my day job is in policy development, data privacy and the regulation of tech companies. I also just love the challenge of learning something new! In my spare time I like to travel, swim, read and spend time with family, friends and my foster cats!
 
 ### Radha Kawley
-Hi everyone! 😊 I’m  happy to be part of the CFG Full Stack Degree programme. I have a background in software engineering and am now taking the opportunity to refresh my skills and learn new technologies as I work towards returning to the tech industry after a career break.
-I’ve also completed my Scrum Master certification, and I’m looking forward to building on what I’ve learned and gaining more practical experience. 
+
+Hi everyone! 😊 I’m happy to be part of the CFG Full Stack Degree programme. I have a background in software engineering and am now taking the opportunity to refresh my skills and learn new technologies as I work towards returning to the tech industry after a career break.
+I’ve also completed my Scrum Master certification, and I’m looking forward to building on what I’ve learned and gaining more practical experience.
 I’m looking forward to learning from each other, sharing ideas. It’s lovely to be part of this journey with you all!
 
 ### Safiya R-Myers
+
 Hi all, I'm currently completung the CFG Full Stack Degree programme. I've been studying web and software development on and off for the past few years and have also achieved my Professional Scrum Master I (PSM I) certification.
 I've discovered that I definitely prefer being a servant leader to being a developer! However, I want to understand the technical side of software development better so I can support and collaborate more effectively with development teams, which is one of my main reasons for pursuing the CFG Degree.
 
 Outside of studying, I enjoy being creative, reading, watching films and anime, and, of course, good food!
 
 ### Renuka Benkalkar
+
 I am doing CFG Full Stack degree on the education pathway. I have a background in software development, and after taking a career break,I'm now excited to get back into tech industry and refresh my technical skills. Before joining CFG, I did AWS bootcamp from Generation UK. Yesterday I passed AWS cloud exam(CLF-CO2). I am looking forward to strengthen my knowledge of both front-end and back-end development. I love gardening and feel happy to stay close to nature. I like traveling and exploring new places.
 
-
-
-## Project description and what problem it solves 
-
+## Project description and what problem it solves
 
 ## Setup instructions & dependencies/ requirements list
 
+## How to run the application
 
-## How to run the application 
-
-
-## Team member contributions 
+## Team member contributions
 
 Team member: Mya Dhaliwal
 
 Frontend development contributions:
-- Developed the budget tracker page, including expense forms, input validation, spending calculations, remaining budget & expenses. 
+
+- Developed the budget tracker page, including expense forms, input validation, spending calculations, remaining budget & expenses.
 - Built the sign-in frontend with basic email & required-field validation
 - Added navigation from budget tracker to activity search while preserving the trip ID
 - Created the initial skeleton pages & basic navigation for the application
 
 Backend development & integration:
+
 - Created the MySQL expense table & linked it to trips table using foreign key
 - Developed GET & POST API endpoints to save & retrieve expenses
 - Connected the budget tracker frontend to the backend API and mySQL database
@@ -74,46 +74,54 @@ Backend development & integration:
 - Updated budget tracker to work with the trip IDs & resolved routing & typescript issues during integration
 
 Testing:
+
 - Configured typescript support for Jest
-- Developed budget tracker tests using Jest & react testing library 
-- Updated tests following trip planner & session integration 
+- Developed budget tracker tests using Jest & react testing library
+- Updated tests following trip planner & session integration
 - Tested creating a trip, adding expenses and checking that the saved expenses remained after refreshing the page. Also tested the navigation between budget tracker and activity search once teammate and I added those buttons on each of our pages
 
-
 Project planning, design & documentation:
-- Created GitHub repo & set up the initial project, including typescript configuration & .gitignore 
+
+- Created GitHub repo & set up the initial project, including typescript configuration & .gitignore
 - Proposed original budget travel planner concept & suggested the applications core features & pages
 - Contributed to the MoSCoW prioritisation, feature planning & team coordination
 - Designed the budget tracker wireframe and created the presentation templates
 - Worked on the background section and part of the implementation & execution section in the report
 
 
-
 Team member: Andreea Dragos
 
 Frontend development contribution:
+
 - Researched colour themes for the front-end and researched home pages from competitors.
 - Set up Home Page wireframe using Figma.
 - Developed the Home Page and Navbar component, the navigation between pages, and login/logout features.
-- Shared login state between pages. 
+- Shared login state between pages.
 - Added a shared trip-selection state in App, using props and the React Router matchPath to keep consistent
-navigation across Navbar links and Home cards.
-- Added no-trip message to Budget Tracker.    
+  navigation across Navbar links and Home cards.
+- Added no-trip message to Budget Tracker.
 
 Backend development & integration:
-- Connected front-end login/logout to backend API endpoints for authentication (login validation) and session handling. 
+
+- Connected front-end login/logout to backend API endpoints for authentication (login validation) and session handling.
 - Created session based authentication using session cookies to remember the logged in user.
 - Set up an example .env file. and added the .env file to .gitignore.
 
 Testing:
+
 - Researched front-end testing. Installed and configured React Testing Library.
 - Wrote front-end tests for Home Page, Navbar and Login Page covering page rendeering, navigation links and login behaviour.
-- Researched back-end testing. Installed and configured Jest and Supertest. 
+- Researched back-end testing. Installed and configured Jest and Supertest.
 - Wrote back-end tests for login endpoint using Jest and Supertest covering succesful and unsuccesful login requests.
 
 Project planning, design & documentation:
-- Contributed to MoSCoW planning and splitting tasks between front-end and back-end work. 
-- Attended meetings and took notes to share with the team. 
-- Updated Jira board. 
-- Installed 'Prettier' formatting dependency for the whole project. 
-- Reviewed Pull Requests and helped resolve merge conflicts. 
+
+- Contributed to MoSCoW planning and splitting tasks between front-end and back-end work.
+- Attended meetings and took notes to share with the team.
+- Updated Jira board.
+- Installed 'Prettier' formatting dependency for the whole project.
+- Reviewed Pull Requests and helped resolve merge conflicts.
+
+Report:
+
+Presentation:
