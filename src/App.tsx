@@ -9,7 +9,7 @@ import Home from "./pages/Home";
 import TripPlanner from "./pages/TripPlanner";
 import BudgetTracker from "./pages/BudgetTracker";
 import ActivitySearch from "./pages/ActivitySearch";
-import UserAccount from "./pages/UserAccount";
+import UserAccount from "./unusedComponents/UserAccount";
 import Login from "./pages/Login";
 import Signin from "./pages/Signin";
 import Navbar from "./components/Navbar";
