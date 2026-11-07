@@ -1,33 +1,59 @@
-import { NavLink, Link, useLocation, useNavigate} from "react-router-dom";
+import {
+  NavLink,
+  Link,
+  useLocation,
+  useNavigate,
+  matchPath,
+} from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
+import { useState, useEffect } from "react";
 
 type NavbarProps = {
   isLoggedIn: boolean;
   onLogout: () => void;
+  tripId: string;
+  setTripId: (id: string) => void;
 };
 
-export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
+export default function Navbar({
+  isLoggedIn,
+  onLogout,
+  tripId,
+  setTripId,
+}: NavbarProps) {
   const location = useLocation();
   const isLoginPage = location.pathname === "/Login";
   const isHomePage = location.pathname === "/";
   const navigate = useNavigate();
 
+  useEffect(() => {
+    const match =
+      matchPath("/BudgetTracker/:id", location.pathname) ||
+      matchPath("/ActivitySearch/:id", location.pathname);
+
+    const id = match?.params.id;
+
+    if (id && id !== ":id") {
+      setTripId(id);
+    }
+  }, [location.pathname, setTripId]);
+
   const doLogout = async () => {
-    try{
-      const response = await fetch("http://localhost:3000/api/logout",
-        {
-          method: "POST",
-          credentials: "include",
-        });
+    try {
+      const response = await fetch("http://localhost:3000/api/logout", {
+        method: "POST",
+        credentials: "include",
+      });
 
       if (!response.ok) {
         alert("Unable to log out");
         return;
       }
 
+      setTripId("");
       onLogout();
       navigate("/");
-    } catch(error) {
+    } catch (error) {
       console.error("Logout failed", error);
       alert("Unable to log out");
     }
@@ -86,7 +112,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to="/BudgetTracker"
+            to={tripId ? `/BudgetTracker/${tripId}` : "/BudgetTracker"}
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
@@ -97,7 +123,7 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
           </NavLink>
 
           <NavLink
-            to="/ActivitySearch/:id"
+            to={tripId ? `/ActivitySearch/${tripId}` : "/ActivitySearch"}
             className={({ isActive }) =>
               `w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white ${
                 isActive ? "underline" : "no-underline"
@@ -105,18 +131,17 @@ export default function Navbar({ isLoggedIn, onLogout }: NavbarProps) {
             }
           >
             Activity Search
-          </NavLink>          
+          </NavLink>
 
-            {isLoggedIn && (
-              <button
-               type="button"
-               onClick={doLogout}
-               className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
-               >
-                Logout
-               </button>
-            )}
-
+          {isLoggedIn && (
+            <button
+              type="button"
+              onClick={doLogout}
+              className="w-48 rounded-lg bg-[#d97b56] py-2 text-center font-bold text-white"
+            >
+              Logout
+            </button>
+          )}
         </nav>
       )}
     </header>

@@ -87,6 +87,9 @@ Project planning, design & documentation:
 - Contributed to the MoSCoW prioritisation, feature planning & team coordination
 - Designed the budget tracker wireframe and created the presentation templates
 - Worked on the background section and part of the implementation & execution section in the report
+- Regularly communicated progress, updates and technical issues with the team through Slack and attended our team meetings
+- Helped coordinate tasks, suggest deadlines and organise development priorities to keep the project on track
+- Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
 
 
 Team member: Andreea Dragos
