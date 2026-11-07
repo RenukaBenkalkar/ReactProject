@@ -97,7 +97,7 @@ const Login = ({ onLogin }: LoginProps) => {
 
         <p className="text-center">
           Don't have an account?{" "}
-          <Link to="/Signin" className="underline ">
+          <Link to="/SignUp" className="underline ">
             Register here
           </Link>{" "}
         </p>

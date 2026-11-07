@@ -4,9 +4,8 @@ import Home from "./pages/Home";
 import TripPlanner from "./pages/TripPlanner";
 import BudgetTracker from "./pages/BudgetTracker";
 import ActivitySearch from "./pages/ActivitySearch";
-import UserAccount from "./unusedComponents/UserAccount";
 import Login from "./pages/Login";
-import Signin from "./pages/Signin";
+import SignUp from "./pages/SignUp";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -27,14 +26,13 @@ function App() {
           <Routes>
             <Route path="/" element={<Home tripId={tripId} />} />
             <Route path="/TripPlanner" element={<TripPlanner />} />
-            <Route path="/BudgetTracker/:id?" element={<BudgetTracker />} />
-            <Route path="/ActivitySearch/:id?" element={<ActivitySearch />} />
-            <Route path="/UserAccount" element={<UserAccount />} />
+            <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
+            <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
             <Route
               path="/LogIn"
               element={<Login onLogin={() => setIsLoggedIn(true)} />}
             />
-            <Route path="/Signin" element={<Signin />} />
+            <Route path="/SignUp" element={<SignUp />} />
           </Routes>
         </div>
       </Router>
