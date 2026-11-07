@@ -53,7 +53,10 @@ I am doing CFG Full Stack degree on the education pathway. I have a background i
 ## Project description and what problem it solves 
 Our team designed and developed WiseWander, a full-stack travel planning and budget tracking application to help users plan and manage their holiday finances more effectively. Planning a trip can make it challenging to manage expenses such as accommodation, transport, food and activities while staying within a budget. Our application aims to simplify this process by helping users organise their expenses and plan activities around their budget.
 
-## Setup instructions & dependencies/ requirements list
+## Setup instructions & dependencies/requirements list
+
+After you have cloned the repo:
+- Copy to
 
 ## How to run the application
 
