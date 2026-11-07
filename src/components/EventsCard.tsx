@@ -1,10 +1,30 @@
 import { useState } from "react";
 import notLoaded from "../assets/image-not-found-right.png";
-export default function EventsCard({ event, onAddToTrip }) {
+export default function EventsCard({
+  event,
+  onAddToTrip,
+}: {
+  event: {
+    id: number;
+    name: string;
+    venue: string;
+    date: string;
+    image: string;
+    time: string;
+    priceMin: string;
+    priceMax: string;
+    url: string;
+  };
+  onAddToTrip: (data: {
+    id: number;
+    name: string;
+    venue: string;
+    date: string;
+  }) => Promise<void>;
+}) {
   const [isAdded, setIsAdded] = useState(false);
   const [budget, setBudget] = useState(500);
   function handleAdd() {
-    console.log("Add");
     onAddToTrip(event);
 
     setIsAdded(true);
@@ -35,7 +55,7 @@ export default function EventsCard({ event, onAddToTrip }) {
           <ul className="list-decimal pl-6">
             {event.venue === "Venue unavailable" ? (
               <li className="border-b border-black py-3">
-                Check listing for more information
+                Venue: Check listing for more information
               </li>
             ) : (
               <li className="border-b border-black py-3">

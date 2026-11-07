@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import EventsCard from "./EventsCard";
-import Budget from "../unusedComponents/Budget";
+// import Budget from "../unusedComponents/Budget";
 function EventsList(props: {
   currentTrip: {
     tripId: number;
@@ -12,19 +12,34 @@ function EventsList(props: {
     budget: number;
   };
 }) {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState<
+    {
+      id: number;
+      name: string;
+      venue: string;
+      date: string;
+      image: string;
+      time: string;
+      priceMin: string;
+      priceMax: string;
+      url: string;
+    }[]
+  >([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   //budget
-  const [budget, setBudget] = useState(props.currentTrip.budget);
+  // const [budget, setBudget] = useState(props.currentTrip.budget);
   // Deduct £25 when an event is added
-  async function handleAddToTrip(data) {
+  async function handleAddToTrip(data: {
+    id: number;
+    name: string;
+    venue: string;
+    date: string;
+  }) {
     //   setBudget((prevBudget) => {
     //  return prevBudget - 25;
     //   });
-    //console.log("budget function with id" +props.currentTrip.tripId);
-    // console.log(data);
     const result = await fetch(`http://localhost:3000/api/AddActivity`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -33,18 +48,15 @@ function EventsList(props: {
         trips_id: props.currentTrip.tripId || 1,
         event_id: data.id,
         event_name: data.name,
-        event_venue: data.vevue || "Not Available",
+        event_venue: data.venue || "Not Available",
         event_date: data.date,
       }),
     });
   }
-  //
 
-  //console.log(props);
   useEffect(() => {
     async function fetchEvents() {
       try {
-        console.log("In Event list");
         setLoading(true);
         const response = await fetch(
           `http://localhost:3000/events?city=${props.currentTrip.destination}&country_code=${props.currentTrip.countryCode}`,
@@ -56,8 +68,8 @@ function EventsList(props: {
         const data = await response.json();
 
         setEvents(data);
-      } catch (error) {
-        setError(error.message);
+      } catch (error: unknown) {
+        setError((error as { message: string }).message);
         console.error(error);
       } finally {
         setLoading(false);

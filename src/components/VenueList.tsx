@@ -12,16 +12,31 @@ function VenueList(props: {
     budget: number;
   };
 }) {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState<
+    {
+      id: number;
+      name: string;
+      venue: string;
+      date: string;
+      image: string;
+      time: string;
+      priceMin: string;
+      priceMax: string;
+      url: string;
+    }[]
+  >([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   //budget
   const [budget, setBudget] = useState(props.currentTrip.budget);
   // Deduct £25 when an event is added
-  async function handleAddToTrip(data) {
-    //console.log("budget function with id" +props.currentTrip.tripId);
-    //console.log(data);
+  async function handleAddToTrip(data: {
+    id: number;
+    name: string;
+    venue: string;
+    date: string;
+  }) {
     //  setBudget((prevBudget) => {
     //  return prevBudget - 25;
     // })
@@ -33,7 +48,7 @@ function VenueList(props: {
         trips_id: props.currentTrip.tripId || 1,
         event_id: data.id,
         event_name: data.name,
-        event_venue: data.vevue || "Not Available",
+        event_venue: data.venue || "Not Available",
         event_date: data.date,
       }),
     });
@@ -61,7 +76,7 @@ function VenueList(props: {
 
         setEvents(data);
       } catch (error) {
-        setError(error.message);
+        setError((error as { message: string }).message);
       } finally {
         setLoading(false);
       }

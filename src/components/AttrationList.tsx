@@ -12,7 +12,19 @@ function AttrationList(props: {
     budget: number;
   };
 }) {
-  const [events, setEvents] = useState([]);
+  const [events, setEvents] = useState<
+    {
+      id: number;
+      name: string;
+      venue: string;
+      date: string;
+      image: string;
+      time: string;
+      priceMin: string;
+      priceMax: string;
+      url: string;
+    }[]
+  >([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -21,9 +33,12 @@ function AttrationList(props: {
   //   props.currentTrip.budget
   // );
   // Deduct £25 when an event is added
-  async function handleAddToTrip(data) {
-    //console.log("budget function with id" +props.currentTrip.tripId);
-    //console.log(data);
+  async function handleAddToTrip(data: {
+    id: number;
+    name: string;
+    venue: string;
+    date: string;
+  }) {
     //  setBudget((prevBudget) => {
     //  return prevBudget - 25;
     // });
@@ -35,7 +50,7 @@ function AttrationList(props: {
         trips_id: props.currentTrip.tripId || 1,
         event_id: data.id,
         event_name: data.name,
-        event_venue: data.vevue || "Not Available",
+        event_venue: data.venue || "Not Available",
         event_date: data.date,
       }),
     });
@@ -58,8 +73,8 @@ function AttrationList(props: {
         const data = await response.json();
 
         setEvents(data);
-      } catch (error) {
-        setError(error.message);
+      } catch (error: unknown) {
+        setError((error as { message: string }).message);
       } finally {
         setLoading(false);
       }

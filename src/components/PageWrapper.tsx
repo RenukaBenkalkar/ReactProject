@@ -37,7 +37,6 @@ export default function PageWrapper() {
     FetchTrip();
   }, []);
 
-  console.log(trip);
   if (trip === undefined || trip.error === "Information not found") {
     return (
       <h2 className="flex flex-row grow p-[10px] gap-[10px] justify-between">

@@ -166,8 +166,6 @@ app.post("/api/expenses", async (req, res) => {
   try {
     const user_id = req.session.userId;
 
-    console.log(user_id);
-
     if (!user_id) {
       return res.status(401).json({
         message: "Please log in to add expenses",
@@ -237,7 +235,7 @@ VALUES (?,?,?,?,?)`;
       expenseId: result.insertId,
     });
   } catch (error) {
-    console.log("Error adding expense: ", error);
+    console.error("Error adding expense: ", error);
 
     return res.status(500).json({
       message: "Unable to add expense",
@@ -282,7 +280,7 @@ app.get("/api/expenses", async (req, res) => {
     //return the expenses back to the frontend
     return res.status(200).json(rows);
   } catch (error) {
-    console.log("Error getting expenses:", error);
+    console.error("Error getting expenses:", error);
 
     return res.status(500).json({
       message: "Unable to get expenses",
@@ -292,16 +290,10 @@ app.get("/api/expenses", async (req, res) => {
 
 //get events
 app.get("/events", async (req, res) => {
-  console.log("event key:" + process.env.TICKETMASTER_API_KEY);
-
   const city = req.query.city || "Leeds";
   const country_code = req.query.country_code || "GB";
 
-  //console.log("Selected city:", city);
-
   const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}`;
-
-  // console.log ("path: "+url)
 
   //const url='https://app.ticketmaster.com/discovery/v2/events.json?apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY&city=Leeds&countryCode=GB';
   const response = await fetch(url);
@@ -323,16 +315,9 @@ app.get("/events", async (req, res) => {
 });
 //get attractions
 app.get("/attractions", async (req, res) => {
-  console.log(req.query);
-  console.log("attraction key:" + process.env.TICKETMASTER_API_KEY);
   const city = req.query.city || "Leeds";
-  const country_code = req.query.country_code || "GB";
-
-  //console.log("Selected city:", city);
 
   const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&keyword=${city}`;
-
-  console.log(url);
 
   //const url='https://app.ticketmaster.com/discovery/v2/attractions.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
@@ -354,11 +339,8 @@ app.get("/attractions", async (req, res) => {
 });
 //get venues
 app.get("/venues", async (req, res) => {
-  console.log("venues key:" + process.env.TICKETMASTER_API_KEY);
   const city = req.query.city || "Leeds";
   const country_code = req.query.country_code || "GB";
-
-  //console.log("Selected city:", city);
 
   const url = `https://app.ticketmaster.com/discovery/v2/venues.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}`;
   //const url='https://app.ticketmaster.com/discovery/v2/venues.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
@@ -387,7 +369,6 @@ app.post("/api/trips", async (req, res) => {
     // Get the trip details sent to the server
     const { destination, countryCode, startDate, endDate, budget } =
       req.body ?? {};
-    console.log("userId", req.session.userId);
     // Check that all required details were provided.
     // A budget of 0 is allowed.
     if (
@@ -473,16 +454,12 @@ app.get("/country-code", async (req, res) => {
 });
 //save activity into the database activity table
 app.post("/api/AddActivity", async (req, res) => {
-try {
-
-  console.log("in post");
+  try {
     // Get the trip details sent to the server
-    
-    const { trips_id, event_id , event_name, event_venue, event_date } =
+
+    const { trips_id, event_id, event_name, event_venue, event_date } =
       req.body;
-    
-    //console.log("Adding to database activitie");
-    //console.log (req.body);
+
     // Each question mark is a placeholder for a value below.
     const sql = `
     INSERT INTO activities
@@ -493,12 +470,9 @@ try {
     // Save the values using our existing database connection.
     const [result] = await pool
       .promise()
-      .execute(sql, [
-        trips_id,event_id,event_name,event_venue,event_date
-      ]);
+      .execute(sql, [trips_id, event_id, event_name, event_venue, event_date]);
 
     // Return ID MySQL created for this trip.
-   
   } catch (error) {
     // Record the error so we can investigate it.
     console.error("Save activity error:", error);
@@ -507,7 +481,6 @@ try {
       message: "Unable to save your activity. Please try again.",
     });
   }
-
 });
 
 app.listen(3000, () => {

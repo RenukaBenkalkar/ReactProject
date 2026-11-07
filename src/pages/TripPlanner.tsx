@@ -12,7 +12,7 @@ function TripPlanner() {
   const [errorMessage, setErrorMessage] = useState(""); // React state to hold error messages.
   const navigate = useNavigate();
 
-  const submitTrip = async (path) => {
+  const submitTrip = async (path: string) => {
     if (
       "" === destination ||
       "" === countryCode ||
@@ -41,7 +41,6 @@ function TripPlanner() {
 
     const resultBody = await result.json(); //add typescript
     const id = resultBody.tripId;
-    console.log(resultBody);
     navigate(`/${path}/${id}`);
   };
   return (
