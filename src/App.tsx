@@ -29,7 +29,7 @@ function App() {
             <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
             <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
             <Route
-              path="/LogIn"
+              path="/Login"
               element={<Login onLogin={() => setIsLoggedIn(true)} />}
             />
             <Route path="/SignUp" element={<SignUp />} />
