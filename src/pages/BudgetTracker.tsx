@@ -24,6 +24,7 @@ const BudgetTracker = () => {
     startDate: string;
     endDate: string;
     budget: number;
+    error?: string;
   }>();
   const params = useParams();
   const navigate = useNavigate();
@@ -130,6 +131,16 @@ const BudgetTracker = () => {
       setErrorMessage("Could not connect to the server");
     }
   };
+
+  //Checking if the user has started a trip
+  if (trip === undefined || trip.error === "Information not found") {
+    return (
+      <h2 className="flex flex-row grow p-[10px] gap-[10px] justify-between">
+        No results found. Please ensure you are logged in and have planned a
+        trip.
+      </h2>
+    );
+  }
 
   return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-[#F5E8D4]">

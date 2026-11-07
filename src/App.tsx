@@ -1,10 +1,5 @@
 import { useState } from "react";
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-  useLocation,
-} from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
 import TripPlanner from "./pages/TripPlanner";
 import BudgetTracker from "./pages/BudgetTracker";
@@ -17,16 +12,23 @@ import Footer from "./components/Footer";
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [tripId, setTripId] = useState("");
+
   return (
     <div className="flex flex-col min min-h-screen">
       <Router>
-        <Navbar isLoggedIn={isLoggedIn} onLogout={() => setIsLoggedIn(false)} />
+        <Navbar
+          isLoggedIn={isLoggedIn}
+          onLogout={() => setIsLoggedIn(false)}
+          tripId={tripId}
+          setTripId={setTripId}
+        />
         <div className="grow">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<Home tripId={tripId} />} />
             <Route path="/TripPlanner" element={<TripPlanner />} />
-            <Route path="/BudgetTracker/:id" element={<BudgetTracker />} />
-            <Route path="/ActivitySearch/:id" element={<ActivitySearch />} />
+            <Route path="/BudgetTracker/:id?" element={<BudgetTracker />} />
+            <Route path="/ActivitySearch/:id?" element={<ActivitySearch />} />
             <Route path="/UserAccount" element={<UserAccount />} />
             <Route
               path="/LogIn"
