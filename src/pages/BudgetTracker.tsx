@@ -127,7 +127,7 @@ const BudgetTracker = () => {
       setExpenseCategory("");
       setErrorMessage("");
     } catch (error) {
-      console.log("Error saving expense:", error);
+      console.error("Error saving expense:", error);
       setErrorMessage("Could not connect to the server");
     }
   };

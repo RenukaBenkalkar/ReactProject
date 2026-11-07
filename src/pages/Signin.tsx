@@ -1,4 +1,4 @@
-import { useForm, type SubmitHandler} from "react-hook-form";
+import { useForm, type SubmitHandler } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import wisewanderLogo from "../assets/wise-wander-logo.svg";
 
@@ -17,19 +17,15 @@ function Signin() {
     reset,
   } = useForm<SignupFormData>();
 
-
   const onSubmit: SubmitHandler<SignupFormData> = async (data) => {
     try {
-      const response = await fetch(
-        "http://localhost:3000/api/users",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(data),
-        }
-      );
+      const response = await fetch("http://localhost:3000/api/users", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
 
       const result = await response.json();
       if (!response.ok) {
@@ -37,28 +33,21 @@ function Signin() {
       }
       alert(result.message);
       reset();
-
-       
     } catch (error) {
-      alert(
-        error instanceof Error
-          ? error.message
-          : "Something went wrong"
-      );
+      alert(error instanceof Error ? error.message : "Something went wrong");
     }
-    
   };
-    
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F5E8D4] px-4 py-8">   
-    <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg sm:p-8">
-    <h2 className="mb-6 text-2xl text-center font-bold ">Sign UP</h2>
+    <div className="flex min-h-screen items-center justify-center bg-[#F5E8D4] px-4 py-8">
+      <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg sm:p-8">
+        <h2 className="mb-6 text-2xl text-center font-bold ">Sign UP</h2>
 
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <div className="font-semibold flex flex-col gap-2">
             <label htmlFor="fullName">Full Name</label>
-            <input className="rounded border px-4 py-3 text-lg"
+            <input
+              className="rounded border px-4 py-3 text-lg"
               id="fullName"
               type="text"
               placeholder="Enter your full name"
@@ -79,7 +68,8 @@ function Signin() {
 
           <div className="font-semibold flex flex-col gap-2">
             <label htmlFor="email">Email Address</label>
-            <input className="rounded border px-4 py-3 text-lg"
+            <input
+              className="rounded border px-4 py-3 text-lg"
               id="email"
               type="email"
               placeholder="you@example.com"
@@ -100,7 +90,8 @@ function Signin() {
 
           <div className="font-semibold flex flex-col gap-2">
             <label htmlFor="password">Password</label>
-            <input className="rounded border px-4 py-3 text-lg"
+            <input
+              className="rounded border px-4 py-3 text-lg"
               id="password"
               type="password"
               placeholder="At least 6 characters"
@@ -118,10 +109,10 @@ function Signin() {
               <p className="text-red-500">{errors.password.message}</p>
             )}
           </div>
-          
+
           <button
             type="submit"
-            className = "font-semibold mt-2 w-full rounded-lg bg-[#F5E8D4] px-6 py-3 transition hover:bg-[#EBD6B8]"
+            className="font-semibold mt-2 w-full rounded-lg bg-[#F5E8D4] px-6 py-3 transition hover:bg-[#EBD6B8]"
             disabled={isSubmitting}
           >
             {isSubmitting ? "Creating account..." : "Create Account"}
@@ -129,10 +120,10 @@ function Signin() {
         </form>
         <p className="text-center">
           Already have an account?{" "}
-          <a href="/login" className="underline">Log in</a>
+          <a href="/login" className="underline">
+            Log in
+          </a>
         </p>
-
-              
       </div>
     </div>
   );
