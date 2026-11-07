@@ -106,6 +106,7 @@ Backend development & integration:
 - Connected front-end login/logout to backend API endpoints for authentication (login validation) and session handling.
 - Created session based authentication using session cookies to remember the logged in user.
 - Set up an example .env file. and added the .env file to .gitignore.
+- Installed 'Prettier' formatting dependency for the whole project.
 
 Testing:
 
@@ -117,11 +118,9 @@ Testing:
 Project planning, design & documentation:
 
 - Contributed to MoSCoW planning and splitting tasks between front-end and back-end work.
-- Attended meetings and took notes to share with the team.
-- Updated Jira board.
-- Installed 'Prettier' formatting dependency for the whole project.
+- Regularily attended meetings and took notes to share with the team, messaged progress and updates on Slack.
+- Regularly updated Jira board, contributed to task development, setting up meeting dates. 
 - Reviewed Pull Requests and helped resolve merge conflicts.
-
-Report:
-
-Presentation:
+- Contributed to the Implementation and Execution part of the report.
+- Contributed to the Challenges & how we resolved them part of the Presentation Slides.
+- Used GitHub, branches, commits and pull requests to contribute to the application, and periodically reviewed team pull requests and merge conflicts. 
