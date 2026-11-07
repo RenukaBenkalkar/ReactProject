@@ -31,7 +31,7 @@ function App() {
             <Route path="/ActivitySearch/:id?" element={<ActivitySearch />} />
             <Route path="/UserAccount" element={<UserAccount />} />
             <Route
-              path="/LogIn"
+              path="/Login"
               element={<Login onLogin={() => setIsLoggedIn(true)} />}
             />
             <Route path="/Signin" element={<Signin />} />
