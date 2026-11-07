@@ -84,7 +84,8 @@ Project planning, design & documentation:
 - Created GitHub repo & set up the initial project, including typescript configuration & .gitignore 
 - Proposed original budget travel planner concept & suggested the applications core features & pages
 - Contributed to the MoSCoW prioritisation, feature planning & team coordination
-- Designed the budget tracker wireframe and created the presentation templates 
+- Designed the budget tracker wireframe and created the presentation templates
+- Worked on the background section and part of the implementation & execution section in the report
 
 
 
