@@ -5,7 +5,7 @@ import TripPlanner from "./pages/TripPlanner";
 import BudgetTracker from "./pages/BudgetTracker";
 import ActivitySearch from "./pages/ActivitySearch";
 import Login from "./pages/Login";
-import Signin from "./pages/Signin";
+import SignUp from "./pages/SignUp";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 
@@ -32,7 +32,7 @@ function App() {
               path="/LogIn"
               element={<Login onLogin={() => setIsLoggedIn(true)} />}
             />
-            <Route path="/Signin" element={<Signin />} />
+            <Route path="/SignUp" element={<SignUp />} />
           </Routes>
         </div>
       </Router>
