@@ -89,8 +89,31 @@ Project planning, design & documentation:
 
 
 
-Team member:
+Team member: Andreea Dragos
+
 Frontend development contribution:
+- Researched colour themes for the front-end and researched home pages from competitors.
+- Set up Home Page wireframe using Figma.
+- Developed the Home Page and Navbar component, the navigation between pages, and login/logout features.
+- Shared login state between pages. 
+- Added a shared trip-selection state in App, using props and the React Router matchPath to keep consistent
+navigation across Navbar links and Home cards.
+- Added no-trip message to Budget Tracker.    
+
 Backend development & integration:
+- Connected front-end login/logout to backend API endpoints for authentication (login validation) and session handling. 
+- Created session based authentication using session cookies to remember the logged in user.
+- Set up an example .env file. and added the .env file to .gitignore.
+
 Testing:
+- Researched front-end testing. Installed and configured React Testing Library.
+- Wrote front-end tests for Home Page, Navbar and Login Page covering page rendeering, navigation links and login behaviour.
+- Researched back-end testing. Installed and configured Jest and Supertest. 
+- Wrote back-end tests for login endpoint using Jest and Supertest covering succesful and unsuccesful login requests.
+
 Project planning, design & documentation:
+- Contributed to MoSCoW planning and splitting tasks between front-end and back-end work. 
+- Attended meetings and took notes to share with the team. 
+- Updated Jira board. 
+- Installed 'Prettier' formatting dependency for the whole project. 
+- Reviewed Pull Requests and helped resolve merge conflicts. 
