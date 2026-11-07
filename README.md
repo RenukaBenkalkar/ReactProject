@@ -155,3 +155,44 @@ Project planning, design & documentation:
 - Contributed to the Implementation and Execution part of the report.
 - Contributed to the Challenges & how we resolved them part of the Presentation Slides.
 - Used GitHub, branches, commits and pull requests to contribute to the application, and periodically reviewed team pull requests and merge conflicts. 
+
+
+Team Member:Radha Kawley
+Frontend Development
+
+- Developed and worked on React components for Events, Attractions and Venues.
+- Created and improved reusable Event Card components.
+- Worked on displaying events, attractions and venues on the Activity Search page.
+- Contributed to connecting frontend components with backend data.
+
+Backend Development
+- Created API routes in server.js to retrieve events, attractions and venue information.
+- Worked on saving selected activities to a trip in the database.
+- Created the Activities table in the database to store activities linked to users' trips.
+- Contributed to integrating API data with the database.
+
+Design (Figma)
+
+- joinned meeting for the overall Figma design and page layouts.
+- Worked on designing Event Cards and deciding how events, attractions and venues should be displayed.
+- Discussed component layouts and navigation to maintain a consistent user interface.
+
+Testing and Debugging
+- Tested frontend components and API functionality amd with PostMan.
+- Identified and worked on fixing errors during development.
+- Checked that selected activities could be saved to the trip database.
+
+Project Planning and Teamwork
+- Attended regular team meetings and participated in discussions.
+- Collaborated with team members to divide tasks, discuss progress and agree on improvements.
+- Used GitHub to manage and share project code with team members.
+- Created and worked on feature branches to develop individual components separately.
+- Used Git commands to commit and push code changes.
+- Worked with the main branch and merged changes to keep the project updated.
+- Collaborated with team member to manage code changes and avoid conflicts.
+- checked Jira to manage and track assigned tasks.
+- Used GitHub for code sharing, version control and collaboration.
+
+Documentation
+- Contributed to project documentation and recorded development activities.
+- Helped document the application features and future improvements.
