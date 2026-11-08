@@ -52,7 +52,7 @@ After you have cloned the repo:
 
 Once set up, run the application as follows:
 - In the root folder, run `npm run dev`
-- Change directory to backed `cd backend` and run `npm run dev`
+- Change directory to backed `cd backend` and run `node server.js`
 
 The application should now be running!
 
