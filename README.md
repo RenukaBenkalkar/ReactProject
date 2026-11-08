@@ -42,8 +42,8 @@ Our team designed and developed WiseWander, a full-stack travel planning and bud
 
 After you have cloned the repo:
 - Copy the .env.example to create your own .env file - add:
-      - Your dbeaver/database software password after password=
-      - The API key shared with you after TICKETMASTER_API_KEY=
+      1. Your dbeaver/database software password after password=
+      2. The API key shared with you after TICKETMASTER_API_KEY=
 - Open terminal in root folder and run `npm install` to install required packages (this includes Nodemon, Vite, Typescript, React, Tailwind etc)
 - Change directory to backed `cd backend` and run `npm install` to install required packages for the backend (this includes Express, Mysql2, etc).
 - Run the database.sql file to set up the database
