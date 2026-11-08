@@ -39,7 +39,7 @@ I’m looking forward to learning from each other, sharing ideas. It’s lovely 
 
 ### Safiya R-Myers
 
-Hi all, I'm currently completung the CFG Full Stack Degree programme. I've been studying web and software development on and off for the past few years and have also achieved my Professional Scrum Master I (PSM I) certification.
+Hi all, I'm currently completing the CFG Full Stack Degree programme. I've been studying web and software development on and off for the past few years and have also achieved my Professional Scrum Master I (PSM I) certification.
 I've discovered that I definitely prefer being a servant leader to being a developer! However, I want to understand the technical side of software development better so I can support and collaborate more effectively with development teams, which is one of my main reasons for pursuing the CFG Degree.
 
 Outside of studying, I enjoy being creative, reading, watching films and anime, and, of course, good food!
@@ -201,3 +201,35 @@ Project Planning and Teamwork
 Documentation
 - Contributed to project documentation and recorded development activities.
 - Helped document the application features and future improvements.
+
+Team member: Safiya R-Myers
+
+Frontend development contributions:
+
+- Developed the Trip Planner page using React, TypeScript and Tailwind CSS.
+- Built the trip details form with destination, travel dates and budget inputs.
+- Used React state to display a live trip summary as users enter their details.
+- Created a responsive layout with the form and trip summary displayed side by side on larger screens.
+- Added required-field validation and an error message for missing trip details.
+- Integrated Helen’s location confirmation component to receive the selected destination and country code.
+- Added a separate “Track your Budget” button and the initial budget handoff to Budget Tracker, while keeping the budget editable on that page.
+
+Backend development & integration:
+
+- Worked on the MySQL trips table, including trip details, budget and its relationship with the users table.
+- Developed the initial POST endpoint for saving trips, including required-field checks, parameterised SQL and returning the generated trip ID.
+- Updated the trips table and initial saving endpoint to support guest trips during development.
+
+Testing:
+
+- Wrote and ran an initial Trip Planner navigation test using Jest and React Testing Library.
+- Used mocks to simulate choosing a location and record navigation without calling the location API.
+- Tested the trip-saving endpoint in Postman and checked the saved records in MySQL using DBeaver.
+- Added SQL queries to inspect saved trip details.
+
+Project planning, design & documentation:
+
+- Contributed to discussions about navigation, accessibility and the application’s core features.
+- Researched colour palettes and contributed early design ideas.
+- Worked on the report introduction and documenting the Trip Planner contribution.
+- Used Git branches, commits and pull requests to share work with the team.
