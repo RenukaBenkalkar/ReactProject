@@ -1,19 +1,4 @@
-# React + Vite
-
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+# WiseWander - Group 3 project
 
 ## Meet the Team
 
@@ -56,9 +41,34 @@ Our team designed and developed WiseWander, a full-stack travel planning and bud
 ## Setup instructions & dependencies/requirements list
 
 After you have cloned the repo:
-- Copy to
+- Copy the .env.example to create your own .env file - add:
+      - Your dbeaver/database software password after password=
+      - The API key shared with you after TICKETMASTER_API_KEY=
+- Open terminal in root folder and run `npm install` to install required packages (this includes Nodemon, Vite, Typescript, React, Tailwind etc)
+- Change directory to backed `cd backend` and run `npm install` to install required packages for the backend (this includes Express, Mysql2, etc).
+- Run the database.sql file to set up the database
 
 ## How to run the application
+
+Once set up, run the application as follows:
+- In the root folder, run `npm run dev`
+- Change directory to backed `cd backend` and run `npm run dev`
+
+The application should now be running!
+
+As the application currently links interactions to trips to carry over trip data into budgets, etc, you must start by following the below steps:
+- From the home page, click login in the Navbar.
+- At the bottom of the login form, there is a link to Register - click this.
+- Fill in your (fake!) details and submit - you should get a popup to say this was successful. Click login under the Create Account button to return to the login screen.
+- Login and this will return you to the home page.
+- As you do not yet have a trip assigned to you, you should create a trip by clicking either on the big button on the home page or using the nav bar.
+- Once you have completed your trip details, make sure to confirm your location or you will not be able to proceed.
+- You can then choose to look for activities or go to your budget. Whichever you choose is fine, you will be able to choose the other option later on.
+- From there you should be able to navigate between the budget and activities information freely, provided you are logged in and have an associated trip.
+
+To run our test files:
+
+- Run `npm test` in the root folder
 
 ## Team member contributions
 
