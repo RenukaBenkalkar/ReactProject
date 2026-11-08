@@ -103,11 +103,13 @@ To run our test files:
 - Contributed to the MoSCoW prioritisation, feature planning & team coordination
 - Designed the budget tracker wireframe and created the presentation templates
 - Worked on the background section and part of the implementation & execution section in the report
-- Regularly communicated progress, updates and technical issues with the team through Slack and attended our team meetings
-- Helped coordinate tasks, suggest deadlines and organise development priorities to keep the project on track
-- Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
-- Project description for README.md
-- Background and team member contribution section on the report 
+- Regularly communicated progress, updates and project issues with the team through Slack and attended our team meetings
+- Took a proactive role with coordinating team efforts, following up daily on tasks and progress, encouraging communication and collaboration and suggesting deadlines and priorities to help keep the project on task
+- Used GitHub branches, commits and pull requests to manage contributions and collaborate as the suggested approach
+- Wrote the project description for README.md
+- Background section 
+- Refined the team member contributions section of the report based on information provided by teammates
+- Reviewed and changed parts of the conclusion section
 
 ### Team member: Helen Hollins
 
@@ -134,6 +136,7 @@ To run our test files:
 - Regularly communicated progress, updates, technical issues with team through Slack and attended team meetings.
 - Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
 - Attended smaller meetings with teammate to talk through technical issues and pair on solutions.
+- 
 
 ### Team member: Andreea Dragos
 
