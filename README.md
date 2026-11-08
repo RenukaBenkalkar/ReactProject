@@ -72,16 +72,16 @@ To run our test files:
 
 ## Team member contributions
 
-###Team member: Mya Dhaliwal
+### Team member: Mya Dhaliwal
 
-####Frontend development contributions:
+#### Frontend development contributions:
 
 - Developed the budget tracker page, including expense forms, input validation, spending calculations, remaining budget & expenses.
 - Built the sign-in frontend with basic email & required-field validation
 - Added navigation from budget tracker to activity search while preserving the trip ID
 - Created the initial skeleton pages & basic navigation for the application
 
-####Backend development & integration:
+#### Backend development & integration:
 
 - Created the MySQL expense table & linked it to trips table using foreign key
 - Developed GET & POST API endpoints to save & retrieve expenses
@@ -89,14 +89,14 @@ To run our test files:
 - Connected the expenses backend routes to the existing login system, ensuring expenses are associated with the logged-in user and checking that trips belong to them
 - Updated budget tracker to work with the trip IDs & resolved routing & typescript issues during integration
 
-####Testing:
+#### Testing:
 
 - Configured typescript support for Jest
 - Developed budget tracker tests using Jest & react testing library
 - Updated tests following trip planner & session integration
 - Tested creating a trip, adding expenses and checking that the saved expenses remained after refreshing the page. Also tested the navigation between budget tracker and activity search once teammate and I added those buttons on each of our pages
 
-####Project planning, design & documentation:
+#### Project planning, design & documentation:
 
 - Created GitHub repo & set up the initial project, including typescript configuration & .gitignore
 - Proposed original budget travel planner concept & suggested the applications core features & pages
@@ -109,25 +109,25 @@ To run our test files:
 - Project description for README.md
 - Background and team member contribution section on the report 
 
-###Team member: Helen Hollins
+### Team member: Helen Hollins
 
-####Frontend development contribution:
+#### Frontend development contribution:
 - Created series of reusable components for Events/Attractions search page (some in unused folder), PageTitle and PageWrapper are in use in the App.
 - Created location confirmation component - including modal to show location options for user to select. Calls backend for information and renders information received.
 - Created footer component.
 - Final amendments to Events/Attractions page to add image not found, display error messages where no trip ID, tell user where to get more information.
 - Added navigation between trip planner > activity search > budget tracker to pass trip id in URL and send requests to backend to fetch trip information.
   
-####Backend development & integration:
+#### Backend development & integration:
 - Created backend for location confirmation component, including calling external API for information through a GET request and passing information back to frontend.
 - Created endpoint to call backend for trip information as used in budget tracker and activity search.
 - Supported teammate on the implementation of the Ticketmaster API - including adding country code to API call as received from location conformation component.
 
-####Testing:
+#### Testing:
 - Created jest tests for location confirmation component.
 - Manually tested location confirmation component, Ticketmaster API integration, data flow through the application, error messages, API calls in Postman.
   
-####Project planning, design & documentation:
+#### Project planning, design & documentation:
 - Contributed to the MoSCoW prioritisation, task breakdown, feature planning & team coordination
 - Designed wireframe option for events/activities page.
 - Set up report structure and worked on the design and architecture section of the report and presentation slides.
@@ -135,9 +135,9 @@ To run our test files:
 - Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
 - Attended smaller meetings with teammate to talk through technical issues and pair on solutions.
 
-###Team member: Andreea Dragos
+### Team member: Andreea Dragos
 
-####Frontend development contribution:
+#### Frontend development contribution:
 
 - Researched colour themes for the front-end and researched home pages from competitors.
 - Set up Home Page wireframe using Figma.
@@ -147,21 +147,21 @@ To run our test files:
   navigation across Navbar links and Home cards.
 - Added no-trip message to Budget Tracker.
 
-####Backend development & integration:
+#### Backend development & integration:
 
 - Connected front-end login/logout to backend API endpoints for authentication (login validation) and session handling.
 - Created session based authentication using session cookies to remember the logged in user.
 - Set up an example .env file. and added the .env file to .gitignore.
 - Installed 'Prettier' formatting dependency for the whole project.
 
-####Testing:
+#### Testing:
 
 - Researched front-end testing. Installed and configured React Testing Library.
 - Wrote front-end tests for Home Page, Navbar and Login Page covering page rendeering, navigation links and login behaviour.
 - Researched back-end testing. Installed and configured Jest and Supertest.
 - Wrote back-end tests for login endpoint using Jest and Supertest covering succesful and unsuccesful login requests.
 
-####Project planning, design & documentation:
+#### Project planning, design & documentation:
 
 - Contributed to MoSCoW planning and splitting tasks between front-end and back-end work.
 - Regularily attended meetings and took notes to share with the team, messaged progress and updates on Slack.
@@ -172,32 +172,33 @@ To run our test files:
 - Used GitHub, branches, commits and pull requests to contribute to the application, and periodically reviewed team pull requests and merge conflicts. 
 
 
-###Team Member: Radha Kawley
-####Frontend Development
+### Team Member: Radha Kawley
+
+#### Frontend Development
 
 - Developed and worked on React components for Events, Attractions and Venues.
 - Created and improved reusable Event Card components.
 - Worked on displaying events, attractions and venues on the Activity Search page.
 - Contributed to connecting frontend components with backend data.
 
-####Backend Development
+#### Backend Development
 - Created API routes in server.js to retrieve events, attractions and venue information.
 - Worked on saving selected activities to a trip in the database.
 - Created the Activities table in the database to store activities linked to users' trips.
 - Contributed to integrating API data with the database.
 
-####Design (Figma)
+#### Design (Figma)
 
 - joinned meeting for the overall Figma design and page layouts.
 - Worked on designing Event Cards and deciding how events, attractions and venues should be displayed.
 - Discussed component layouts and navigation to maintain a consistent user interface.
 
-####Testing and Debugging
+#### Testing and Debugging
 - Tested frontend components and API functionality amd with PostMan.
 - Identified and worked on fixing errors during development.
 - Checked that selected activities could be saved to the trip database.
 
-####Project Planning and Teamwork
+#### Project Planning and Teamwork
 - Attended regular team meetings and participated in discussions.
 - Collaborated with team members to divide tasks, discuss progress and agree on improvements.
 - Used GitHub to manage and share project code with team members.
@@ -208,6 +209,6 @@ To run our test files:
 - checked Jira to manage and track assigned tasks.
 - Used GitHub for code sharing, version control and collaboration.
 
-####Documentation
+#### Documentation
 - Contributed to project documentation and recorded development activities.
 - Helped document the application features and future improvements.
