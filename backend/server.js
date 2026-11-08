@@ -294,8 +294,6 @@ app.get("/events", async (req, res) => {
   const country_code = req.query.country_code || "GB";
 
   const url = `https://app.ticketmaster.com/discovery/v2/events.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}`;
-
-  //const url='https://app.ticketmaster.com/discovery/v2/events.json?apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY&city=Leeds&countryCode=GB';
   const response = await fetch(url);
   const data = await response.json();
   const events = (data._embedded?.events ?? []).map((event) => ({
@@ -318,8 +316,6 @@ app.get("/attractions", async (req, res) => {
   const city = req.query.city || "Leeds";
 
   const url = `https://app.ticketmaster.com/discovery/v2/attractions.json?apikey=${process.env.TICKETMASTER_API_KEY}&keyword=${city}`;
-
-  //const url='https://app.ticketmaster.com/discovery/v2/attractions.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
   const data = await response.json();
   const events = (data._embedded?.attractions ?? []).map((event) => ({
@@ -343,7 +339,6 @@ app.get("/venues", async (req, res) => {
   const country_code = req.query.country_code || "GB";
 
   const url = `https://app.ticketmaster.com/discovery/v2/venues.json?apikey=${process.env.TICKETMASTER_API_KEY}&city=${city}&countryCode=${country_code}`;
-  //const url='https://app.ticketmaster.com/discovery/v2/venues.json?city=London&countryCode=GB&apikey=knuMOf2BuBrVDgH9pmQaeh0KUT16ZJuY';
   const response = await fetch(url);
   const data = await response.json();
   const events = (data._embedded?.venues ?? []).map((event) => ({
