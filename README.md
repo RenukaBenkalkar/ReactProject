@@ -216,7 +216,7 @@ To run our test files:
 - Contributed to project documentation and recorded development activities.
 - Helped document the application features and future improvements.
 
-Team member: Safiya R-Myers
+### Team member: Safiya R-Myers
 
 Frontend development contributions:
 
