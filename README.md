@@ -96,6 +96,8 @@ Project planning, design & documentation:
 - Regularly communicated progress, updates and technical issues with the team through Slack and attended our team meetings
 - Helped coordinate tasks, suggest deadlines and organise development priorities to keep the project on track
 - Used GitHub branches, commits and pull request to manage contributions and collaborate as the suggested approach
+- Project description for README.md
+- Background and team member contribution section on the report 
 
 Team member: Helen Hollins
 
