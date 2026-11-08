@@ -247,3 +247,29 @@ Project planning, design & documentation:
 - Researched colour palettes and contributed early design ideas.
 - Worked on the report introduction and documenting the Trip Planner contribution.
 - Used Git branches, commits and pull requests to share work with the team.
+
+### Team Member: Renuka Benkalkar
+
+#### Frontend Development Contributions:
+- Research colour themes for front-end development.
+- Build Sign-in page Fullname, email and password using React Hook Form.
+- Connected frontend data to backend.
+
+#### BackEnd Development
+- Created database travel for the Wise Wonder Application.
+- Created table user with fields Fullname, email and password.
+- Set up backend folder and installed all the dependency. 
+- Created server.js file for the backend. 
+- Developed POST-API endpoint to save user data to database.
+
+#### Testing
+- Tested frontend components
+- Tested Post-API endpoint with Post Man.
+- checked user datails are stored correctly  in database.
+- Tested input validation and error handling to prevent invalid and incomplete information from being submitted.
+
+#### Project Planning, Design and Documentation
+- Attended regularly team meetings and participated in discussion.
+- Checked Jira to manage and track assigned tasks.
+- Contributed to project documentation and reports.
+- Used Github branches, commit and pull request to manage and contribute with the team.
